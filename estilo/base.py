@@ -1,0 +1,202 @@
+"""estilo_base.py — shared visual vocabulary for the quantum-physics animation series.
+Import in any new animation:  from estilo_base import *
+Then subclass/define a scene with .DUR and .draw(cr, t), and call render(scene, "out.mp4").
+"""
+import os, math, subprocess
+import numpy as np
+import cairo
+
+# ---------------------------------------------------------------- canvas
+W, H, FPS = 1920, 1080, 30
+
+
+def hexc(h):
+    h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+# ---------------------------------------------------------------- palette
+NAVY = hexc("#14395b")
+BLUES = [hexc(c) for c in ("#14395b", "#1f6f9c", "#2a9bc4", "#7fcdea", "#b7e3f3", "#4c8fb0")]
+TEAL = hexc("#2a9bc4")
+GOLD = hexc("#d9a62e")
+SLAB = hexc("#eaf0f5"); SLAB_ALT = hexc("#f3eee4"); BOX_TINT = hexc("#f4f8fb")
+ION_F = hexc("#bcdcec"); ION_E = hexc("#4c8fb0")
+SHADOW = hexc("#8fa6b6")
+RED, YEL, BLU = hexc("#d8433b"), hexc("#e2a50f"), hexc("#2f63cf")
+XRAY = hexc("#5b3fc4")
+LAM_PX = {"red": 46, "yellow": 33, "blue": 24}      # drawn carrier wavelength (px)
+
+# standard sizes
+R_E = 9.5            # electron radius
+R_ION = 21
+PK_L, PK_A, PK_LW = 150, 17, 4.6
+
+
+# ---------------------------------------------------------------- easing
+def smooth(x):
+    x = min(max(x, 0.0), 1.0); return x * x * (3 - 2 * x)
+
+
+def lerp(a, b, k): return tuple(a[i] + (b[i] - a[i]) * k for i in range(len(a)))
+
+
+# ---------------------------------------------------------------- colour from wavelength
+def wl_rgb(lam):
+    """Visible wavelength (nm) -> RGB tuned for white background (yellows pushed to amber)."""
+    if lam < 440: r, g, b = -(lam - 440) / 60, 0, 1
+    elif lam < 490: r, g, b = 0, (lam - 440) / 50, 1
+    elif lam < 510: r, g, b = 0, 1, -(lam - 510) / 20
+    elif lam < 580: r, g, b = (lam - 510) / 70, 1, 0
+    elif lam < 645: r, g, b = 1, -(lam - 645) / 65, 0
+    else: r, g, b = 1, 0, 0
+    g *= 1 - 0.25 * math.exp(-((lam - 575) / 28) ** 2)
+    f = 0.55 + 0.45 * (lam - 380) / 40 if lam < 420 else (0.55 + 0.45 * (780 - lam) / 80 if lam > 700 else 1)
+    c = np.array([r, g, b]) * f
+    lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+    if lum > 0.58: c *= 0.58 / lum
+    return tuple(np.clip(c * 0.92 + 0.02, 0, 1))
+
+
+# ---------------------------------------------------------------- primitives
+def rrect(cr, x, y, w, h, r):
+    cr.new_sub_path()
+    cr.arc(x + w - r, y + r, r, -math.pi / 2, 0); cr.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    cr.arc(x + r, y + h - r, r, math.pi / 2, math.pi); cr.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
+    cr.close_path()
+
+
+def electron(cr, x, y, a=1.0, s=1.0, col=NAVY):
+    cr.arc(x, y, R_E * s, 0, 2 * math.pi); cr.set_source_rgba(*col, a); cr.fill_preserve()
+    cr.set_source_rgba(1, 1, 1, a); cr.set_line_width(2 * min(s, 1.5)); cr.stroke()
+
+
+def particle(cr, x, y, r, col, a=0.96, rim=2.2):
+    """Atom / gas particle with soft shadow."""
+    cr.arc(x + 3, y + 4, r, 0, 2 * math.pi); cr.set_source_rgba(*SHADOW, 0.22); cr.fill()
+    cr.arc(x, y, r, 0, 2 * math.pi); cr.set_source_rgba(*col, a); cr.fill_preserve()
+    cr.set_source_rgba(1, 1, 1, 1); cr.set_line_width(rim); cr.stroke()
+
+
+def ion(cr, x, y, r=R_ION):
+    cr.arc(x + 2, y + 3, r, 0, 2 * math.pi); cr.set_source_rgba(*SHADOW, 0.22); cr.fill()
+    cr.arc(x, y, r, 0, 2 * math.pi); cr.set_source_rgba(*ION_F, 1); cr.fill_preserve()
+    cr.set_source_rgba(*ION_E, 1); cr.set_line_width(2.4); cr.stroke()
+
+
+def packet(cr, c, d, lam_px, a=1.0, col=TEAL, L=PK_L, A=PK_A, lw=PK_LW):
+    """Photon wave packet centred at c, travelling along unit vector d (screen coords)."""
+    if a <= 0.01: return
+    d = np.asarray(d, float); n = np.array([-d[1], d[0]])
+    u = np.linspace(-L / 2, L / 2, 220)
+    y = A * np.exp(-(u / (L * 0.26)) ** 2) * np.cos(2 * np.pi * u / lam_px)
+    pts = np.asarray(c) + u[:, None] * d + y[:, None] * n
+    cr.move_to(*pts[0])
+    for p in pts[1:]: cr.line_to(*p)
+    cr.set_source_rgba(*col, a); cr.set_line_width(lw)
+    cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
+
+
+def flash(cr, x, y, age, col, rmax=38, dur=0.45):
+    """Absorption / collision ring."""
+    if 0 <= age < dur:
+        k = age / dur
+        cr.arc(x, y, 8 + rmax * k, 0, 2 * math.pi)
+        cr.set_source_rgba(*col, 0.55 * (1 - k)); cr.set_line_width(3.5 * (1 - k) + 0.5); cr.stroke()
+
+
+def flying_electron(cr, p0, v, age, alpha=1.0, s=1.0):
+    """Ejected electron with gradient trail (length = v*0.24 s)."""
+    p = np.asarray(p0) + np.asarray(v) * age
+    tail = p - np.asarray(v) * min(age, 0.24)
+    g = cairo.LinearGradient(*tail, *p)
+    g.add_color_stop_rgba(0, *NAVY, 0); g.add_color_stop_rgba(1, *NAVY, 0.45 * alpha)
+    cr.move_to(*tail); cr.line_to(*p); cr.set_source(g)
+    cr.set_line_width(2 * R_E * 0.8 * s); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
+    electron(cr, *p, alpha, s)
+
+
+def arrow(cr, x0, y0, x1, y1, col=NAVY, a=1.0, lw=3.5, head=16):
+    if a <= 0.01: return
+    L = math.hypot(x1 - x0, y1 - y0)
+    if L < 2: return
+    ux, uy = (x1 - x0) / L, (y1 - y0) / L
+    cr.set_source_rgba(*col, a); cr.set_line_width(lw); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    cr.move_to(x0, y0); cr.line_to(x1 - ux * head * 0.6, y1 - uy * head * 0.6); cr.stroke()
+    cr.move_to(x1, y1); cr.line_to(x1 - ux * head - uy * 8, y1 - uy * head + ux * 8)
+    cr.line_to(x1 - ux * head + uy * 8, y1 - uy * head - ux * 8); cr.close_path(); cr.fill()
+
+
+def metal_slab(cr, x0, y0, w, h, fill=SLAB):
+    rrect(cr, x0, y0, w, h, 16)
+    cr.set_source_rgba(*fill, 1); cr.fill_preserve(); cr.set_source_rgba(*NAVY, 1); cr.set_line_width(4); cr.stroke()
+
+
+def container(cr, x0, y0, w, h):
+    rrect(cr, x0, y0, w, h, 30)
+    cr.set_source_rgba(*BOX_TINT, 1); cr.fill_preserve(); cr.set_source_rgba(*NAVY, 1); cr.set_line_width(7); cr.stroke()
+
+
+def beam_glow(cr, a_pts, b_pts, col, strength):
+    """Translucent light beam: polygon from far end (b) to target (a), gradient along the path."""
+    (ax0, ay0), (ax1, ay1) = a_pts; (bx0, by0), (bx1, by1) = b_pts
+    g = cairo.LinearGradient((bx0 + bx1) / 2, (by0 + by1) / 2, (ax0 + ax1) / 2, (ay0 + ay1) / 2)
+    g.add_color_stop_rgba(0, *col, 0); g.add_color_stop_rgba(0.55, *col, strength * 0.6); g.add_color_stop_rgba(1, *col, strength)
+    cr.move_to(bx0, by0); cr.line_to(ax0, ay0); cr.line_to(ax1, ay1); cr.line_to(bx1, by1); cr.close_path()
+    cr.set_source(g); cr.fill()
+
+
+def dashed_line(cr, pts, col=NAVY, a=0.45, lw=2, dash=(10, 9)):
+    cr.set_dash(list(dash)); cr.set_line_width(lw); cr.set_source_rgba(*col, a)
+    cr.move_to(*pts[0])
+    for p in pts[1:]: cr.line_to(*p)
+    cr.stroke(); cr.set_dash([])
+
+
+def fold(x, a, b):
+    """Specular reflection between walls a and b (apply to each coordinate of an unbounded path)."""
+    Wd = b - a; y = np.mod(x - a, 2 * Wd)
+    return np.where(y <= Wd, a + y, a + 2 * Wd - y)
+
+
+# ---------------------------------------------------------------- physics helpers
+H_EV = 4.1357e-15          # Planck, eV s
+
+
+def photon_eV(lam_nm): return 1239.84 / lam_nm
+
+
+def compton(th, lam0=2.0):
+    """Exact Compton kinematics in units of lambda_C and m_e c. th: scattering angle (rad, + = CCW).
+    Returns lam1, electron angle (rad), electron v/c, p_e, p_out, p_in (math coords, y up)."""
+    lam1 = lam0 + (1 - math.cos(th))
+    pin = np.array([1 / lam0, 0.0]); pout = np.array([math.cos(th), math.sin(th)]) / lam1
+    pe = pin - pout; K = 1 / lam0 - 1 / lam1
+    return lam1, math.atan2(pe[1], pe[0]), np.linalg.norm(pe) / (1 + K), pe, pout, pin
+
+
+# ---------------------------------------------------------------- render pipeline
+def render(scene, out, stills=None, size=(W, H), fps=FPS):
+    """scene: object with .DUR (s) and .draw(cr, t). stills: list of times -> PNG previews instead of video."""
+    w, h = size
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+    cr = cairo.Context(surf); cr.set_antialias(cairo.ANTIALIAS_BEST)
+    proc = None
+    if stills is None:
+        tmp = out[:-4] + ".part.mp4"
+        proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra",
+                                 "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "16",
+                                 "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp],
+                                stdin=subprocess.PIPE)
+        frames = range(int(scene.DUR * fps))
+    else:
+        frames = [round(s * fps) for s in stills]
+    for f in frames:
+        t = f / fps
+        cr.set_source_rgb(1, 1, 1); cr.paint()
+        cr.save(); scene.draw(cr, t); cr.restore()
+        surf.flush()
+        if proc: proc.stdin.write(bytes(surf.get_data()))
+        else: surf.write_to_png(f"{out}_{f:04d}.png")
+    if proc:
+        proc.stdin.close()
+        if proc.wait() == 0: os.replace(tmp, out)

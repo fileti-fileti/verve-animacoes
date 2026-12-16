@@ -1,0 +1,88 @@
+# Guia de estilo — animações de física quântica (série Einstein / fotoelétrico / Compton)
+
+Implementado no pacote `estilo/` (`from estilo import *`). Scripts de referência em `cenas/`.
+Objetivo: animações novas idênticas em linguagem visual às já feitas.
+
+## 1. Princípios
+- **Fundo branco, sem texto, sem equações e sem rótulos dentro do vídeo.** Textos e legendas entram depois, na edição.
+- **Minimalismo elegante:** poucos elementos, traço limpo, cantos arredondados, sombras suaves, nada de "caixas" decorativas em volta dos elementos. Só desenhe uma caixa quando ela for objeto físico (recipiente, placa de metal, amostra).
+- **Rigor físico real:** cinemática e escalas calculadas (Compton relativístico, K = hν − W, v ∝ √K, inclinação h etc.). Quando algo precisar ser exagerado para ficar visível, a escolha é documentada (ex.: λ = 2λc no Compton).
+- **Comparação lado a lado:** painéis lado a lado no mesmo quadro, com elementos em escala idêntica, para o olho comparar direto. O divisor é no máximo um filete vertical em navy com 15% de opacidade, ou só o espaço vazio.
+- **Narrativa temporal:** cada animação tem fases (entrada → evento → consequência → síntese, como a reta/curva ou o triângulo de vetores) e termina com 2–4 s de quadro parado para narração.
+
+## 2. Formato técnico
+- Quadro de 1920×1080 a 30 fps (quadrado de 1080×1080 nas caixas de gás/fótons), H.264 com CRF 16, `-preset veryfast`, yuv420p e `+faststart`.
+- Desenho em **pycairo** com antialias BEST. Os frames vão direto por pipe ao ffmpeg (rawvideo bgra), sem salvar PNG por frame.
+- Escreve em `.part.mp4` e renomeia ao terminar.
+- Duração típica de 14–34 s.
+- Antes do render completo: 2–3 frames-teste (`--frames t1,t2`) nos momentos mais cheios, conferidos visualmente.
+
+## 3. Paleta
+| Papel | Cor |
+|---|---|
+| Navy (traços estruturais, elétrons, eixos, paredes) | `#14395b` |
+| Azuis de partículas/átomos (sorteados) | `#14395b`, `#1f6f9c`, `#2a9bc4`, `#7fcdea`, `#b7e3f3`, `#4c8fb0` |
+| Teal (fótons "genéricos"/feixe coerente) | `#2a9bc4` |
+| Dourado de destaque (setas de transição, sinais) | `#d9a62e` |
+| Preenchimento de placas/metal/amostra | `#eaf0f5` (metal 2 alternativo: `#f3eee4`) |
+| Íons/núcleos: preenchimento / borda | `#bcdcec` / `#4c8fb0` |
+| Sombra suave | `#8fa6b6` a 22% de opacidade, deslocada (+2/+3, +3/+4 px) |
+| Fóton vermelho / amarelo / azul | `#d8433b` / `#e2a50f` / `#2f63cf` |
+| Raio X (cor fixa, para não sugerir luz visível) | `#5b3fc4` |
+| Espectro contínuo (quando a cor = λ real) | função `wl_rgb(λ)`: Bruton, escurecida para fundo branco, amarelos puxados para âmbar (nunca oliva) |
+
+## 4. Vocabulário visual (elementos e medidas padrão)
+- **Elétron:** disco navy de raio 9,5 px com borda branca de 2 px. No close-up, escala ×1,3 a ×1,9.
+- **Átomo/partícula de gás:** discos de raio 15–32 px nas cores azuis, com borda branca de 0,8–2,2 px e sombra suave.
+- **Íon/núcleo:** disco de raio 21 px, preenchimento `#bcdcec` e borda `#4c8fb0` de 2,4 px, com sombra.
+- **Fóton (pacote de onda):** curva = envelope gaussiano × cosseno. Comprimento L = 150 px, amplitude A = 17 px, σ = 0,26·L, traço de 4,6 px com pontas e junções arredondadas.
+  - O comprimento de onda do desenho codifica a física: vermelho 46 px, amarelo 33 px, azul 24 px, ou λ_px ∝ λ.
+  - O formato é rígido, porque no vácuo v_fase = v_grupo.
+- **Onda contínua clássica:** senoide longa num único traço, com degradê de transparência nas pontas. A versão "quântica" usa várias senoides superpostas, de λ, fase e amplitude diferentes, em tons de azul.
+- **Reemissão clássica:** anéis concêntricos espaçados de λ, com opacidade caindo com o raio.
+- **Absorção/colisão:** anel que se expande de 8 a ~46 px de raio em 0,45 s e some, na cor do fóton.
+- **Elétron ejetado:** se move em linha reta com rastro em degradê (comprimento = v·0,24 s, opacidade de 45%) e some perto da borda. Um elétron novo reaparece no lugar, em fade-in com leve crescimento de escala.
+- **Feixe de luz:** faixa translúcida na cor do fóton, com degradê ao longo do caminho. A opacidade codifica a intensidade (0,07 fraca, 0,12 média, 0,22 forte).
+- **Placa de metal:** retângulo arredondado (raio 16), preenchimento `#eaf0f5` e borda navy de 4 px, com íons em duas fileiras e elétrons livres se agitando (amplitude 3–6 px, fases aleatórias).
+- **Recipiente:** quadrado arredondado (raio 30), preenchimento `#f4f8fb` e borda navy de 7 px. O conteúdo fica recortado no interior.
+- **Diagrama de energia:** o metal é a caixa até E_F, com a parede da barreira em navy de 4 px subindo até E_vac e o nível de vácuo sólido para fora.
+  - Sobre o metal, a referência de E_vac é tracejada (10/9, navy a 45%).
+  - A cota de W é uma seta dupla navy à esquerda.
+  - hν é uma seta na cor do fóton. A parte acima de E_vac (o K) ganha uma faixa translúcida de 22%.
+- **Gráficos:** eixos navy de 3,5 px com pontas de seta e ticks discretos, sem números. Os pontos são discos de raio 9,5 com borda branca; pontos "nulos" (abaixo do limiar) são círculos vazios.
+  - Retas e curvas teóricas: navy de 4 px. Extrapolação: tracejado 12/10.
+  - Guias de ligação: pontilhado 3/7–8 a ~50%.
+  - Quando dá, a escala é a mesma do diagrama vizinho (mesmos px/eV, eixo K = 0 alinhado ao nível de vácuo).
+
+## 5. Movimento
+- Todo surgimento e desaparecimento usa `smooth()` (smoothstep), sem cortes secos. Os fótons entram com fade nos primeiros ~30% do caminho.
+- Velocidades típicas: fótons a 720–820 px/s; no close-up, 300–400 px/s.
+- A velocidade dos elétrons vem da física (√K, ou relativística v/c = |pₑ|/(1+K)).
+- Reflexões em paredes são especulares, pelo "dobramento" das coordenadas (fold). O gás usa colisões elásticas reais entre discos, com massa ∝ r².
+- Eventos repetidos têm cadência regular com jitter. Nos painéis lado a lado, a cadência é sincronizada quando a comparação exige.
+- Morfismos (ex.: troca de metal) duram ~1,6 s com smoothstep. Os elementos antigos ficam esmaecidos (~45%), não somem.
+
+## 6. Física de referência usada
+- **Fotoelétrico:** W = 1,9 eV (perto do césio) e 2,6 eV. Fótons a 700/580/450 nm = 1,77/2,14/2,76 eV. Escala de 180–255 px/eV. h = 4,1357×10⁻¹⁵ eV·s.
+- **Compton:** λ′ = λ + λc(1 − cos θ), com λ = 2λc (~4,9 pm, ~255 keV), para o efeito ficar visível. Compton real (Mo Kα, 71 pm) dá ~7%.
+  - Recuo: pₑ = p − p′, Kₑ = 1/λ − 1/λ′ e v/c = |pₑ|/(1+Kₑ), em unidades de λc e mₑc.
+
+## 7. Entregáveis por pedido
+- MP4 final (render único) + o script `.py`.
+- No chat: um roteiro com os tempos (o que acontece e quando) e as coordenadas-âncora em px para encaixar rótulos e equações na edição.
+- Ressalvas de rigor ditas de forma explícita (o que foi exagerado e por quê).
+- Opcionais sob pedido: fundo transparente (ProRes 4444 / WebM com alfa), loop perfeito, versão lado a lado combinada.
+
+## 8. Animações já feitas (referência)
+| Arquivo | Script | Conteúdo |
+|---|---|---|
+| caixa_atomos / caixa_fotons / lado_a_lado | anim.py | Gás de átomos × feixe coerente de fótons em caixas |
+| fotoeletrico_intensidade | foto.py | Fraca × forte (mesma cor): mais elétrons, mesma velocidade |
+| fotoeletrico_frequencia | foto.py | Vermelho/amarelo/azul com a mesma taxa |
+| fotoeletrico_vermelho_vs_azul | foto.py | Vermelho intenso não ejeta; azul fraco ejeta rápido |
+| fotoeletrico_energia | energia.py | Diagrama de energia, 3 cores, K = hν − W |
+| fotoeletrico_funcao_trabalho | trabalho.py | Poço + gráfico K×ν ao vivo, 2 metais, inclinação h, intercepto −W |
+| compton_1_experimento | compton.py setup | Raios X em bloco leve, a maioria atravessa e alguns espalham |
+| compton_2_colisao | compton.py colisao | Choque único + triângulo p = p′ + pₑ |
+| compton_3_angulo | compton.py angulos | Anel de detectores + curva Δλ(θ) |
+| compton_4_onda_vs_particula | compton.py onda_particula | Thomson clássico (anéis, mesmo λ) × Compton (eventos, recuo, λ maior) |

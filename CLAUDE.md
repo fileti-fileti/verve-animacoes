@@ -1,0 +1,48 @@
+# CLAUDE.md — Animações Verve Científica
+
+## O projeto
+Animações científicas para os vídeos do canal **Verve Científica** (divulgação de física), série de teoria quântica: Einstein e os quanta de luz, efeito fotoelétrico, efeito Compton, e o que vier depois.
+O autor é o Eudão (Prof. Eudes Fileti, físico). Ele escreve o roteiro em texto, pede a animação de um trecho e insere textos, equações e legendas depois, na edição do vídeo.
+
+## Regras inegociáveis
+1. **Siga `docs/GUIA_DE_ESTILO.md`** em toda animação: paleta, medidas, vocabulário visual e movimento. Consistência visual entre as animações é o requisito número 1.
+2. **Nenhum texto, número, equação ou rótulo dentro do vídeo.** Ticks e cotas sem legenda são permitidos.
+3. **Fundo branco.** Transparência só quando for pedida.
+4. **Rigor físico.** Cinemática e escalas calculadas de verdade. Se algo for exagerado para ficar visível, diga explicitamente o quê e por quê.
+5. **Use o pacote `estilo`** (`from estilo import *`) para todos os elementos: elétron, íon, pacote de fóton, flash, rastro, placa, recipiente, feixe, setas e `render()`. Não redesenhe esses elementos à mão. Se faltar um elemento recorrente, adicione-o em `estilo/base.py` e documente no guia.
+6. Não altere scripts de animações já entregues sem pedido. Para uma variação, crie um modo novo ou um arquivo novo.
+
+## Estrutura
+```
+estilo/            pacote com o vocabulário visual e o render (pip install -e .)
+cenas/NN_tema/     um script por animação ou família de animações
+docs/              GUIA_DE_ESTILO.md e ROTEIROS.md (tempos e âncoras de cada vídeo entregue)
+ferramentas/       folha.py (folha de contato das prévias), teste_estilo.py
+referencias/       imagens de inspiração enviadas pelo Eudão
+previews/          PNGs de teste (fora do git)
+renders/NN_tema/   MP4 finais (fora do git)
+```
+
+## Fluxo de trabalho para cada animação nova
+1. Ler o trecho do roteiro e propor em poucas linhas o que a animação mostra: quantas animações, layout e fases. Se o trecho pedir mais de uma animação, dizer quantas e por quê.
+2. Escrever a cena em `cenas/NN_tema/<nome>.py` a partir de `cenas/_modelo.py`.
+3. **Prévia antes do render:** gerar 2–4 quadros nos momentos mais cheios (`--frames t1,t2,...`) em `previews/`, montar a folha com `python ferramentas/folha.py previews/<prefixo>*.png` e **olhar a imagem** (ler o PNG). Corrigir o que estiver feio: sobreposição, corte nas bordas, elemento ilegível.
+4. Fazer o render completo **uma vez** para `renders/NN_tema/<nome>.mp4`.
+5. Entregar:
+   - o caminho do MP4;
+   - um **roteiro de tempos** (tabela de quando acontece o quê);
+   - **coordenadas-âncora** em px para os rótulos que o Eudão vai inserir;
+   - as ressalvas de rigor.
+
+   Registrar o roteiro em `docs/ROTEIROS.md`.
+6. Quando o Eudão aprovar, fazer o commit: `git add -A && git commit -m "<tema>: <animação>"`.
+
+## Técnica
+- Quadro de 1920×1080 a 30 fps, H.264 com CRF 16, preset veryfast e yuv420p. Tudo isso já está em `estilo.render()`.
+- Rodar as cenas sempre pela raiz do repo, com o venv ativo: `python cenas/03_compton/compton.py angulos renders/03_compton/x.mp4`.
+- Os renders levam de 1 a 3 minutos no laptop. Rode em primeiro plano, sem tmux e sem fila.
+
+## Comunicação
+- Português brasileiro, tom informal e direto, sem enchimento. Pode chamar de "Eudão".
+- Diga claramente quando uma ideia dele tiver um problema (físico ou visual) e proponha a alternativa.
+- Para mudanças pequenas, faça edições cirúrgicas. Não reescreva arquivos inteiros sem necessidade.

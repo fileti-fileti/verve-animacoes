@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: verve-animacoes
+Version: 0.1.0
+Summary: Animações científicas do canal Verve Científica
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: pycairo

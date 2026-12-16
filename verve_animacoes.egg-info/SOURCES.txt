@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+estilo/__init__.py
+estilo/base.py
+verve_animacoes.egg-info/PKG-INFO
+verve_animacoes.egg-info/SOURCES.txt
+verve_animacoes.egg-info/dependency_links.txt
+verve_animacoes.egg-info/requires.txt
+verve_animacoes.egg-info/top_level.txt

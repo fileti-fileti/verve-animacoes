@@ -1,0 +1,15 @@
+# ambiente
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# saídas pesadas (ficam no disco, fora do git)
+renders/**
+!renders/.gitkeep
+previews/**
+!previews/.gitkeep
+*.mp4
+*.mov
+*.webm
+*.part.mp4
