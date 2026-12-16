@@ -492,136 +492,257 @@ class SaltoOrbitas:
         return np.array([self.cx + r * math.cos(th), self.cy - r * math.sin(th)]), th
 
 
-# ------------------------------------------------------------------ 7. transições: absorção e emissão
+# ------------------------------------------------------------------ efeitos de transição (cenas de destaque 7 e 8)
+def fx_antecipa(cr, xy, t, T, col, pre=0.6):
+    """Emissão: o elétron acende antes do salto."""
+    if T - pre <= t < T:
+        k = smooth((t - (T - pre)) / pre)
+        brilho(cr, *xy, 20 + 40 * k, col, 1.6 * k)
+
+
+def fx_estouro(cr, p, t, T, col, rot=0.0):
+    """Emissão: estouro no ponto de partida."""
+    age = t - T
+    if 0 <= age < 0.8:
+        brilho(cr, *p, 40 + 90 * smooth(age / 0.8), col, 1.7 * (1 - smooth(age / 0.8)))
+        estouro(cr, *p, age, col, 0.6, 80, 10, rot)
+        flash(cr, *p, age, col, 60, 0.55)
+        flash(cr, *p, age - 0.14, col, 48, 0.55)
+
+
+def fx_implosao(cr, p, t, T, col, rot=0.0, dur=0.5):
+    """Absorção: raios convergem e o brilho se contrai sobre o ponto até T; depois um lampejo curto."""
+    age = t - (T - dur)
+    if 0 <= age < dur:
+        k = age / dur
+        brilho(cr, *p, 120 - 85 * smooth(k), col, 1.7 * smooth(k))
+        estouro(cr, *p, age, col, dur, 80, 10, rot, inverso=True)
+    a2 = t - T
+    if 0 <= a2 < 0.35:
+        brilho(cr, *p, 34, col, 1.6 * (1 - smooth(a2 / 0.35)))
+        flash(cr, *p, a2, col, 36, 0.35)
+
+
+def fx_chegada(cr, p, t, Tc, col):
+    """Elétron reaparece na órbita de destino: brilho que se abre e some."""
+    ag = t - Tc
+    if 0 <= ag < 0.7: brilho(cr, *p, 22 + 30 * smooth(ag / 0.7), col, 0.8 * (1 - smooth(ag / 0.7)))
+
+
+def foton_sai(cr, p, d, t, T, col, lam, dist):
+    """Fóton com halo saindo de p na direção d a partir de T."""
+    if t < T: return
+    u = C_FOT * (t - T)
+    a = smooth(u / 60) * (1 - smooth((u - dist + 120) / 120))
+    packet(cr, np.asarray(p) + u * np.asarray(d), d, lam, a, col, glow=1.0)
+
+
+def foton_chega(cr, p, d, t, T, col, lam, dist):
+    """Fóton com halo viajando na direção d e chegando em p no instante T (some nos últimos 40 px)."""
+    u = C_FOT * (T - t)                       # distância que ainda falta
+    if u < 0 or u > dist: return
+    a = smooth((dist - u) / (0.3 * dist)) * smooth(u / 40)
+    packet(cr, np.asarray(p) - u * np.asarray(d), d, lam, a, col, glow=1.0)
+
+
+class Eletron:
+    """Elétron que ocupa órbitas em sequência, sumindo e reaparecendo.
+    segs: (n, th_ref, t_ref, t0, t1, fade_in, fade_out); t0 = começa a aparecer, t1 = começa a sumir."""
+    def __init__(self, cx, cy, r, w, segs):
+        self.cx, self.cy, self.r, self.w, self.segs = cx, cy, r, w, segs
+
+    def th(self, i, t):
+        n, thr, tr, *_ = self.segs[i]; return thr + self.w[n] * (t - tr)
+
+    def xy(self, n, th): return self.cx + self.r[n] * math.cos(th), self.cy - self.r[n] * math.sin(th)
+
+    def estados(self, t):
+        out = []
+        for i, (n, thr, tr, t0, t1, fi, fo) in enumerate(self.segs):
+            if t < t0: continue
+            fin = 1.0 if fi <= 0 else smooth((t - t0) / fi)
+            a = fin * (1 - smooth((t - t1) / fo))
+            if a > 0.01: out.append((n, self.th(i, t), a, 0.6 + 0.4 * fin, t - t0))
+        return out
+
+    def draw(self, cr, t):
+        for n, th, a, s, age in self.estados(t):
+            eletron_em(cr, self.cx, self.cy, self.r[n], th, self.w[n], a, s, age)
+
+
+def halo_orbita(cr, cx, cy, r, col, h):
+    halo_traco(cr, lambda: (cr.new_sub_path(), cr.arc(cx, cy, r, 0, 2 * math.pi)), col, h, 4.0)
+
+
+def pulso(t, tc, sub=0.15, desc=1.0):
+    """0 -> 1 -> 0 em torno de tc (subida rápida, descida lenta)."""
+    if t < tc - sub or t > tc + desc: return 0.0
+    return smooth((t - tc + sub) / sub) if t < tc else 1 - smooth((t - tc) / desc)
+
+
+# ------------------------------------------------------------------ 7. transições: absorção e emissão (versão com brilho)
 class Transicoes:
-    """Mesma cena da 5 (n = 1, 2, 3). Começa no ângulo final da 5, em n = 2.
-    Fóton de 656 nm (3<->2 do hidrogênio) chega pela esquerda e é absorvido: 2 -> 3. Em n = 3 não irradia.
-    Depois emite um fóton igual e volta a n = 2."""
+    """Começa com o visual da 5 (contínuo + estacionárias pontilhadas, elétron em n = 2 no ângulo final da 5)
+    e em 1,2 s vira a versão de destaque: contínuo some, órbitas n = 1, 2, 3 sólidas nas cores COR_NIVEL.
+    Absorção 2 -> 3 de um fóton de 656 nm (implosão) e, após uma pausa em n = 3 sem irradiar,
+    emissão 3 -> 2 de um fóton igual (estouro)."""
     E = OrbitasEstacionarias
     CX, CY = E.CX, E.CY
+    MORPH = (0.3, 1.5)
+    J = 0.3                                       # some -> reaparece
 
     def __init__(self):
         RN, T2 = self.E.RN, self.E.T2
-        w = {n: 2 * math.pi / (T2 * (r / 168.0) ** 1.5) for n, r in RN.items()}
+        self.RN = RN
+        self.w = {n: 2 * math.pi / (T2 * (r / 168.0) ** 1.5) for n, r in RN.items()}
         n_, t0_, _ = self.E.SLOTS[-1]
-        th_ini = math.pi / 2 + 2.3 * (len(self.E.SLOTS) - 1) + w[2] * (self.E.DUR - t0_)
-        th2 = lambda t: th_ini + w[2] * t
-        # absorção quando o elétron estiver do lado esquerdo (cos θ mínimo) entre 3,2 e 5,6 s
-        ts = np.arange(3.2, 5.6, 0.002)
+        th_ini = math.pi / 2 + 2.3 * (len(self.E.SLOTS) - 1) + self.w[2] * (self.E.DUR - t0_)
+        th2 = lambda t: th_ini + self.w[2] * t
+        ts = np.arange(3.6, 6.0, 0.002)                    # absorção com o elétron do lado esquerdo
         self.t_abs = float(ts[np.argmin([math.cos(th2(x)) for x in ts])])
-        th_abs = th2(self.t_abs)
-        t3 = self.t_abs + SaltoOrbitas.FO + SaltoOrbitas.GAP
-        th3 = lambda t: th_abs + w[3] * (t - t3)
-        # emissão quando o elétron em n = 3 estiver do lado direito (cos θ máximo) entre +3,5 e +6,5 s
-        ts = np.arange(self.t_abs + 3.5, self.t_abs + 6.5, 0.002)
+        self.th_abs = th2(self.t_abs)
+        t3 = self.t_abs + self.J
+        th3 = lambda t: self.th_abs + self.w[3] * (t - t3)
+        ts = np.arange(self.t_abs + 3.5, self.t_abs + 6.5, 0.002)   # emissão com o elétron do lado direito
         self.t_em = float(ts[np.argmax([math.cos(th3(x)) for x in ts])])
-        th_em = th3(self.t_em)
-        t2b = self.t_em + SaltoOrbitas.FO + SaltoOrbitas.GAP
-        self.salto = SaltoOrbitas(self.CX, self.CY, [
-            (RN[2], w[2], th_ini, 0.0, self.t_abs),
-            (RN[3], w[3], th_abs, t3, self.t_em),
-            (RN[2], w[2], th_em, t2b, 999.0)])
-        self.p_abs = np.array([self.CX + RN[2] * math.cos(th_abs), self.CY - RN[2] * math.sin(th_abs)])
-        self.p_em = np.array([self.CX + RN[3] * math.cos(th_em), self.CY - RN[3] * math.sin(th_em)])
+        self.th_em = th3(self.t_em)
+        self.el = Eletron(self.CX, self.CY, RN, self.w, [
+            (2, th_ini, 0.0, 0.0, self.t_abs - 0.06, 0, 0.12),
+            (3, self.th_abs, t3, t3, self.t_em - 0.06, 0.25, 0.12),
+            (2, self.th_em, self.t_em + self.J, self.t_em + self.J, 999, 0.25, 0.1)])
+        self.p_abs = np.array(self.el.xy(2, self.th_abs)); self.p_abs3 = np.array(self.el.xy(3, self.th_abs))
+        self.p_em = np.array(self.el.xy(3, self.th_em)); self.p_em2 = np.array(self.el.xy(2, self.th_em))
         self.d_em = (self.p_em - [self.CX, self.CY]) / RN[3]
-        self.x_in = -100.0
-        self.t_in = self.t_abs - (self.p_abs[0] - self.x_in) / C_FOT
         self.col, self.lam = wl_rgb(LAM_HA), lam_px(LAM_HA)
-        self.DUR = t2b + 4.0
+        self.DUR = self.t_em + self.J + 4.0
 
     def draw(self, cr, t):
-        for r in self.E().cont: orbita(cr, self.CX, self.CY, r, 0.13, 1.4, None)
-        for r in self.E.RN.values(): orbita(cr, self.CX, self.CY, r, 0.9, 2.8)
+        m = smooth((t - self.MORPH[0]) / (self.MORPH[1] - self.MORPH[0]))
+        for r in self.E().cont: orbita(cr, self.CX, self.CY, r, 0.13 * (1 - m), 1.4, None)
+        pc, J = self.col, self.J
+        for n, r in self.RN.items():
+            orbita(cr, self.CX, self.CY, r, 0.9 * (1 - m), 2.8)
+            orbita_estacionaria(cr, self.CX, self.CY, r, COR_NIVEL[n], 0.95 * m, 4.0)
+        # halos de transição nas órbitas
+        halo_orbita(cr, self.CX, self.CY, self.RN[2], pc, pulso(t, self.t_abs, 0.5, 0.5))      # partida (absorção)
+        halo_orbita(cr, self.CX, self.CY, self.RN[3], pc, pulso(t, self.t_abs + J, 0.1, 1.2))  # chegada
+        halo_orbita(cr, self.CX, self.CY, self.RN[3], pc, pulso(t, self.t_em, 0.6, 0.6))       # partida (emissão)
+        halo_orbita(cr, self.CX, self.CY, self.RN[2], pc, pulso(t, self.t_em + J, 0.1, 1.2))   # chegada
         ion(cr, self.CX, self.CY)
-        self.salto.draw(cr, t)
-        # fóton absorvido: entra pela esquerda (fade nos primeiros 30%) e some ao chegar no elétron
-        if self.t_in <= t < self.t_abs + 0.05:
-            x = self.x_in + C_FOT * (t - self.t_in)
-            a = smooth((x - self.x_in) / (0.3 * (self.p_abs[0] - self.x_in))) * (1 - smooth((x - self.p_abs[0] + 60) / 60))
-            packet(cr, (x, self.p_abs[1]), (1, 0), self.lam, a, self.col)
-        flash(cr, *self.p_abs, t - self.t_abs, self.col, 46, 0.45)
-        # emissão: flash no ponto em n = 3 e fóton igual saindo radialmente
-        flash(cr, *self.p_em, t - self.t_em, self.col, 46, 0.45)
-        foton_radial(cr, self.p_em, self.d_em, t, self.t_em, self.col, self.lam, 900)
+        # absorção: fóton chega pela esquerda e implode no elétron
+        foton_chega(cr, self.p_abs, (1, 0), t, self.t_abs, pc, self.lam, self.p_abs[0] + 100)
+        fx_implosao(cr, self.p_abs, t, self.t_abs, pc, self.th_abs)
+        fx_chegada(cr, self.p_abs3, t, self.t_abs + J, pc)
+        # emissão
+        for n, th, a, s, age in self.el.estados(t):
+            if n == 3: fx_antecipa(cr, self.el.xy(3, th), t, self.t_em, pc)
+        fx_estouro(cr, self.p_em, t, self.t_em, pc, self.th_em)
+        foton_sai(cr, self.p_em, self.d_em, t, self.t_em, pc, self.lam, 900)
+        fx_chegada(cr, self.p_em2, t, self.t_em + J, pc)
+        self.el.draw(cr, t)
 
 
-# ------------------------------------------------------------------ 8. Delta E = h f: átomo + diagrama de níveis
+# ------------------------------------------------------------------ 8. Delta E = h f: átomo + diagrama (emissão 3->2, absorção 2->4)
 class DeltaE:
     """Esquerda: átomo (n = 2..5, r = 16 n^2; n = 1 cairia dentro do núcleo desenhado e é omitida).
-    Direita: E_n = -13,6/n^2 eV, n = 2..5, a 255 px/eV (mesma escala do diagrama do fotoelétrico; n = 1 ficaria em y ~ 3600). Transições 3->2 (656 nm) e 4->2 (486 nm):
-    seta na cor do fóton com comprimento = Delta E; fóton com cor e lambda reais. Entre as duas, o elétron
-    é reposto em n = 4 por fade (reinício, não transição)."""
+    Direita: E_n = -13,6/n^2 eV, n = 2..5, a 255 px/eV (escala do fotoelétrico; n = 1 ficaria em y ~ 3600).
+    Órbita e nível de mesmo n com a mesma cor (COR_NIVEL).
+    Emissão 3 -> 2 (656 nm): antecipação, estouro, fóton sai; seta vermelha DESCE e solta um fóton ondulado.
+    Absorção 2 -> 4 (486 nm): fóton chega, implosão, elétron reaparece em n = 4; no diagrama o fóton ondulado
+    chega à seta azul-ciano, que SOBE."""
     DUR = 15.0
     AX, AY, R1 = 480.0, 540.0, 16.0
-    TN2 = 1.0                                     # período em n = 2 (T ∝ n^3)
-    Y0, S = 120.0, 255.0                          # E = 0 em y = 120; px por eV (igual ao fotoelétrico)
-    XL0, XL1 = 1100.0, 1720.0                     # extensão dos níveis
-    COLX = {3: 1330.0, 4: 1490.0}                 # coluna de cada transição no diagrama
-    T_A, T_B = 2.6, 9.6                           # instantes das transições 3->2 e 4->2
-    RESET = (6.6, 7.6)                            # some de n = 2 / reaparece em n = 4
+    TN2 = 1.0
+    Y0, S = 120.0, 255.0
+    XL0, XL1 = 1080.0, 1660.0
+    XA, XB, XE = 1270.0, 1430.0, 1350.0          # seta da emissão, seta da absorção, elétron no diagrama
+    T_A = 3.6
+    PRE, J, ARROW = 0.6, 0.3, 0.5
+    T_E0 = 1.8
 
     def __init__(self):
         self.w = {n: 2 * math.pi / (self.TN2 * (n / 2) ** 3) for n in range(2, 6)}
         self.r = {n: self.R1 * n * n for n in range(2, 6)}
-        # ângulos de chegada escolhidos para os fótons saírem para áreas livres
-        self.thA, self.thB = math.radians(140), math.radians(215)
-        self.trans = {3: (self.T_A, self.thA, LAM_HA), 4: (self.T_B, self.thB, LAM_HB)}
+        self.thA = math.radians(140)
+        # absorção perto de 8,6 s com o elétron (em n = 2) apontando para baixo-esquerda (~215°)
+        base = self.T_A + self.J + ((math.radians(215) - self.thA) % (2 * math.pi)) / self.w[2]
+        T2 = 2 * math.pi / self.w[2]
+        self.T_B = base + round((8.6 - base) / T2) * T2
+        self.thB = self.thA + self.w[2] * (self.T_B - self.T_A - self.J)
+        A, B, J = self.T_A, self.T_B, self.J
+        self.el = Eletron(self.AX, self.AY, self.r, self.w, [
+            (3, self.thA, A, self.T_E0, A - 0.06, 0.4, 0.12),
+            (2, self.thA, A + J, A + J, B - 0.06, 0.25, 0.12),
+            (4, self.thB, B + J, B + J, 999, 0.25, 0.1)])
+        self.cA, self.cB = wl_rgb(LAM_HA), wl_rgb(LAM_HB)
 
     def yE(self, n): return self.Y0 + self.S * 13.6 / n ** 2
 
-    def eletron_atomo(self, cr, t):
-        FO, GAP = SaltoOrbitas.FO, SaltoOrbitas.GAP
-        A, B = self.T_A, self.T_B
-        r0, r1 = self.RESET
-        def seg(n, th_ref, t_ref, t0, t1, primeiro=False):
-            if t < t0 or t > t1 + FO: return
-            fin = 1.0 if primeiro else smooth((t - t0) / FO)
-            fout = 1 - smooth((t - t1) / FO)
-            th = th_ref + self.w[n] * (t - t_ref)
-            eletron_em(cr, self.AX, self.AY, self.r[n], th, self.w[n], fin * fout, 0.6 + 0.4 * fin, t - t0)
-        seg(3, self.thA, A, 0.0, A, True)
-        seg(2, self.thA, A + FO + GAP, A + FO + GAP, r0)
-        seg(4, self.thB, B, r1, B)
-        seg(2, self.thB, B + FO + GAP, B + FO + GAP, 999)
-
-    def nivel_e(self, cr, t):
-        """Elétron no diagrama: mesmo esquema de some/reaparece."""
-        FO, GAP = SaltoOrbitas.FO, SaltoOrbitas.GAP
-        A, B = self.T_A, self.T_B
-        r0, r1 = self.RESET
-        for n, x, t0, t1, prim in ((3, self.COLX[3], 0, A, True), (2, self.COLX[3], A + FO + GAP, r0, False),
-                                   (4, self.COLX[4], r1, B, False), (2, self.COLX[4], B + FO + GAP, 999, False)):
-            if t < t0 or t > t1 + FO: continue
-            fin = 1.0 if prim else smooth((t - t0) / FO)
-            fout = 1 - smooth((t - t1) / FO)
-            ponto(cr, x + 30, self.yE(n), fin * fout, 0.6 + 0.4 * fin)
+    def entrada(self, n, t): return smooth((t - (0.2 + 0.25 * (n - 2))) / 1.0)
 
     def draw(self, cr, t):
-        def f():
-            # ---- átomo
-            for n in range(2, 6): orbita(cr, self.AX, self.AY, self.r[n], 0.9, 2.8)
-            ion(cr, self.AX, self.AY)
-            self.eletron_atomo(cr, t)
-            for n, (tt, th, nm) in self.trans.items():
-                col = wl_rgb(nm)
-                p = np.array([self.AX + self.r[n] * math.cos(th), self.AY - self.r[n] * math.sin(th)])
-                d = np.array([math.cos(th), -math.sin(th)])
-                flash(cr, *p, t - tt, col, 46, 0.45)
-                foton_radial(cr, p, d, t, tt, col, lam_px(nm), 470 - self.r[n] + 40)
-            # ---- diagrama de níveis
-            dashed_line(cr, [(self.XL0, self.Y0), (self.XL1, self.Y0)])
-            for n in range(2, 6):
-                y = self.yE(n)
-                cr.move_to(self.XL0, y); cr.line_to(self.XL1, y)
-                cr.set_source_rgba(*NAVY, 1); cr.set_line_width(4); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
-            for n, (tt, th, nm) in self.trans.items():
-                k = smooth((t - tt) / 0.45)
-                if k <= 0: continue
-                x, ya, yb = self.COLX[n], self.yE(n) + 6, self.yE(2) - 6
-                arrow(cr, x, ya, x, ya + (yb - ya) * k, wl_rgb(nm), 1.0, 4.6, 16)
-            self.nivel_e(cr, t)
-            divisor(cr)
-        fade_group(cr, smooth(t / 0.8), f)
+        A, B, J, AR = self.T_A, self.T_B, self.J, self.ARROW
+        cA, cB = self.cA, self.cB
+        # halos (n, cor, intensidade) — mesmos tempos no átomo e no diagrama
+        hal = [(3, cA, pulso(t, A, self.PRE, 0.6)), (2, cA, pulso(t, A + J, 0.1, 1.2)),
+               (2, cB, pulso(t, B, 0.5, 0.5)), (4, cB, pulso(t, B + J, 0.1, 1.2))]
+        # ---------------- átomo
+        for n in range(2, 6):
+            orbita_estacionaria(cr, self.AX, self.AY, self.r[n], COR_NIVEL[n], 0.95, 4.0, 1.0, self.entrada(n, t))
+        for n, c, h in hal: halo_orbita(cr, self.AX, self.AY, self.r[n], c, h)
+        ion(cr, self.AX, self.AY)
+        # emissão 3 -> 2
+        pA = np.array(self.el.xy(3, self.thA)); pA2 = np.array(self.el.xy(2, self.thA))
+        dA = np.array([math.cos(self.thA), -math.sin(self.thA)])
+        for n, th, a, s, age in self.el.estados(t):
+            if n == 3: fx_antecipa(cr, self.el.xy(3, th), t, A, cA, self.PRE)
+        fx_estouro(cr, pA, t, A, cA, self.thA)
+        foton_sai(cr, pA, dA, t, A, cA, lam_px(LAM_HA), 470 - self.r[3] + 40)
+        fx_chegada(cr, pA2, t, A + J, cA)
+        # absorção 2 -> 4: fóton vem de fora, radialmente, até o elétron em n = 2
+        pB = np.array(self.el.xy(2, self.thB)); pB4 = np.array(self.el.xy(4, self.thB))
+        dB = -np.array([math.cos(self.thB), -math.sin(self.thB)])      # aponta para dentro
+        foton_chega(cr, pB, dB, t, B, cB, lam_px(LAM_HB), 420)
+        fx_implosao(cr, pB, t, B, cB, self.thB)
+        fx_chegada(cr, pB4, t, B + J, cB)
+        self.el.draw(cr, t)
+        # ---------------- diagrama
+        dashed_line(cr, [(self.XL0, self.Y0), (self.XL1, self.Y0)], a=0.45 * self.entrada(2, t))
+        for n in range(2, 6):
+            nivel(cr, self.XL0, self.XL1, self.yE(n), COR_NIVEL[n], 0.95, 5.0, 1.0, self.entrada(n, t))
+        for n, c, h in hal:
+            y = self.yE(n); halo_traco(cr, lambda y=y: (cr.move_to(self.XL0, y), cr.line_to(self.XL1, y)), c, h, 5.0)
+        # seta da emissão: desce de n = 3 a n = 2, depois solta o fóton ondulado
+        k = smooth((t - A) / AR)
+        if k > 0:
+            ya, yb = self.yE(3) + 8, self.yE(2) - 8; yt = ya + (yb - ya) * k
+            seta_brilho(cr, self.XA, ya, self.XA, yt, cA, 1.0, 6.0, 24, 1.0)
+            if k < 1: brilho(cr, self.XA, yt, 34, cA, 1.0)
+            ag = t - (A + AR)
+            if 0 <= ag < 0.6: brilho(cr, self.XA, yb, 26 + 30 * smooth(ag / 0.6), cA, 1 - smooth(ag / 0.6))
+            if ag >= 0:
+                u = C_FOT * ag; ym = (ya + yb) / 2
+                a = smooth(u / 50) * (1 - smooth((u - 220) / 90))
+                packet(cr, (self.XA - 30 - u, ym), (-1, 0), lam_px(LAM_HA), a, cA, L=110, A=13, lw=4.0, glow=1.0)
+        # absorção: fóton ondulado chega pela direita até a seta; depois a seta sobe de n = 2 a n = 4
+        ym = (self.yE(2) + self.yE(4)) / 2
+        u = C_FOT * (B - t)
+        if 0 <= u <= 300:
+            a = smooth((300 - u) / 90) * smooth(u / 30)
+            packet(cr, (self.XB + 30 + u, ym), (-1, 0), lam_px(LAM_HB), a, cB, L=110, A=13, lw=4.0, glow=1.0)
+        k = smooth((t - B) / AR)
+        if k > 0:
+            ya, yb = self.yE(2) - 8, self.yE(4) + 8; yt = ya + (yb - ya) * k
+            seta_brilho(cr, self.XB, ya, self.XB, yt, cB, 1.0, 6.0, 24, 1.0)
+            if k < 1: brilho(cr, self.XB, yt, 34, cB, 1.0)
+            ag = t - (B + AR)
+            if 0 <= ag < 0.6: brilho(cr, self.XB, yb, 26 + 30 * smooth(ag / 0.6), cB, 1 - smooth(ag / 0.6))
+        if 0 <= t - B < 0.35: brilho(cr, self.XB, self.yE(2), 30, cB, 1.4 * (1 - (t - B) / 0.35))
+        # elétron no diagrama: chega ao nível de destino junto com a ponta da seta
+        for n, th, a, s, age in self.el.estados(t):
+            if n != 3 and age < AR - J: continue
+            ponto(cr, self.XE, self.yE(n), a, s)
+        divisor(cr)
 
 
 MODOS = {"colapso": Colapso, "sem_radiacao": SemRadiacao,

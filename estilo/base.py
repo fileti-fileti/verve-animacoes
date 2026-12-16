@@ -83,17 +83,20 @@ def ion(cr, x, y, r=R_ION):
     cr.set_source_rgba(*ION_E, 1); cr.set_line_width(2.4); cr.stroke()
 
 
-def packet(cr, c, d, lam_px, a=1.0, col=TEAL, L=PK_L, A=PK_A, lw=PK_LW):
-    """Photon wave packet centred at c, travelling along unit vector d (screen coords)."""
+def packet(cr, c, d, lam_px, a=1.0, col=TEAL, L=PK_L, A=PK_A, lw=PK_LW, glow=0.0):
+    """Photon wave packet centred at c, travelling along unit vector d (screen coords).
+    glow > 0: soft halo under the curve (highlight scenes; default off keeps the series look)."""
     if a <= 0.01: return
     d = np.asarray(d, float); n = np.array([-d[1], d[0]])
     u = np.linspace(-L / 2, L / 2, 220)
     y = A * np.exp(-(u / (L * 0.26)) ** 2) * np.cos(2 * np.pi * u / lam_px)
     pts = np.asarray(c) + u[:, None] * d + y[:, None] * n
-    cr.move_to(*pts[0])
-    for p in pts[1:]: cr.line_to(*p)
-    cr.set_source_rgba(*col, a); cr.set_line_width(lw)
-    cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
+    cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND)
+    passes = [(lw * 4.5, 0.07 * glow), (lw * 2.4, 0.14 * glow)] if glow > 0 else []
+    for w_, al in passes + [(lw, 1.0)]:
+        cr.move_to(*pts[0])
+        for p in pts[1:]: cr.line_to(*p)
+        cr.set_source_rgba(*col, a * al); cr.set_line_width(w_); cr.stroke()
 
 
 def flash(cr, x, y, age, col, rmax=38, dur=0.45):
@@ -201,6 +204,89 @@ def frentes(cr, cx, cy, t, nasc, C, rmax, col=TEAL):
         if al <= 0.005: continue
         cr.new_sub_path(); cr.arc(cx, cy, r, 0, 2 * math.pi)
         cr.set_source_rgba(*col, al); cr.set_line_width(2.8 + 1.8 * s); cr.stroke()
+
+
+# ---------------------------------------------------------------- glow ("glamour") elements for highlight scenes
+def brilho(cr, x, y, r, col, a=1.0):
+    """Soft radial halo: colour at the centre fading to transparent at radius r."""
+    if a <= 0.01 or r <= 0: return
+    g = cairo.RadialGradient(x, y, 0, x, y, r)
+    g.add_color_stop_rgba(0, *col, 0.55 * a); g.add_color_stop_rgba(0.35, *col, 0.22 * a); g.add_color_stop_rgba(1, *col, 0)
+    cr.arc(x, y, r, 0, 2 * math.pi); cr.set_source(g); cr.fill()
+
+
+def estouro(cr, x, y, age, col, dur=0.6, rmax=70, nraios=10, rot=0.0, inverso=False):
+    """Burst for emission in highlight scenes: short radial rays that fly out and fade.
+    inverso=True: implosion for absorption (rays converge onto the point and vanish at age = dur)."""
+    if not (0 <= age < dur): return
+    k = age / dur
+    if inverso:
+        e = 1 - k ** 2                      # sai de longe e converge
+        al = 0.9 * smooth(k / 0.4)
+        wl = 0.6 + 3.2 * k
+    else:
+        e = 1 - (1 - k) ** 3
+        al = 0.9 * (1 - k)
+        wl = 3.2 * (1 - k) + 0.6
+    r0, r1 = 14 + rmax * 0.55 * e, 14 + rmax * e
+    cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(nraios):
+        f = rot + 2 * math.pi * i / nraios
+        c, s_ = math.cos(f), math.sin(f)
+        cr.move_to(x + r0 * c, y + r0 * s_); cr.line_to(x + r1 * c, y + r1 * s_)
+        cr.set_source_rgba(*col, al); cr.set_line_width(wl); cr.stroke()
+
+
+COR_NIVEL = {1: hexc("#14395b"), 2: hexc("#1f6f9c"), 3: hexc("#2a9bc4"), 4: hexc("#7fcdea"), 5: hexc("#b7e3f3")}
+
+
+def halo_traco(cr, build, col, a=1.0, lw=4.0):
+    """Only the soft halo of a stroke (no core): used to make a coloured line 'light up' in another colour."""
+    if a <= 0.01: return
+    cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND)
+    for w_, al in ((lw * 5.0, 0.10), (lw * 2.6, 0.22)):
+        cr.new_path(); build(); cr.set_source_rgba(*col, a * al); cr.set_line_width(w_); cr.stroke()
+
+
+def traco_brilho(cr, build, col, a=1.0, lw=4.0, glow=1.0):
+    """Stroke with a soft halo. build() must create the path (it is called once per pass)."""
+    if a <= 0.01: return
+    cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND)
+    for w_, al in ((lw * 4.0, 0.06 * glow), (lw * 2.2, 0.13 * glow), (lw, 1.0)):
+        if al <= 0: continue
+        cr.new_path(); build(); cr.set_source_rgba(*col, a * al); cr.set_line_width(w_); cr.stroke()
+
+
+def orbita_estacionaria(cr, cx, cy, r, col, a=1.0, lw=4.0, glow=1.0, frac=1.0, k=1.0):
+    """Stationary orbit for highlight scenes: solid coloured ring with halo. frac < 1 draws only an arc (entry)."""
+    if frac <= 0: return
+    def b():
+        cr.save(); cr.translate(cx, cy); cr.scale(1, k)
+        cr.arc_negative(0, 0, r, -math.pi / 2, -math.pi / 2 - 2 * math.pi * min(frac, 1.0)); cr.restore()
+    traco_brilho(cr, b, col, a, lw, glow)
+
+
+def nivel(cr, x0, x1, y, col, a=1.0, lw=5.0, glow=1.0, frac=1.0):
+    """Energy level for highlight scenes: coloured line with halo; frac < 1 draws it left to right."""
+    if frac <= 0: return
+    traco_brilho(cr, lambda: (cr.move_to(x0, y), cr.line_to(x0 + (x1 - x0) * min(frac, 1.0), y)), col, a, lw, glow)
+
+
+def seta_brilho(cr, x0, y0, x1, y1, col, a=1.0, lw=6.0, head=24, glow=1.0):
+    """Straight arrow with halo (transition arrows in level diagrams)."""
+    L = math.hypot(x1 - x0, y1 - y0)
+    if a <= 0.01 or L < 2: return
+    ux, uy = (x1 - x0) / L, (y1 - y0) / L
+    bx, by = x1 - ux * head * 0.7, y1 - uy * head * 0.7
+    traco_brilho(cr, lambda: (cr.move_to(x0, y0), cr.line_to(bx, by)), col, a, lw, glow)
+    hw = head * 0.48
+    def tri():
+        cr.move_to(x1, y1); cr.line_to(x1 - ux * head - uy * hw, y1 - uy * head + ux * hw)
+        cr.line_to(x1 - ux * head + uy * hw, y1 - uy * head - ux * hw); cr.close_path()
+    for w_, al in ((lw * 2.2, 0.13 * glow), (0, 1.0)):
+        cr.new_path(); tri(); cr.set_source_rgba(*col, a * al)
+        if w_: cr.set_line_width(w_); cr.stroke()
+        else: cr.fill()
 
 
 # ---------------------------------------------------------------- graphs and diagram arrows

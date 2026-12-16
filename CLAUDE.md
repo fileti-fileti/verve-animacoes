@@ -17,6 +17,12 @@ O autor é o Eudão (Prof. Eudes Fileti, físico). Ele escreve o roteiro em text
 - **Fechar:** `/end-session` registra os roteiros, atualiza STATUS e JOURNAL, limpa as prévias e faz commit + push (com OK do Eudão).
 - `docs/STATUS.md` é a foto atual do projeto e `docs/JOURNAL.md` é o diário cronológico. Ambos são a memória entre sessões: mantenha-os curtos e verdadeiros.
 - Hooks sonoros (`.claude/settings.json`): o som Glass toca quando você termina e o Ping quando está esperando o Eudão. Antes de uma pergunta ou permissão importante, deixe a pergunta clara na última linha.
+- **Economia de contexto:** o Claude não vê o contador de tokens, então usa sinais. Ao fim da entrega em que qualquer um deles ocorrer, ponha na primeira linha: "⚠️ Contexto longo: sugiro `/end-session` e reiniciar." Os sinais são:
+  - 3 animações entregues na sessão (contando refações);
+  - ~15 imagens de prévia lidas;
+  - a conversa já passou por uma compactação automática.
+  O Eudão confere com `/context`.
+- **Prévias baratas:** folhas com `-w 480` (¼ dos pixels da padrão) e no máximo 4 quadros. Recorte em resolução cheia só para conferir detalhe fino.
 
 ## Estrutura
 ```
