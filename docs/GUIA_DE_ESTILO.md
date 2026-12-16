@@ -49,6 +49,8 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 - **Seta curva (`seta_curva`):** dourada, de 4 px, para ligar elementos ao longo de um arco.
 - **Órbitas estacionárias:** pontilhadas, de 2,8 px a 90%, sobre o contínuo fino de órbitas clássicas (1,4 px a 13%). A troca entre elas é feita com o elétron sumindo e reaparecendo (fade de 0,4 s, 0,2 s vazio, reaparece crescendo de 0,6 para 1), nunca em movimento.
 - **Raciocínio circular:** o resto do quadro esmaece para 45%, duas marcas douradas radiais (36 px, 5 px) recebem os rótulos e um arco dourado com seta (6 px, cauda em degradê) gira junto com o elétron. Cada marca pulsa (mais grossa + `flash` dourado) quando o arco passa.
+- **Transição entre órbitas:** o elétron some e reaparece, como nas órbitas estacionárias. Na absorção, o fóton chega ao elétron, há um `flash` na cor do fóton e o elétron reaparece na órbita de cima. Na emissão, há um `flash` no ponto da órbita de cima, o fóton sai na direção radial e o elétron reaparece na de baixo. No close-up do átomo, os fótons andam a 380 px/s, com λ_px = 46·λ/700 nm e cor `wl_rgb(λ)`.
+- **Diagrama de níveis do átomo:** níveis navy de 4 px, E = 0 tracejado (10/9, 45%) e escala de 255 px/eV, a do fotoelétrico. A seta de ΔE fica na cor do fóton (4,6 px) e o elétron é um `ponto` sobre o nível, deslocado 30 px da seta.
 - **Gráficos no `estilo`:** `eixos`, `tick`, `ponto` (`vazio=True` para ponto nulo) e `curva` (`dash=(12, 10)` para extrapolação, `(3, 8)` para guias).
 - **Absorção/colisão:** anel que se expande de 8 a ~46 px de raio em 0,45 s e some, na cor do fóton.
 - **Elétron ejetado:** se move em linha reta com rastro em degradê (comprimento = v·0,24 s, opacidade de 45%) e some perto da borda. Um elétron novo reaparece no lugar, em fade-in com leve crescimento de escala.
@@ -103,3 +105,5 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 | bohr_5_orbitas_estacionarias | bohr.py estacionarias | Órbitas estacionárias n = 1, 2, 3 no meio do contínuo; o elétron só ocupa essas |
 | bohr_5a_argumento_circular | bohr.py argumento_circular | A órbita n = 2 como laço: arco dourado gira com o elétron e pulsa em duas marcas (rótulos na edição) |
 | bohr_6_momento_angular | bohr.py momento_angular | L contínuo (r ∝ L²) → L = nħ, r = n²a₀; vetor L e gráfico r × L |
+| bohr_7_transicoes | bohr.py transicoes | Absorção 2→3 e emissão 3→2 com fóton de 656 nm; sem emissão em órbita |
+| bohr_8_delta_E | bohr.py delta_E | Átomo + diagrama de níveis: 3→2 (656 nm) × 4→2 (486 nm), ΔE = hf |
