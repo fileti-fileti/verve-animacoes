@@ -158,6 +158,49 @@ def fold(x, a, b):
     return np.where(y <= Wd, a + y, a + 2 * Wd - y)
 
 
+# ---------------------------------------------------------------- atom / orbit elements
+def orbita(cr, cx, cy, r, a=0.42, lw=2.0, dash=(3, 7)):
+    """Electron orbit: thin dotted navy circle. dash=None -> solid (used for the faint classical continuum)."""
+    if a <= 0.005 or r <= 0: return
+    if dash: cr.set_dash(list(dash))
+    cr.new_sub_path(); cr.arc(cx, cy, r, 0, 2 * math.pi)
+    cr.set_source_rgba(*NAVY, a); cr.set_line_width(lw); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
+    cr.set_dash([])
+
+
+def trajetoria(cr, pts, a=0.28, lw=1.8, col=NAVY):
+    """Path already travelled (e.g. classical death spiral): thin solid line."""
+    if len(pts) < 2 or a <= 0.005: return
+    cr.move_to(*pts[0])
+    for p in pts[1:]: cr.line_to(*p)
+    cr.set_source_rgba(*col, a); cr.set_line_width(lw)
+    cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
+
+
+def rastro_curvo(cr, pts, a=1.0, s=1.0):
+    """Gradient trail along a curved path (oldest point first), same look as flying_electron's trail."""
+    n = len(pts)
+    if n < 2: return
+    cr.set_line_width(2 * R_E * 0.8 * s); cr.set_line_cap(cairo.LINE_CAP_BUTT)
+    for i in range(n - 1):
+        cr.move_to(*pts[i]); cr.line_to(*pts[i + 1])
+        cr.set_source_rgba(*NAVY, 0.45 * a * (i + 1) / (n - 1)); cr.stroke()
+
+
+def frentes(cr, cx, cy, t, nasc, C, rmax, col=TEAL):
+    """Classical emission wavefronts: rings centred on (cx, cy).
+    nasc: list of (t_emit, r_emit, strength 0..1). Ring radius = r_emit + C (t - t_emit);
+    opacity falls with distance, line width grows with strength."""
+    for te, r0, s in nasc:
+        if t < te: continue
+        r = r0 + C * (t - te)
+        if r > rmax: continue
+        al = (0.38 + 0.5 * s) * (1 - ((r - r0) / (rmax - r0)) ** 1.5) * smooth((r - r0) / 30)
+        if al <= 0.005: continue
+        cr.new_sub_path(); cr.arc(cx, cy, r, 0, 2 * math.pi)
+        cr.set_source_rgba(*col, al); cr.set_line_width(2.8 + 1.8 * s); cr.stroke()
+
+
 # ---------------------------------------------------------------- physics helpers
 H_EV = 4.1357e-15          # Planck, eV s
 

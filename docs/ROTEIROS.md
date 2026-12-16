@@ -26,3 +26,9 @@ Para cada animação: arquivo, script/modo, duração, tabela de tempos e coorde
 - **compton_2_colisao.mp4**: `compton.py colisao` — 15 s. 0–2,6 aproximação; 2,6–6 choque θ = 120°, φ ≈ 21°; 6,8–9 vetores p, p′, pₑ; 9,2–11 triângulo fecha.
 - **compton_3_angulo.mp4**: `compton.py angulos` — 25 s. θ = 0…180° de 30 em 30; curva em 19–21 s. Ticks em 90°, 180°, λc, 2λc.
 - **compton_4_onda_vs_particula.mp4**: `compton.py onda_particula` — 16 s. Rótulos centrados em x≈480 (clássico) e x≈1440 (quântico).
+
+## 04 — Modelo de Bohr (colapso esticado de ~1,6×10⁻¹¹ s para 8 s; frentes ilustrativas)
+- **bohr_1_colapso.mp4**: `bohr.py colapso` — 17 s. Núcleo em (960, 540), órbita r = 330 px. 0–0,8 s fade-in; 0,8–3 órbita estável; 3–4 entra a seta da aceleração; 5–13 emissão + espiral (~10 voltas, frentes cada vez mais próximas e fortes); 13,0 elétron atinge o núcleo; 13–17 frentes saem e o quadro fica parado.
+- **bohr_2_sem_radiacao.mp4**: `bohr.py sem_radiacao` — 17 s. Clássico centrado em (480, 540), Bohr em (1440, 540), r = 230 px. 3–4 s setas nos dois lados; 5–13 a esquerda irradia e cai, a direita continua igual; 13–17 parado.
+- **bohr_3_orbitas_permitidas.mp4**: `bohr.py orbitas_permitidas` — 16 s. Centro (960, 540). 1–2 s surge o contínuo de órbitas; 1–7 o raio do elétron varia livremente; 7–8,6 morfismo para n = 1, 2, 3 (r = 50, 200, 450 px; topo de cada órbita em y = 490, 340, 90); 8,6–16 elétron em n = 2.
+- **bohr_4_estabilidade.mp4**: `bohr.py estabilidade` — 14 s. Clássico em (480, 540) com r = 168 px; Bohr em (1440, 540) com órbitas r = 42, 168, 378 px e o elétron em n = 2. 3–10 s colapso à esquerda; 10–14 parado.

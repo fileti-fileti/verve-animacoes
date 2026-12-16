@@ -30,14 +30,14 @@ renders/NN_tema/   MP4 finais (fora do git)
 ```
 
 ## Fluxo de trabalho para cada animação nova
-1. Ler o trecho do roteiro e propor em poucas linhas o que a animação mostra: quantas animações, layout e fases. Se o trecho pedir mais de uma animação, dizer quantas e por quê.
+1. Ler o trecho do roteiro e **decompô-lo em informações** (cada ideia física ou afirmação). Cada informação vira uma ou mais animações, didáticas e visuais o bastante para se sustentar sem a narração. Propor em poucas linhas, numa tabela informação → animação: layout e fases de cada uma. Se uma animação cobrir mais de uma informação, dizer por quê.
 2. Escrever a cena em `cenas/NN_tema/<nome>.py` a partir de `cenas/_modelo.py`.
 3. **Prévia antes do render:** gerar 2–4 quadros nos momentos mais cheios (`--frames t1,t2,...`) em `previews/`, montar a folha com `python ferramentas/folha.py previews/<prefixo>*.png` e **olhar a imagem** (ler o PNG). Corrigir o que estiver feio: sobreposição, corte nas bordas, elemento ilegível.
 4. Fazer o render completo **uma vez** para `renders/NN_tema/<nome>.mp4`.
 5. Entregar:
    - o caminho do MP4;
    - um **roteiro de tempos** (tabela de quando acontece o quê);
-   - **coordenadas-âncora** em px para os rótulos que o Eudão vai inserir;
+   - **textos sugeridos à parte** (rótulos, equações, legendas que a cena pede), cada um com sua **coordenada-âncora** em px e o intervalo de tempo, para o Eudão inserir na edição;
    - as ressalvas de rigor.
 
    Registrar o roteiro em `docs/ROTEIROS.md`.

@@ -40,6 +40,10 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
   - O formato é rígido, porque no vácuo v_fase = v_grupo.
 - **Onda contínua clássica:** senoide longa num único traço, com degradê de transparência nas pontas. A versão "quântica" usa várias senoides superpostas, de λ, fase e amplitude diferentes, em tons de azul.
 - **Reemissão clássica:** anéis concêntricos espaçados de λ, com opacidade caindo com o raio.
+- **Órbita (`orbita`):** círculo pontilhado navy (3/7, 2 px, 42%). O contínuo clássico de órbitas usa traço sólido de 1,4 px a ~13%.
+- **Emissão de carga acelerada (`frentes`):** anéis teal centrados no núcleo, nascendo no raio do elétron, um por período orbital (λ = c·T). Espessura e opacidade crescem com a potência.
+- **Aceleração centrípeta:** seta dourada do elétron para o núcleo, com ~64 px.
+- **Elétron em órbita:** `rastro_curvo` (o rastro padrão, ao longo do arco dos últimos 0,24 s) e `trajetoria` (caminho já percorrido, traço fino a ~12%).
 - **Absorção/colisão:** anel que se expande de 8 a ~46 px de raio em 0,45 s e some, na cor do fóton.
 - **Elétron ejetado:** se move em linha reta com rastro em degradê (comprimento = v·0,24 s, opacidade de 45%) e some perto da borda. Um elétron novo reaparece no lugar, em fade-in com leve crescimento de escala.
 - **Feixe de luz:** faixa translúcida na cor do fóton, com degradê ao longo do caminho. A opacidade codifica a intensidade (0,07 fraca, 0,12 média, 0,22 forte).
@@ -86,3 +90,7 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 | compton_2_colisao | compton.py colisao | Choque único + triângulo p = p′ + pₑ |
 | compton_3_angulo | compton.py angulos | Anel de detectores + curva Δλ(θ) |
 | compton_4_onda_vs_particula | compton.py onda_particula | Thomson clássico (anéis, mesmo λ) × Compton (eventos, recuo, λ maior) |
+| bohr_1_colapso | bohr.py colapso | Átomo de Rutherford: carga acelerada irradia e cai em espiral |
+| bohr_2_sem_radiacao | bohr.py sem_radiacao | Clássico × 1º postulado de Bohr: mesma aceleração, sem emissão |
+| bohr_3_orbitas_permitidas | bohr.py orbitas_permitidas | Contínuo de órbitas → só n = 1, 2, 3 (r ∝ n²) |
+| bohr_4_estabilidade | bohr.py estabilidade | Síntese: colapso clássico × átomo de Bohr estável |
