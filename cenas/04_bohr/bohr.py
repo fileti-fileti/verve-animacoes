@@ -229,8 +229,230 @@ class Estabilidade:
         fade_group(cr, smooth(t / 0.8), f)
 
 
+# ------------------------------------------------------------------ 5. órbitas estacionárias
+class OrbitasEstacionarias:
+    """Define órbita estacionária: entre todas as órbitas possíveis (contínuo fino), o elétron só ocupa
+    as estacionárias n = 1, 2, 3 (r_n = 42 n^2). Some de uma e reaparece na vizinha (o salto não é mostrado
+    nem explicado aqui; vem no trecho seguinte do roteiro)."""
+    DUR = 19.0
+    CX, CY = 960.0, 540.0
+    RN = {1: 42.0, 2: 168.0, 3: 378.0}
+    T2 = 2.4                                      # período em n = 2; Kepler T ∝ r^1.5 (T_n ∝ n^3)
+    FO, GAP = 0.4, 0.2                            # fade-out/in e intervalo vazio entre estados
+    SLOTS = [(2, 0.0, 4.0), (3, 4.6, 7.8), (2, 8.4, 11.4), (1, 12.0, 14.8), (2, 15.4, 99.0)]
+
+    def __init__(self):
+        exc = list(self.RN.values())
+        self.cont = [r for r in (55 + 12.5 * k for k in range(34)) if min(abs(r - s) for s in exc) > 6]
+
+    def draw(self, cr, t):
+        def f():
+            for r in self.cont: orbita(cr, self.CX, self.CY, r, 0.13, 1.4, None)
+            for r in self.RN.values(): orbita(cr, self.CX, self.CY, r, 0.9, 2.8)
+            ion(cr, self.CX, self.CY)
+            for i, (n, t0, t1) in enumerate(self.SLOTS):
+                if not (t0 <= t <= t1): continue
+                fin = 1.0 if i == 0 else smooth((t - t0) / self.FO)
+                fout = 1 - smooth((t - (t1 - self.FO)) / self.FO)
+                a = fin * fout
+                s = 0.6 + 0.4 * fin                       # reaparece com leve crescimento
+                r = self.RN[n]; w = 2 * math.pi / (self.T2 * (r / 168.0) ** 1.5)
+                th0 = math.pi / 2 + 2.3 * i
+                th = th0 + w * (t - t0)
+                xy = lambda u: (self.CX + r * math.cos(u), self.CY - r * math.sin(u))
+                span = min(0.24 * w, 1.5, w * (t - t0))
+                rastro_curvo(cr, [xy(u) for u in np.linspace(th - span, th, 14)], a, s)
+                electron(cr, *xy(th), a, s)
+        fade_group(cr, smooth(t / 0.8), f)
+
+
+# ------------------------------------------------------------------ 5a. argumento circular: a órbita como laço
+class ArgumentoCircular:
+    """Continua do quadro final de 'estacionarias' (elétron em n = 2, mesmo ângulo). O resto esmaece (45%);
+    duas marcas douradas em n = 2 (topo e base) recebem os rótulos da edição; um arco dourado com ponta
+    de seta percorre a órbita junto com o elétron e cada marca pulsa quando ele passa: o raciocínio anda em círculos."""
+    DUR = 12.5
+    E = OrbitasEstacionarias
+    CX, CY, R = E.CX, E.CY, E.RN[2]
+    W = 2 * math.pi / E.T2
+    ARC = 1.8                                     # comprimento angular do arco dourado (rad)
+    MARCAS = (math.pi / 2, -math.pi / 2)          # topo e base
+
+    def __init__(self):
+        n, t0, _ = self.E.SLOTS[-1]
+        self.th0 = math.pi / 2 + 2.3 * (len(self.E.SLOTS) - 1) + self.W * (self.E.DUR - t0)
+
+    def xy(self, u, r=None):
+        r = self.R if r is None else r
+        return self.CX + r * math.cos(u), self.CY - r * math.sin(u)
+
+    def draw(self, cr, t):
+        dim = 1 - 0.55 * smooth(t / 1.0)
+        for r in self.E().cont: orbita(cr, self.CX, self.CY, r, 0.13 * dim, 1.4, None)
+        for n, r in self.E.RN.items(): orbita(cr, self.CX, self.CY, r, 0.9 * (1 if n == 2 else dim), 2.8)
+        ion(cr, self.CX, self.CY)
+        th = self.th0 + self.W * t
+        km = smooth((t - 1.0) / 0.8)              # marcas
+        ka = smooth((t - 2.0) / 0.8)              # arco
+        head = th - 0.13                          # ponta do arco logo atrás do elétron
+        for m in self.MARCAS:
+            age = ((head - m) % (2 * math.pi)) / self.W if t > 2.8 else 99
+            pul = 1 - smooth(age / 0.5) if age < 0.5 else 0.0
+            x0, y0 = self.xy(m, self.R - 18 - 5 * pul); x1, y1 = self.xy(m, self.R + 18 + 5 * pul)
+            cr.move_to(x0, y0); cr.line_to(x1, y1)
+            cr.set_source_rgba(*GOLD, km); cr.set_line_width(5 + 3 * pul); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
+            if age < 0.5: flash(cr, *self.xy(m), age, GOLD, 30, 0.5)
+        if ka > 0.01:
+            L = self.ARC * ka
+            us = np.linspace(head - L, head, 60)
+            pts = [self.xy(u) for u in us]
+            cr.set_line_cap(cairo.LINE_CAP_BUTT)
+            for i in range(len(pts) - 2):                     # cauda em degradê
+                cr.move_to(*pts[i]); cr.line_to(*pts[i + 1])
+                cr.set_source_rgba(*GOLD, ka * (i + 1) / len(pts)); cr.set_line_width(6); cr.stroke()
+            seta_curva(cr, pts[-6:], GOLD, ka, 6, 20)
+        if ka < 0.99:                             # rastro navy herdado da cena 5, cede lugar ao arco
+            span = min(0.24 * self.W, 1.5)
+            rastro_curvo(cr, [self.xy(u) for u in np.linspace(th - span, th, 14)], 1 - ka)
+        electron(cr, *self.xy(th))
+
+
+# ------------------------------------------------------------------ 6. momento angular: contínuo x L = n hbar
+class MomentoAngular:
+    """Esquerda: átomo em perspectiva com o vetor L (perpendicular ao plano da órbita).
+    Direita: gráfico r x L. Órbita circular coulombiana: L = sqrt(m k e^2 r) -> r ∝ L^2; com L = n hbar, r = n^2 a0."""
+    DUR = 18.0
+    CX, CY, K = 500.0, 650.0, 0.30               # átomo; K = achatamento da perspectiva
+    R1, U = 42.0, 110.0                          # r_1 (px) e px por hbar no vetor L
+    T_REF, R_REF = 1.6, 168.0                    # período em r = 168 (Kepler: T ∝ r^1.5)
+    GX0, GY0, GX, GY = 1130.0, 880.0, 190.0, 62.0  # gráfico: origem, px por hbar, px por a0
+    KEYS = [(1.0, 2.4), (2.9, 1.25), (5.0, 3.05), (7.0, 2.0)]   # L/hbar na fase clássica
+    T_MORPH = 7.0
+    # estados de Bohr exibidos em sequência (crossfade, não salto): (n, início)
+    SEQ = [(2, 8.6), (1, 11.0), (3, 13.2), (2, 15.4)]
+    XF = 0.6
+
+    def __init__(self):
+        dt = 1 / 600
+        ts = np.arange(0, self.DUR + 0.5, dt)
+        Ls = np.array([self.Lc(x) for x in ts])
+        rs = self.R1 * Ls ** 2
+        w = 2 * math.pi / (self.T_REF * (rs / self.R_REF) ** 1.5)
+        self.ts, self.rs = ts, rs
+        self.th = -math.pi / 2 + np.concatenate([[0], np.cumsum(w[:-1] * dt)])
+        self.Lvis = []                           # faixa de L já visitada (para traçar a curva)
+        lo = hi = Ls[0]
+        for L in Ls:
+            lo, hi = min(lo, L), max(hi, L); self.Lvis.append((lo, hi))
+
+    def Lc(self, t):
+        K = self.KEYS
+        if t <= K[0][0]: return K[0][1]
+        for (t0, a), (t1, b) in zip(K, K[1:]):
+            if t <= t1: return a + (b - a) * smooth((t - t0) / (t1 - t0))
+        return K[-1][1]
+
+    def idx(self, t): return min(max(int(t * 600), 0), len(self.ts) - 1)
+
+    def proj(self, r, th): return self.CX + r * math.cos(th), self.CY - self.K * r * math.sin(th)
+
+    def gp(self, L, r_a0): return self.GX0 + self.GX * L, self.GY0 - self.GY * r_a0
+
+    def pesos(self, t):
+        """Peso (0..1) de cada n na fase de Bohr."""
+        w = {1: 0.0, 2: 0.0, 3: 0.0}
+        if t < self.SEQ[0][1]: w[2] = 1.0; return w
+        for i, (n, ts) in enumerate(self.SEQ):
+            a = smooth((t - ts) / self.XF) if i > 0 else 1.0
+            b = 1 - smooth((t - self.SEQ[i + 1][1]) / self.XF) if i + 1 < len(self.SEQ) else 1.0
+            w[n] = max(w[n], min(a, b))
+        return w
+
+    def vetor_L(self, cr, L, a, ticks):
+        if a <= 0.01: return
+        x, y0 = self.CX, self.CY - R_ION - 2
+        arrow(cr, x, y0, x, y0 - L * self.U, NAVY, a, 5, 20)
+        for k in range(1, int(round(L))):
+            tick(cr, x, y0 - k * self.U, False, a * ticks, 11)
+
+    def eletron(self, cr, r, th, a, T_, t, frente):
+        x, y = self.proj(r, th)
+        if (math.sin(th) < 0) != frente: return
+        w = 2 * math.pi / (self.T_REF * (r / self.R_REF) ** 1.5)
+        span = min(0.24 * w, 1.5)
+        rastro_curvo(cr, [self.proj(r, u) for u in np.linspace(th - span, th, 14)], a)
+        electron(cr, x, y, a, 1.0 + 0.08 * (-math.sin(th)))
+
+    def draw(self, cr, t):
+        m = smooth((t - self.T_MORPH) / 1.6)
+        w = self.pesos(t)
+
+        def atomo():
+            # órbitas
+            if m < 1:
+                i = self.idx(t)
+                orbita(cr, self.CX, self.CY, self.rs[i], 0.42 * (1 - m), k=self.K)
+            for n in (1, 2, 3):
+                orbita(cr, self.CX, self.CY, self.R1 * n * n, m * (0.16 + 0.34 * w[n]), k=self.K)
+            # estados a desenhar: (r, theta, L, alpha, ticks)
+            est = []
+            if m < 1 or t < self.SEQ[0][1]:
+                i = self.idx(min(t, self.T_MORPH))
+                ti = self.idx(t)
+                est.append((self.rs[ti] if t < self.T_MORPH else self.R1 * 4, self.th[ti],
+                            self.Lc(t), 1.0, m))
+            else:
+                for n in (1, 2, 3):
+                    if w[n] > 0.01:
+                        r = self.R1 * n * n
+                        Tn = self.T_REF * (r / self.R_REF) ** 1.5
+                        th = self.th[self.idx(self.T_MORPH)] + 2 * math.pi * (t - self.T_MORPH) / Tn
+                        est.append((r, th, float(n), w[n], 1.0))
+            for r, th, L, a, tk in est: self.eletron(cr, r, th, a, 0, t, False)
+            ion(cr, self.CX, self.CY)
+            for r, th, L, a, tk in est: self.vetor_L(cr, L, a, tk)
+            for r, th, L, a, tk in est: self.eletron(cr, r, th, a, 0, t, True)
+
+        def grafico():
+            eixos(cr, self.GX0, self.GY0, 3.4 * self.GX + 20, 10.2 * self.GY + 10)
+            for n in (1, 2, 3):
+                tick(cr, *self.gp(n, 0), True, m)
+                tick(cr, *self.gp(0, n * n), False, m)
+            # curva clássica r = L^2 (faixa visitada); vira tracejado na quantização
+            lo, hi = self.Lvis[self.idx(min(t, self.T_MORPH))]
+            if t > 1.0 and m < 1:
+                Ls = np.linspace(lo, hi, 120)
+                curva(cr, [self.gp(L, L * L) for L in Ls], 1 - m)
+            if m > 0:
+                Ls = np.linspace(0, 3.2, 160)
+                curva(cr, [self.gp(L, L * L) for L in Ls], 0.45 * m, 3.0, (12, 10))
+            # ponto atual + guias
+            if t < self.T_MORPH + 0.8:
+                L = self.Lc(min(t, self.T_MORPH)); x, y = self.gp(L, L * L)
+                a = 1 - smooth((t - self.T_MORPH) / 0.8)
+                curva(cr, [(x, y), (x, self.GY0)], 0.5 * a, 2, (3, 8))
+                curva(cr, [(x, y), (self.GX0, y)], 0.5 * a, 2, (3, 8))
+                ponto(cr, x, y, a, 1.2)
+            for n in (1, 2, 3):
+                x, y = self.gp(n, n * n)
+                b = t - (self.T_MORPH + 0.6 + 0.3 * n)
+                pop = smooth(b / 0.25)
+                if pop <= 0: continue
+                flash(cr, x, y, b, NAVY, 26, 0.5)
+                ponto(cr, x, y, pop, 1.0 + 0.35 * w[n])
+                if t > self.SEQ[0][1] and w[n] > 0.01:
+                    curva(cr, [(x, y), (x, self.GY0)], 0.5 * w[n], 2, (3, 8))
+                    curva(cr, [(x, y), (self.GX0, y)], 0.5 * w[n], 2, (3, 8))
+
+        def f():
+            atomo(); grafico()
+        fade_group(cr, smooth(t / 0.8), f)
+
+
 MODOS = {"colapso": Colapso, "sem_radiacao": SemRadiacao,
-         "orbitas_permitidas": OrbitasPermitidas, "estabilidade": Estabilidade}
+         "orbitas_permitidas": OrbitasPermitidas, "estabilidade": Estabilidade,
+         "estacionarias": OrbitasEstacionarias, "argumento_circular": ArgumentoCircular,
+         "momento_angular": MomentoAngular}
 
 if __name__ == "__main__":
     modo, out = sys.argv[1], sys.argv[2]

@@ -159,11 +159,13 @@ def fold(x, a, b):
 
 
 # ---------------------------------------------------------------- atom / orbit elements
-def orbita(cr, cx, cy, r, a=0.42, lw=2.0, dash=(3, 7)):
-    """Electron orbit: thin dotted navy circle. dash=None -> solid (used for the faint classical continuum)."""
+def orbita(cr, cx, cy, r, a=0.42, lw=2.0, dash=(3, 7), k=1.0):
+    """Electron orbit: thin dotted navy circle. dash=None -> solid (used for the faint classical continuum).
+    k < 1: orbit seen in perspective (ellipse with vertical semi-axis k*r)."""
     if a <= 0.005 or r <= 0: return
     if dash: cr.set_dash(list(dash))
-    cr.new_sub_path(); cr.arc(cx, cy, r, 0, 2 * math.pi)
+    cr.save(); cr.translate(cx, cy); cr.scale(1, k)
+    cr.new_sub_path(); cr.arc(0, 0, r, 0, 2 * math.pi); cr.restore()
     cr.set_source_rgba(*NAVY, a); cr.set_line_width(lw); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
     cr.set_dash([])
 
@@ -199,6 +201,60 @@ def frentes(cr, cx, cy, t, nasc, C, rmax, col=TEAL):
         if al <= 0.005: continue
         cr.new_sub_path(); cr.arc(cx, cy, r, 0, 2 * math.pi)
         cr.set_source_rgba(*col, al); cr.set_line_width(2.8 + 1.8 * s); cr.stroke()
+
+
+# ---------------------------------------------------------------- graphs and diagram arrows
+def eixos(cr, x0, y0, xlen, ylen, a=1.0):
+    """Graph axes: navy 3.5 px with arrow heads, origin (x0, y0), no numbers."""
+    arrow(cr, x0 - 20, y0, x0 + xlen, y0, NAVY, a, 3.5, 18)
+    arrow(cr, x0, y0 + 20, x0, y0 - ylen, NAVY, a, 3.5, 18)
+
+
+def tick(cr, x, y, vertical=True, a=1.0, size=9):
+    """Unlabelled tick: vertical=True for ticks on the horizontal axis."""
+    if a <= 0.01: return
+    cr.set_source_rgba(*NAVY, a); cr.set_line_width(3); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    if vertical: cr.move_to(x, y - size); cr.line_to(x, y + size)
+    else: cr.move_to(x - size, y); cr.line_to(x + size, y)
+    cr.stroke()
+
+
+def ponto(cr, x, y, a=1.0, s=1.0, col=NAVY, vazio=False):
+    """Data point: disc r = 9.5 with white rim; vazio=True -> open circle ("null" point)."""
+    if a <= 0.01: return
+    cr.new_sub_path(); cr.arc(x, y, R_E * s, 0, 2 * math.pi)
+    if vazio:
+        cr.set_source_rgba(1, 1, 1, a); cr.fill_preserve()
+        cr.set_source_rgba(*col, a); cr.set_line_width(3); cr.stroke()
+    else:
+        cr.set_source_rgba(*col, a); cr.fill_preserve()
+        cr.set_source_rgba(1, 1, 1, a); cr.set_line_width(2); cr.stroke()
+
+
+def curva(cr, pts, a=1.0, lw=4.0, dash=None, col=NAVY):
+    """Theory line/curve (navy 4 px). dash=(12, 10) for extrapolation, (3, 8) for guides."""
+    if len(pts) < 2 or a <= 0.01: return
+    if dash: cr.set_dash(list(dash))
+    cr.move_to(*pts[0])
+    for p in pts[1:]: cr.line_to(*p)
+    cr.set_source_rgba(*col, a); cr.set_line_width(lw)
+    cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
+    cr.set_dash([])
+
+
+def seta_curva(cr, pts, col=GOLD, a=1.0, lw=4.0, head=18):
+    """Curved arrow along a polyline (head at the last point)."""
+    pts = [np.asarray(p, float) for p in pts]
+    if len(pts) < 2 or a <= 0.01: return
+    d = pts[-1] - pts[-2]; L = np.linalg.norm(d)
+    if L < 1e-6: return
+    u = d / L; nrm = np.array([-u[1], u[0]]); tip = pts[-1]; base = tip - u * head
+    cr.move_to(*pts[0])
+    for p in pts[1:-1]: cr.line_to(*p)
+    cr.line_to(*(tip - u * head * 0.6))
+    cr.set_source_rgba(*col, a); cr.set_line_width(lw)
+    cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
+    cr.move_to(*tip); cr.line_to(*(base + nrm * 8)); cr.line_to(*(base - nrm * 8)); cr.close_path(); cr.fill()
 
 
 # ---------------------------------------------------------------- physics helpers

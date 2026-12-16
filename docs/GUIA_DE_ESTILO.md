@@ -44,6 +44,12 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 - **Emissão de carga acelerada (`frentes`):** anéis teal centrados no núcleo, nascendo no raio do elétron, um por período orbital (λ = c·T). Espessura e opacidade crescem com a potência.
 - **Aceleração centrípeta:** seta dourada do elétron para o núcleo, com ~64 px.
 - **Elétron em órbita:** `rastro_curvo` (o rastro padrão, ao longo do arco dos últimos 0,24 s) e `trajetoria` (caminho já percorrido, traço fino a ~12%).
+- **Órbita em perspectiva:** `orbita(..., k=0.30)`, uma elipse. O vetor L sai do núcleo na vertical, em navy de 5 px com ponta de 20, como os vetores de momento. Quando quantizado, ganha ticks transversais a cada ħ.
+- **Estados quantizados alternados:** troca por crossfade de 0,6 s, nunca por movimento, para não sugerir salto (salto = emissão de fóton).
+- **Seta curva (`seta_curva`):** dourada, de 4 px, para ligar elementos ao longo de um arco.
+- **Órbitas estacionárias:** pontilhadas, de 2,8 px a 90%, sobre o contínuo fino de órbitas clássicas (1,4 px a 13%). A troca entre elas é feita com o elétron sumindo e reaparecendo (fade de 0,4 s, 0,2 s vazio, reaparece crescendo de 0,6 para 1), nunca em movimento.
+- **Raciocínio circular:** o resto do quadro esmaece para 45%, duas marcas douradas radiais (36 px, 5 px) recebem os rótulos e um arco dourado com seta (6 px, cauda em degradê) gira junto com o elétron. Cada marca pulsa (mais grossa + `flash` dourado) quando o arco passa.
+- **Gráficos no `estilo`:** `eixos`, `tick`, `ponto` (`vazio=True` para ponto nulo) e `curva` (`dash=(12, 10)` para extrapolação, `(3, 8)` para guias).
 - **Absorção/colisão:** anel que se expande de 8 a ~46 px de raio em 0,45 s e some, na cor do fóton.
 - **Elétron ejetado:** se move em linha reta com rastro em degradê (comprimento = v·0,24 s, opacidade de 45%) e some perto da borda. Um elétron novo reaparece no lugar, em fade-in com leve crescimento de escala.
 - **Feixe de luz:** faixa translúcida na cor do fóton, com degradê ao longo do caminho. A opacidade codifica a intensidade (0,07 fraca, 0,12 média, 0,22 forte).
@@ -94,3 +100,6 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 | bohr_2_sem_radiacao | bohr.py sem_radiacao | Clássico × 1º postulado de Bohr: mesma aceleração, sem emissão |
 | bohr_3_orbitas_permitidas | bohr.py orbitas_permitidas | Contínuo de órbitas → só n = 1, 2, 3 (r ∝ n²) |
 | bohr_4_estabilidade | bohr.py estabilidade | Síntese: colapso clássico × átomo de Bohr estável |
+| bohr_5_orbitas_estacionarias | bohr.py estacionarias | Órbitas estacionárias n = 1, 2, 3 no meio do contínuo; o elétron só ocupa essas |
+| bohr_5a_argumento_circular | bohr.py argumento_circular | A órbita n = 2 como laço: arco dourado gira com o elétron e pulsa em duas marcas (rótulos na edição) |
+| bohr_6_momento_angular | bohr.py momento_angular | L contínuo (r ∝ L²) → L = nħ, r = n²a₀; vetor L e gráfico r × L |
