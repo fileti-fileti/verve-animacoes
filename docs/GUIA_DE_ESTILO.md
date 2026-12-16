@@ -52,6 +52,8 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 - **Transição entre órbitas:** o elétron some e reaparece, como nas órbitas estacionárias. Na absorção, o fóton chega ao elétron, há um `flash` na cor do fóton e o elétron reaparece na órbita de cima. Na emissão, há um `flash` no ponto da órbita de cima, o fóton sai na direção radial e o elétron reaparece na de baixo. No close-up do átomo, os fótons andam a 380 px/s, com λ_px = 46·λ/700 nm e cor `wl_rgb(λ)`.
 - **Diagrama de níveis do átomo:** níveis navy de 4 px, E = 0 tracejado (10/9, 45%) e escala de 255 px/eV, a do fotoelétrico. A seta de ΔE fica na cor do fóton (4,6 px) e o elétron é um `ponto` sobre o nível, deslocado 30 px da seta.
 - **Cenas de destaque (versão com brilho, `bohr_7` e `bohr_8`):** usam `orbita_estacionaria` e `nivel` (sólidos, 4–5 px, com halo). A cor é do **número quântico**, igual em todas as cenas (`COR_NIVEL`): n = 1 `#14395b`, 2 `#1f6f9c`, 3 `#2a9bc4`, 4 `#7fcdea`, 5 `#b7e3f3`. **Emissão:** antecipação (`brilho` crescendo no elétron e `halo_traco` na cor do fóton na órbita e no nível de partida), estouro (`brilho` + `estouro` + dois `flash`), fóton com `packet(..., glow=1)` e pulso em halo na órbita e no nível de chegada. **Absorção:** o fóton chega com halo, há uma implosão (`estouro(..., inverso=True)` + `brilho` que se contrai) e o elétron reaparece em cima, com pulso. No diagrama, `seta_brilho` na cor do fóton com cabeça luminosa: desce na emissão, soltando um fóton ondulado, e sobe na absorção, depois que o fóton ondulado chega. Nunca misturar a cor do fóton com a cor da órbita (fica encardido): o realce é sempre um halo por cima.
+- **Brilho em cenas sem transição (Bohr 1–6, `bohr_brilho.py`):** a órbita clássica (não estacionária) continua **pontilhada**, porque sólido e colorido significa estado estacionário. Quando a órbita vira estacionária, ela passa de pontilhada a sólida com um pulso de halo. Carga que irradia: frentes com halo e `brilho` teal no elétron, com intensidade ∝ potência (comprimida). O choque com o núcleo é um estouro teal. Na troca de órbita sem fóton, o elétron reaparece só com um `brilho` suave na cor da órbita, sem estouro. Elétron e núcleo nunca ganham halo permanente. Setas (aceleração, L) usam `seta_brilho`, e pontos de gráfico ligados a um n usam a cor `COR_NIVEL[n]`.
+- **Rótulos (exceção, só quando o Eudão pedir):** Avenir Next navy, com símbolos em itálico e números em pé. O eixo usa 46 px e os ticks 34 px. O subscrito é desenhado à mão (62% do tamanho, rebaixado), porque a fonte não tem "₀". A função `rotulo` está em `cenas/04_bohr/bohr_brilho.py`; se o uso se repetir, deve ir para o `estilo`.
 - **Gráficos no `estilo`:** `eixos`, `tick`, `ponto` (`vazio=True` para ponto nulo) e `curva` (`dash=(12, 10)` para extrapolação, `(3, 8)` para guias).
 - **Absorção/colisão:** anel que se expande de 8 a ~46 px de raio em 0,45 s e some, na cor do fóton.
 - **Elétron ejetado:** se move em linha reta com rastro em degradê (comprimento = v·0,24 s, opacidade de 45%) e some perto da borda. Um elétron novo reaparece no lugar, em fade-in com leve crescimento de escala.
@@ -89,7 +91,7 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 ## 8. Animações já feitas (referência)
 | Arquivo | Script | Conteúdo |
 |---|---|---|
-| caixa_atomos / caixa_fotons / lado_a_lado | anim.py | Gás de átomos × feixe coerente de fótons em caixas |
+| caixa_atomos / caixa_fotons / lado_a_lado | 01_einstein/caixas.py | Gás de átomos × feixe coerente de fótons em caixas |
 | fotoeletrico_intensidade | foto.py | Fraca × forte (mesma cor): mais elétrons, mesma velocidade |
 | fotoeletrico_frequencia | foto.py | Vermelho/amarelo/azul com a mesma taxa |
 | fotoeletrico_vermelho_vs_azul | foto.py | Vermelho intenso não ejeta; azul fraco ejeta rápido |
@@ -108,3 +110,6 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 | bohr_6_momento_angular | bohr.py momento_angular | L contínuo (r ∝ L²) → L = nħ, r = n²a₀; vetor L e gráfico r × L |
 | bohr_7_transicoes | bohr.py transicoes | Absorção 2→3 e emissão 3→2 com fóton de 656 nm; sem emissão em órbita |
 | bohr_8_delta_E | bohr.py delta_E | Átomo + diagrama de níveis: 3→2 (656 nm) × 4→2 (486 nm), ΔE = hf |
+| bohr_{1..6,5a}_*_brilho | bohr_brilho.py (mesmos modos) | Cenas 1–6 e 5a no estilo com brilho (mesmos tempos) |
+| bohr_6_momento_angular_brilho_rotulos | bohr_brilho.py momento_angular_rotulos | A 6 com rótulos dos eixos e ticks em Avenir Next |
+| bohr_7_transicoes_brilho | bohr_brilho.py transicoes | A 7 abrindo do último quadro da 5 com brilho |
