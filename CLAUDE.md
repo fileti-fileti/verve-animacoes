@@ -12,11 +12,17 @@ O autor é o Eudão (Prof. Eudes Fileti, físico). Ele escreve o roteiro em text
 5. **Use o pacote `estilo`** (`from estilo import *`) para todos os elementos: elétron, íon, pacote de fóton, flash, rastro, placa, recipiente, feixe, setas e `render()`. Não redesenhe esses elementos à mão. Se faltar um elemento recorrente, adicione-o em `estilo/base.py` e documente no guia.
 6. Não altere scripts de animações já entregues sem pedido. Para uma variação, crie um modo novo ou um arquivo novo.
 
+## Sessões
+- **Abrir:** `/start-session` carrega o contexto (STATUS, journal, git, ambiente) e propõe o plano.
+- **Fechar:** `/end-session` registra os roteiros, atualiza STATUS e JOURNAL, limpa as prévias e faz commit + push (com OK do Eudão).
+- `docs/STATUS.md` é a foto atual do projeto e `docs/JOURNAL.md` é o diário cronológico. Ambos são a memória entre sessões: mantenha-os curtos e verdadeiros.
+- Hooks sonoros (`.claude/settings.json`): o som Glass toca quando você termina e o Ping quando está esperando o Eudão. Antes de uma pergunta ou permissão importante, deixe a pergunta clara na última linha.
+
 ## Estrutura
 ```
 estilo/            pacote com o vocabulário visual e o render (pip install -e .)
 cenas/NN_tema/     um script por animação ou família de animações
-docs/              GUIA_DE_ESTILO.md e ROTEIROS.md (tempos e âncoras de cada vídeo entregue)
+docs/              GUIA_DE_ESTILO.md, ROTEIROS.md (tempos/âncoras), STATUS.md (foto atual), JOURNAL.md (diário)
 ferramentas/       folha.py (folha de contato das prévias), teste_estilo.py
 referencias/       imagens de inspiração enviadas pelo Eudão
 previews/          PNGs de teste (fora do git)
@@ -39,7 +45,7 @@ renders/NN_tema/   MP4 finais (fora do git)
 
 ## Técnica
 - Quadro de 1920×1080 a 30 fps, H.264 com CRF 16, preset veryfast e yuv420p. Tudo isso já está em `estilo.render()`.
-- Rodar as cenas sempre pela raiz do repo, com o venv ativo: `python cenas/03_compton/compton.py angulos renders/03_compton/x.mp4`.
+- Rodar sempre pela raiz do repo com o Python do venv (o shell do Claude Code não ativa o venv): `.venv/bin/python cenas/03_compton/compton.py angulos renders/03_compton/x.mp4`. Nunca use `python`/`python3` puro.
 - Os renders levam de 1 a 3 minutos no laptop. Rode em primeiro plano, sem tmux e sem fila.
 
 ## Comunicação

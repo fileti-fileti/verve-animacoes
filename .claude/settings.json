@@ -1,6 +1,7 @@
 {
   "permissions": {
     "allow": [
+      "Bash(.venv/bin/python:*)",
       "Bash(python:*)",
       "Bash(python3:*)",
       "Bash(ffmpeg:*)",
@@ -9,7 +10,41 @@
       "Bash(ls:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
-      "Bash(git log:*)"
+      "Bash(git log:*)",
+      "Bash(git fetch:*)",
+      "Bash(git rev-list:*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Glass.aiff >/dev/null 2>&1 & osascript -e 'display notification \"Tarefa concluída\" with title \"Claude — verve-animacoes\"' >/dev/null 2>&1; exit 0"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Ping.aiff >/dev/null 2>&1 & osascript -e 'display notification \"Esperando você\" with title \"Claude — verve-animacoes\" sound name \"\"' >/dev/null 2>&1; exit 0"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && echo \"[contexto] branch: $(git branch --show-current) | último commit: $(git log -1 --format='%h %s (%cr)') | alterações não commitadas: $(git status --short | wc -l | tr -d ' ')\" && echo '[contexto] Para abrir a sessão completa use /start-session.'; exit 0"
+          }
+        ]
+      }
     ]
   }
 }
