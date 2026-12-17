@@ -58,7 +58,7 @@ Para cada animação: arquivo, script/modo, duração, tabela de tempos e coorde
   - 7 e 8: energias e λ reais do hidrogênio (656 nm = 1,89 eV; 486 nm = 2,55 eV), diagrama a 255 px/eV. n = 1 omitido na 8 (cairia em y ≈ 3600 no diagrama e dentro do núcleo no átomo). Direção dos fótons escolhida para áreas livres do quadro.
   - Equações para a edição em `renders/04_bohr/equacoes/` (`ferramentas/equacao.py`).
 
-## 04b — Bohr quantitativo (equações DENTRO do vídeo; `cenas/04_bohr/bohr_quant.py`; piloto, aguardando aprovação)
+## 04b — Bohr quantitativo (equações DENTRO do vídeo; `cenas/04_bohr/bohr_quant.py`; 9 e 10 aprovadas)
 Equações tipografadas com `estilo.tipo` (Avenir Next Medium, cinza `#6c6c6c` como as equações da edição, π da Helvetica Neue Medium; 80 px na principal, 52 px nos rótulos). O eixo das equações é o meio do "=".
 - `bohr_9_raios.mp4` (`raios`, 10 s), com centro em (960, 540), órbitas n = 1, 2, 3 (r = 50, 200, 450 px) e o elétron em n = 2:
   - 0,2–1,8 s: as órbitas se desenham. A partir de 1,0 s o elétron gira em n = 2.
@@ -74,7 +74,167 @@ Equações tipografadas com `estilo.tipo` (Avenir Next Medium, cinza `#6c6c6c` c
   - 8,6–10,0 s: a voa e vira v²/r (centro em (1656, 625)). Pulsam a seta v e o raio r.
   - 10,3–11,1 s: a linha 1 esmaece para ~38%. 11,4 s: a linha 2 inteira brilha. Quadro parado até 15 s.
   - A equação final ocupa x de 1142 a 1698 e y de 556 a 729, com eixo em (1420, 640).
+- **`bohr_11_momento_raio.mp4` (`momento_raio`, 15 s): substitui a 11 e a 12 (pedido do Eudão: uma cadeia só, sem pausas).** O átomo fica em (480, 560), com órbita genérica de r = 250 e as setas F, v e r. A equação atual fica sempre centrada em (1420, 540); as anteriores sobem 210 px por passo e esmaecem (30%, depois 12%, depois somem).
+  - 0,3 s: L = mvr = nħ. 1,5 s: v = nħ/(mr) (termos voam). 2,9 s: (1/4πε₀)e²/r² = mv²/r. 4,1 s: = m n²ħ²/(m²r³) (substituição).
+  - 5,7 s: r = 4πε₀ħ²/(me²)·n². 7,1 s: r = ε₀h²/(πme²)·n². 8,5–9,7 s: **r = a₀n²** (104 px), sozinha no centro a partir de 9,6 s.
+  - 9,8 s: "a₀ ≈ 52,9 pm" (52 px) em (1420, 665).
+  - 10,1–12 s: nascem as órbitas a₀, 4a₀ e 9a₀ (45 px por a₀), com rótulos em (390, 515), (531, 452) e (762, 647); o a₀n² pulsa com cada uma. 12,1 s: o elétron reaparece em n = 2.
+  - Setas: v pulsa em 2,5 s, F em 3,5 e 5,2 s, r em 6,7 s.
+- Versões separadas, superadas pela de cima: `bohr_11_momento.mp4` (`momento`, 15 s). Átomo em perspectiva (centro (470, 650), r = 300, K = 0,30), n = 2:
+  - 1,0 s entra r (navy, gira com o elétron); 1,8 s entra v (teal); 2,6 s entra L (navy, vertical, 95 px por ħ).
+  - 3,4 s: "L = mvr", com o "=" em x = 1330 e y = 360 (a linha completa ocupa x de 1241 a 1706).
+  - 3,0–5,4 s: a órbita "respira" (r contínuo; L ∝ √r acompanha).
+  - 5,6 s: trava. Aparecem os ticks em ħ e 2ħ, e a órbita passa de pontilhada a sólida, com pulso.
+  - 6,5 s: entra "= nħ".
+  - 8,4–10,6 s: v, n, ħ, m e r voam para "v = nħ/(mr)", com eixo em y = 640 (x de 1243 a 1499).
+  - 11,2 s a linha 1 esmaece; 11,8 s a linha 2 brilha.
+- Versão separada, superada: `bohr_12_raio.mp4` (`raio`, 15,5 s). Átomo em (480, 560), escala de 45 px por a₀:
+  - 0,6 e 1,1 s: no alto (52 px, y = 190), a força (x = 1250) e v = nħ/(mr) (x = 1700).
+  - 2,2–4,6 s: elas viram "(1/4πε₀)e²/r² = m n²ħ²/(m²r³)", com eixo y = 420 (x de 1114 a 1764).
+  - 5,4 s: "r = ε₀h²/(πme²)·n²" (y = 660, a partir de x = 1122); 6,8 s: o n² brilha.
+  - 7,4–8,7 s: "= a₀n²" (a constante voa e vira a₀; o n² voa junto).
+  - 9,4 s: "a₀ ≈ 52,9 pm" (52 px) em (1727, 825).
+  - 9,4–12 s: a órbita genérica some; nascem a₀, 4a₀ e 9a₀ com raios, e os rótulos ficam em (390, 515), (531, 452) e (762, 647). A cada órbita, o a₀n² brilha.
+  - 12,4 s: o elétron reaparece em n = 2.
+- `bohr_13_estabilidade.mp4` (`estabilidade`, 21 s): de 0 a 14 s é igual à `bohr_4_estabilidade_brilho`.
+  - 14,2 s: o elétron do painel direito sai de n = 2 e reaparece em n = 1 (14,8 s). 15,0 s: n = 2 e 3 esmaecem. 15,4 s: n = 1 pulsa. 15,6 s: cresce r₁.
+  - 16,4 s: "n = 0 → r = 0" em (480, 990). 17,4 s: "n = 1 → r₁ = a₀" em (1440, 990), os dois em 52 px.
+- `bohr_14_energia.mp4` (`energia`, 16,5 s). Átomo em (360, 540), r = 210, com v (teal) e r (navy). Barras com E = 0 em y = 520, colunas K, U e E em x = 740, 860 e 980:
+  - 1,8 s: "E = ½mv²", eixo em (1470, 300). 2,6 s: a barra K sobe 110 px, e v e K pulsam.
+  - 4,0 s: "− (1/4πε₀)e²/r". 4,8 s: a barra U desce 220 px, e r e U pulsam.
+  - 6,6 s: o lembrete "mv² = (1/4πε₀)e²/r" (52 px) em (1470, 770).
+  - 7,6–9,3 s: o resultado "E = −(1/8πε₀)e²/r", eixo em (1470, 530) (x de 1220 a 1715).
+  - 7,8–10,8 s: na coluna E entra a cópia de U, a cópia de K pousa e as duas encolhem juntas; a sobra vira E, em navy, descendo 110 px. 10,8 s: guia pontilhada em y = 630.
+  - 11,2 s: "E = −K = U/2" (52 px) em (1470, 950).
+- `bohr_15_niveis.mp4` (`niveis`, 16,5 s). Átomo n = 1..4 em (420, 560), escala de 24 px por a₀. Diagrama de x 900 a 1160, com E = 0 em y = 150 e 60 px/eV: os níveis ficam em y = 966, 354, 241 e 201.
+  - 1,0 e 1,4 s: "E = −(1/8πε₀)e²/r" em (1370, 190) e "r = a₀n²" em (1760, 190), os dois em 52 px.
+  - 2,4–4,5 s: as duas viram "Eₙ = −(me⁴/8ε₀²h²)·1/n²", eixo em (1540, 450).
+  - 5,2–7,0 s: "Eₙ = −13,6 eV/n²", eixo em (1540, 720) (x de 1274 a 1801).
+  - 7,4, 8,6, 9,8 e 11,0 s: acendem os níveis n = 1, 2, 3 e 4, com a órbita e o 1/n² pulsando juntos. 8,0 s: ponto do elétron no nível 1.
+  - 12,2 s: os níveis n = 5–9 aparecem fracos.
 - **Ressalvas de rigor (04b):**
   - Escala da 9: 50 px por a₀ (r₃ = 9a₀ = 450 px). Mostro 3 órbitas e não 4, porque a n = 4 (800 px) não cabe.
   - Na 9 o núcleo tem raio de 21 px ≈ 0,4a₀, ~10⁴× maior que o real. Por isso o r₁ visível tem só ~29 px.
   - 10: os vetores F e v estão em comprimentos ilustrativos, sem escala entre si. São usados os módulos, sem sinais vetoriais. A órbita é pontilhada porque ainda não foi quantizada.
+  - 11: a "respiração" da órbita é ilustração de L contínuo (L ∝ √r numa órbita circular), não um processo físico. Os comprimentos de v e r são ilustrativos.
+  - 12: 45 px por a₀; o n = 1 (45 px) fica quase colado no núcleo, que está ~10⁴× maior que o real.
+  - 13: o período em n = 1 foi esticado para 0,6 s (pela escala da 4 seria 0,2 s, o que piscaria). "n = 0 → r = 0" é o limite formal de r = a₀n².
+  - 14: proporções exatas (teorema do virial para órbita coulombiana circular: U = −2K, E = −K). A escala absoluta em px é arbitrária.
+  - 15: as energias estão em escala real (60 px/eV, e não 255, para o n = 1 caber). O raio do núcleo foi reduzido para 10 px, para n = 1 (24 px) caber. O período de n = 1 é 1,2 s (ilustrativo). Os níveis 5–9 estão em escala; n → ∞ tende a E = 0.
+
+## 04c — Bohr e o espectro do H (equações e rótulos DENTRO do vídeo; `cenas/04_bohr/bohr_espectro.py`)
+- `bohr_17_atomo_h.mp4` (`atomo_h`, 10 s). Núcleo em (960, 540) e órbita n = 1 (navy, r = 230) com o elétron (T = 8 s, ilustrativo).
+  - 0,4–1,6 s: a órbita se desenha. 1,4 s: entra o elétron.
+  - 2,4 s: o núcleo pulsa e entra "núcleo" (52 px) em (960, 618). 3,4 s: o elétron pulsa e entra "elétron", que viaja junto com ele, do lado de fora da órbita.
+  - 7,0–7,8 s: os rótulos somem. Quadro parado até 10 s.
+- `bohr_18_formula.mp4` (`formula`, 14,5 s). Átomo da 15 (n = 1..4, em (420, 560)). Cadeia centrada em (1420, 540): as anteriores sobem 210 px e somem.
+  - 0,6–1,2 s: o elétron em n = 3 acende. 1,2 s: estouro e o fóton de 656 nm sai para cima e à esquerda. 1,5 s: o elétron reaparece em n = 2.
+  - 1,8 s: "Eᵢ − E_f = hf". 2,5 s: Eᵢ e a órbita 3 pulsam; 2,9 s: E_f e a órbita 2 pulsam.
+  - 3,4 s: f vira c/λ. 4,9 s: "1/λ = (Eᵢ − E_f)/(hc)".
+  - 6,1 s: o lembrete "Eₙ = −(me⁴/8ε₀²h²)·1/n²" (52 px) aparece em (1420, 830).
+  - 6,9 s: "1/λ = (me⁴/8ε₀²h³c)(1/n_f² − 1/nᵢ²)". E_f vira 1/n_f² e Eᵢ vira −1/nᵢ² (trocam de lado, porque Eₙ < 0). 7,4 s: o lembrete brilha. 8,4–8,5 s: os termos e as órbitas 2 e 3 pulsam.
+  - 8,9 s: **"1/λ = R(1/n_f² − 1/nᵢ²)"** (100 px), que brilha em 10,3 s. 10,2 s: as outras somem.
+  - 10,7 s: "R = me⁴/(8ε₀²h³c) ≈ 1,097 × 10⁷ m⁻¹" (52 px) em (1420, 755). Quadro parado até 14,5 s.
+- `bohr_19_balmer.mp4` (`balmer`, 24 s).
+  - Layout:
+    - Níveis n = 2..∞ de x 110 a 560, com E = 0 em y = 140 e escala de 230 px/eV. Os níveis n = 2, 3, 4, 5 e 6 ficam em y = 922, 488, 336, 265 e 227; o n = 1 fica fora do quadro.
+    - Espectro com λ linear (x = 720 + 3,5·(λ − 360 nm)): faixa observada em y 200–320 e faixa prevista por Bohr em y 380–500.
+    - Linhas visíveis: 656 nm em x = 1757, 486 em 1161, 434 em 979 e 410 em 896. As UV (n = 7..12) ficam em cinza claro, perto de x ≈ 790–850; o limite da série (365 nm) fica em x = 736.
+  - 0,2–1,8 s: os níveis se desenham. 2,0–3,3 s: entram as linhas observadas, já com a faixa de cor.
+  - 3,4 s: "1/λ = R(1/n_f² − 1/nᵢ²)" em (1280, 780). 4,6 s: n_f vira 2.
+  - Cada linha n = 3, 4, 5 e 6 começa em 6, 9, 12 e 15 s:
+    - T: nᵢ vira o número.
+    - T + 0,5 s: a seta desce de n para 2.
+    - T + 1,0 s: o fóton sai.
+    - Chegadas em 8,6, 10,9, 13,6 e 16,5 s: a linha prevista nasce com estouro, a guia pontilhada desce até a observada e ela pulsa (+0,5 s).
+    - Chegada + 0,3 s: "λ = 656 nm" (486, 434, 410) em (1280, 915).
+  - 18,4 s: nᵢ volta a ser geral. 18,9–19,7 s: as linhas UV n = 7..12 aparecem em sequência, cada uma com a sua guia.
+  - 20,8 s: a equação brilha. Quadro parado até 24 s.
+- **Ressalvas de rigor (04c):**
+  - 17: o raio da órbita e o tamanho do núcleo são ilustrativos (o núcleo real é ~10⁵ vezes menor que a órbita).
+  - 18: R = me⁴/(8ε₀²h³c) é a R∞ (núcleo infinitamente pesado). Com a massa reduzida, R_H = 1,0968×10⁷ m⁻¹, 0,05% menor.
+  - 19: as linhas previstas usam R∞ (vácuo) e as observadas usam os valores do NIST (no ar). A diferença (~0,2–0,4 nm, ≈ 1 px) é invisível na escala. As energias estão em escala real (230 px/eV). A cor é `wl_rgb(λ)`: 486 nm sai ciano e não verde.
+- `bohr_19b_balmer_n1.mp4` (`balmer_n1`, 24 s): **substitui a 19**, que deixava o n = 1 fora do quadro e fazia o n = 2 parecer o fundamental.
+  - Tempos iguais aos da 19; as chegadas dos fótons são em 8,6, 10,9, 13,6 e 16,5 s.
+  - Níveis em escala real de 63 px/eV, com E = 0 em y = 130 e os níveis n = 1..6 em y = 987, 344, 225, 184, 164 e 154. As setas descem até o n = 2, e o vão até o n = 1 fica à vista.
+  - Faixa prevista em y 400–520, em cima; o fóton pousa no topo e a linha cresce para baixo. Faixa observada em y 580–700, embaixo. Os x das linhas são os da 19.
+  - Equação com eixo em (1230, 870) e "λ = … nm" em (1740, 870).
+- `bohr_19c_balmer_orbitas.mp4` (`balmer_orbitas`, 24 s): a 19b com um **setor do átomo** no lugar das barras de nível.
+  - Átomo: núcleo em (60, 540) e arcos das órbitas n = 1..6 (±50°), com r = a₀n² a 17 px por a₀ (r = 17, 68, 153, 272, 425, 612 px).
+  - Setas radiais de n até a órbita 2, em leque (48°, 32°, 17°, 3°). As setas partem de (162, 426), (291, 396), (466, 416) e (671, 508).
+  - Espectro: faixa prevista em y 560–680, em cima, e observada em y 740–860, embaixo. Equação com eixo em (1230, 210) e "λ = … nm" em (1740, 210).
+  - Tempos iguais aos da 19b; as chegadas dos fótons são em 8,7, 11,0, 13,7 e 16,5 s.
+  - Pontas inferiores dos arcos, para rótulos "n = …" (com uns 30 px a mais em y): n = 1 (71, 553), 2 (104, 592), 3 (158, 657), 4 (235, 748), 5 (333, 866), 6 (453, 1009).
+  - Ressalva: r ∝ n² em escala real, por isso n ≥ 7 (r ≥ 833 px) não cabe e as linhas UV aparecem só no espectro. O núcleo foi reduzido para 8 px.
+- `bohr_20_series.mp4` (`series`, 22 s): as séries de Lyman a Humphrey.
+  - **Níveis:** n = 1..8 de x 140 a 1800, em **escala logarítmica de |E|** (y ∝ log n). Os níveis ficam em y = 800, 570, 435, 340, 266, 205, 154 e 110.
+  - **Colunas:** cada série é um feixe de setas (de nᵢ = n_f+1..8 até n_f), centrado em x = 250 (Lyman), 540 (Balmer), 830 (Paschen), 1110 (Brackett), 1380 (Pfund) e 1640 (Humphrey).
+  - **Espectro:** faixa em y 895–995, com λ logarítmico de 85 nm a 13 µm e arco-íris só no visível (x 634–836).
+    - Linhas por série (x de n = 8 a nᵢ = n_f+1): Lyman 168–258 (93–122 nm); Balmer 642–814 (389–656 nm); Paschen 938–1161 (954–1875 nm).
+    - Continuação: Brackett 1173–1415 (1,94–4,05 µm); Pfund 1389–1617 (3,7–7,5 µm); Humphrey 1618–1783 (7,5–12,4 µm).
+  - **Cores:** Balmer usa a cor real do λ (n = 7, 8 em cinza claro); Lyman é cinza-azulado (UV); Paschen, Brackett, Pfund e Humphrey ficam em vinho, ferrugem, dourado e marrom (IV).
+  - 0,2–1,8 s: os níveis se desenham. 1,0–2,0 s: entra a faixa.
+  - Feixes (as setas descem em 0,7 s; na chegada, o nível de destino pulsa e as linhas acendem): Balmer 2,4 s, Paschen 4,6 s, Lyman 6,8 s, Brackett 9,0 s, Pfund 11,0 s e Humphrey 13,0 s.
+  - Destaques: 15,4 s Balmer e o trecho visível; 16,6 s Lyman; 17,8 s as quatro do infravermelho. Quadro parado até 22 s.
+  - Ressalvas:
+    - Escala log de |E| (em escala linear, n = 4..8 caberiam em ~40 px e as setas de Brackett, Pfund e Humphrey teriam ~5–10 px). A ordem e a compressão para cima são preservadas.
+    - λ calculados com R∞, de n = 8 para baixo; os limites das séries não aparecem.
+    - As cores fora do visível são convencionais.
+- `bohr_20b_series_rotulos.mp4` (`series_rotulos`, 22 s): a 20 **sem a faixa de espectro**, no formato das figuras clássicas.
+  - Níveis de x 300 a 1620, em escala log de |E|, em y = 960, 680, 516, 400, 310, 236, 174 e 120 (n = 1..8).
+  - Rótulos (Avenir, cinza, entram com os níveis em 0,6–1,7 s): Eₙ à esquerda (36 px, alinhados à direita em x = 272) e "n = …" à direita (x = 1648).
+  - Colunas em x = 400, 610, 830, 1050, 1250 e 1480. Os feixes e os destaques têm os mesmos tempos da 20.
+  - "série de …" (34 px) entra junto com a chegada de cada feixe, logo abaixo do nível de chegada, e brilha nos destaques: Balmer 15,4 s, Lyman 16,6 s, as quatro do IV 17,8 s.
+
+## 05 — Bohr–Sommerfeld, Zeeman e Stark (rótulos DENTRO do vídeo, Avenir #6c6c6c; `cenas/05_sommerfeld/`)
+Escalas não reais, por clareza: a = 80·n px (real: ∝ n²), T ∝ a^1,5 na escala do desenho, precessão de 60°/volta para k = 1 (∝ 1/k²; real ~10⁻⁴ rad). Desdobramentos Zeeman/Stark ampliados (reais: ~0,02 nm no Zeeman a 1 T; ~0,1–2 nm no Stark do H).
+
+### bs_21_orbitas (26 s) — `sommerfeld.py orbitas`
+| t (s) | evento |
+|---|---|
+| 0–1,6 | círculos n = 1, 2, 3 (a, 2a, 3a) + núcleo em (960, 540); rótulos "n = 1/2/3" em coluna acima do núcleo |
+| 1,4–6 | elétrons em órbita circular (Bohr) |
+| 6,0–7,8 | cópia do círculo n = 2 se achata em elipse k = 1 (mesmo a, núcleo no foco, apogeu à direita) |
+| 8,6–10,4 | n = 3, k = 2 (apogeu para baixo) |
+| 11,2–13,0 | n = 3, k = 1 (apogeu à esquerda, até x ≈ 494) |
+| 15–15,8 | rótulos somem |
+| 15,5–26 | precessão + relógio acelerando até 3×: rosetas finas acumulam; quadro cada vez mais emaranhado |
+
+### bs_21b_helio (18 s) — `sommerfeld.py helio`
+Hidrogênio (centro 480, 560): 1 elétron, elipse n = 2/k = 1 precessionando → roseta regular. Hélio (1440, 560): núcleo Z = 2, 2 elétrons, problema de 3 corpos clássico integrado de verdade (Verlet, suavização 0,03 bohr) → emaranhado irregular. Títulos em y = 92 e 148. Elétrons andam a partir de 1,2 s.
+
+### bs_22_zeeman (16 s) — `zeeman_stark.py zeeman`
+| t (s) | evento |
+|---|---|
+| 0–2,4 | títulos; níveis (Cd ¹D₂/¹P₁ à esquerda; Na ²P3/2, ²P½, ²S½ à direita); uma seta por linha; faixas "previsto"/"observado" com uma linha cada; "B = 0" em (960, 425) |
+| 3,2–5,6 | "B ≠ 0"; níveis se abrem (2J + 1 subníveis, espaçamento ∝ g); linhas se separam ∝ B |
+| 6,2–7,8 | Cd: 9 setas em 3 grupos de mesmo comprimento, alinhados com as 3 linhas |
+| 8,2 | ✓ (previsto = observado) |
+| 9,2–11,0 | Na: 6 setas (D2) + 4 (D1), alinhadas com as linhas observadas |
+| 11,6 | ✗ (previsto 3 + 3, observado 6 + 4) |
+
+### bs_23_zeeman_stark (12 s, refeita: qualitativa) + figura 3840×2160 — `zeeman_stark.py zeeman_stark` / `figura`
+Colunas Zeeman (ímã N/S, centro x = 480) × Stark (placas + / −, x = 1440), fonte de gás em y = 315. Em cada coluna, as faixas "previsto" (y = 610) e "observado" (y = 745) têm duas linhas genéricas: A vermelha (x = 430 / 1390) e B azul (x = 730 / 1690). Padrões ilustrativos, sem números nem elementos.
+| t (s) | evento |
+|---|---|
+| 0–1,5 | títulos, aparelhos, gás brilhando |
+| 1,4–2,2 | faixas e rótulos; uma linha A e uma B em cada faixa |
+| 3,0–5,3 | linhas de campo se desenham; as linhas se abrem |
+| 6,0 / 6,6 | Zeeman: ✓ sob A (previsto = observado), ✗ sob B (em y = 872) |
+| 7,2 / 7,8 | Stark: ✓ sob A, ✗ sob B |
+| 8,3–12 | quadro parado |
+
+### bs_24_saltos (22 s) — `saltos.py` (sem texto)
+Três átomos de H idênticos, centros (320 / 960 / 1600, 545), órbitas n = 1–4 com r = 65·n. Fótons: UV (Lyman) #55657d, Hβ/Hα em wl_rgb, IV (Paschen) #a3323f.
+| t (s) | evento |
+|---|---|
+| 0–1 | átomos aparecem; elétrons em n = 1, em sincronia |
+| 2,0 | os três absorvem fótons idênticos (1 → 4) |
+| 3,1 | átomo 1: 4 → 1 |
+| 4,1 / 6,1 | átomo 3: 4 → 3, depois 3 → 1 |
+| 8,6 / 11,1 | átomo 2: 4 → 2 (Hβ), depois 2 → 1 |
+| 12,0 | os três absorvem de novo (1 → 4) |
+| 13,2 / 16,8 | átomo 2: 4 → 3, depois 3 → 1 |
+| 14,5 | átomo 1: 4 → 1 |
+| 16,9 / 19,3 | átomo 3: 4 → 2 (Hβ), depois 2 → 1 |
+| 19,6–22 | quadro parado (elétrons girando em n = 1) |

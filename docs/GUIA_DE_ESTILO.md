@@ -8,6 +8,7 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 - **Minimalismo elegante:** poucos elementos, traço limpo, cantos arredondados, sombras suaves, nada de "caixas" decorativas em volta dos elementos. Só desenhe uma caixa quando ela for objeto físico (recipiente, placa de metal, amostra).
 - **Rigor físico real:** cinemática e escalas calculadas (Compton relativístico, K = hν − W, v ∝ √K, inclinação h etc.). Quando algo precisar ser exagerado para ficar visível, a escolha é documentada (ex.: λ = 2λc no Compton).
 - **Comparação lado a lado:** painéis lado a lado no mesmo quadro, com elementos em escala idêntica, para o olho comparar direto. O divisor é no máximo um filete vertical em navy com 15% de opacidade, ou só o espaço vazio.
+- **Figuras-resumo e comparativos:** qualitativos e enxutos, claros por si só: sem números, sem nomes de elementos e sem notas. O detalhe quantitativo vai numa cena própria.
 - **Narrativa temporal:** cada animação tem fases (entrada → evento → consequência → síntese, como a reta/curva ou o triângulo de vetores) e termina com 2–4 s de quadro parado para narração.
 
 ## 2. Formato técnico
@@ -54,13 +55,20 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 - **Cenas de destaque (versão com brilho, `bohr_7` e `bohr_8`):** usam `orbita_estacionaria` e `nivel` (sólidos, 4–5 px, com halo). A cor é do **número quântico**, igual em todas as cenas (`COR_NIVEL`): n = 1 `#14395b`, 2 `#1f6f9c`, 3 `#2a9bc4`, 4 `#7fcdea`, 5 `#b7e3f3`. **Emissão:** antecipação (`brilho` crescendo no elétron e `halo_traco` na cor do fóton na órbita e no nível de partida), estouro (`brilho` + `estouro` + dois `flash`), fóton com `packet(..., glow=1)` e pulso em halo na órbita e no nível de chegada. **Absorção:** o fóton chega com halo, há uma implosão (`estouro(..., inverso=True)` + `brilho` que se contrai) e o elétron reaparece em cima, com pulso. No diagrama, `seta_brilho` na cor do fóton com cabeça luminosa: desce na emissão, soltando um fóton ondulado, e sobe na absorção, depois que o fóton ondulado chega. Nunca misturar a cor do fóton com a cor da órbita (fica encardido): o realce é sempre um halo por cima.
 - **Brilho em cenas sem transição (Bohr 1–6, `bohr_brilho.py`):** a órbita clássica (não estacionária) continua **pontilhada**, porque sólido e colorido significa estado estacionário. Quando a órbita vira estacionária, ela passa de pontilhada a sólida com um pulso de halo. Carga que irradia: frentes com halo e `brilho` teal no elétron, com intensidade ∝ potência (comprimida). O choque com o núcleo é um estouro teal. Na troca de órbita sem fóton, o elétron reaparece só com um `brilho` suave na cor da órbita, sem estouro. Elétron e núcleo nunca ganham halo permanente. Setas (aceleração, L) usam `seta_brilho`, e pontos de gráfico ligados a um n usam a cor `COR_NIVEL[n]`.
 - **Equações e rótulos dentro do vídeo (só quando o Eudão pedir): `estilo.tipo`.**
-  - Fonte Avenir Next Medium, com letras em itálico e números, π e operadores em pé. O π vem da Helvetica Neue Medium, porque o da Avenir parece um "п". O subscrito é desenhado à mão, porque a fonte não tem "₀".
+  - Fonte Avenir Next Medium, com letras em itálico e números, π e operadores em pé. O π vem da Helvetica Neue Medium (o da Avenir parece um "п") e a "→" vem da STIX Two Math (a Avenir não tem). Outros glifos ausentes entram em `FONTE_GLIFO`, no `tipo.py`. O subscrito é desenhado à mão, porque a fonte não tem "₀".
   - **Cor única `#6c6c6c`** (`CINZA_EQ`, a mesma das equações da edição). Não há colorido por termo: a ligação com o desenho vem do tempo (quando um termo chega, o vetor ou elemento correspondente pulsa).
+  - Parênteses que cobrem frações: `Par(conteudo)` (glifo esticado na vertical).
   - Corpo de 80 px na equação principal e 52 px nos rótulos e nas equações secundárias. O eixo (y) é o meio do "=".
   - Layout: o átomo à esquerda e as equações à direita (eixo x ≈ 1420).
+  - Cadeia de equações (preferência do Eudão): as contas fluem sem pausa (quem quiser acompanhar pausa o vídeo). A equação atual fica centrada na vertical da metade direita, e as anteriores sobem e somem.
   - Movimento: o termo entra subindo 10 px com fade, ou voa de uma equação para a outra (`voar`): o mesmo símbolo só translada, e um termo diferente se transforma no caminho (a origem some e o destino nasce em 60% e cresce). Uma equação já usada esmaece para ~38%, e o destaque é um brilho curto (`glow`) em pulso.
 - **Rótulos antigos (exceção da cena 6):** Avenir Next navy, com símbolos em itálico e números em pé. O eixo usa 46 px e os ticks 34 px. O subscrito é desenhado à mão (62% do tamanho, rebaixado), porque a fonte não tem "₀". A função `rotulo` está em `cenas/04_bohr/bohr_brilho.py`; se o uso se repetir, deve ir para o `estilo`.
 - **Gráficos no `estilo`:** `eixos`, `tick`, `ponto` (`vazio=True` para ponto nulo) e `curva` (`dash=(12, 10)` para extrapolação, `(3, 8)` para guias).
+- **Espectro de linhas (`bohr_espectro.py`, cena 19):** λ linear (3,5 px/nm), faixa com o espectro contínuo a 7% como fundo. Linhas visíveis em `wl_rgb(λ)` (5 px, com brilho) e linhas fora do visível em cinza claro `#a9b3bc` (2,5 px, sem brilho). Previsto × observado em duas faixas empilhadas, ligadas por guia pontilhada.
+- **Séries espectrais (`bohr_20b`, formato preferido do Eudão):** níveis horizontais (não arcos) em escala log de |E|, com Eₙ à esquerda, "n = …" à direita e "série de …" em Avenir sob cada feixe. Cada série é um feixe de setas descendo ao mesmo tempo. Cores: Balmer em `wl_rgb(λ)` (UV em `#a9b3bc`), Lyman `#55657d` (UV, cinza-azulado para não parecer violeta visível) e infravermelho em tons terrosos: Paschen `#a3323f`, Brackett `#c2603a`, Pfund `#d9a62e`, Humphrey `#8b6b4f`. Sem faixa de espectro embaixo (o Eudão achou pouco útil).
+- **Órbitas de Sommerfeld (`cenas/05_sommerfeld/sommerfeld.py`):** elipses com o núcleo **no foco**, mesmo a para o mesmo n, b/a = k/n, cor `COR_NIVEL[n]`. A elipse nasce como cópia do círculo que se achata. Precessão em roseta exagerada (60°/volta para k = 1, ∝ 1/k²), com o caminho acumulado em traço fino (1,6 px a 30%). Escala a = 80·n (não n², por clareza).
+- **Desdobramento de linhas (Zeeman/Stark, `zeeman_stark.py`):** subníveis em navy (`nivel`), y = y0 − s·g·m·B. A seta de transição fica alinhada em x com a sua linha na faixa, e o comprimento da seta é a energia. As faixas do espectro são janelas ampliadas (rrect de raio 12, tom da linha a 7% ou `BOX_TINT`), com as linhas na cor do λ e altura ∝ √I. Veredito com marcas desenhadas: ✓ teal, ✗ vermelho `#d8433b` (7 px, com brilho).
+- **Saltos espontâneos (`saltos.py`):** vários átomos idênticos lado a lado, para mostrar que o instante e o destino são aleatórios. As esperas são exponenciais e os destinos seguem as razões de ramificação reais. Fótons UV em `#55657d` e IV em `#a3323f`, com λ do pacote limitado a 14–70 px.
 - **Absorção/colisão:** anel que se expande de 8 a ~46 px de raio em 0,45 s e some, na cor do fóton.
 - **Elétron ejetado:** se move em linha reta com rastro em degradê (comprimento = v·0,24 s, opacidade de 45%) e some perto da borda. Um elétron novo reaparece no lugar, em fade-in com leve crescimento de escala.
 - **Feixe de luz:** faixa translúcida na cor do fóton, com degradê ao longo do caminho. A opacidade codifica a intensidade (0,07 fraca, 0,12 média, 0,22 forte).
@@ -121,3 +129,19 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 | bohr_7_transicoes_brilho | bohr_brilho.py transicoes | A 7 abrindo do último quadro da 5 com brilho |
 | bohr_9_raios (+ _sem_rotulos) | bohr_quant.py raios | Órbitas n = 1, 2, 3 e raios r₁, r₂, r₃ crescendo em leque |
 | bohr_10_forca | bohr_quant.py forca | F = ma → força de Coulomb = m v²/r, termos voando (equações no vídeo) |
+| bohr_11_momento_raio | bohr_quant.py momento_raio | Cadeia de 15 s: L = nħ → v → substituição → r = a₀n²; órbitas a₀, 4a₀, 9a₀ |
+| bohr_13_estabilidade | bohr_quant.py estabilidade | A 4 com brilho + n = 1 em destaque: n = 0 → r = 0; n = 1 → r₁ = a₀ |
+| bohr_14_energia | bohr_quant.py energia | Barras K, U e E (virial) e E = −(1/8πε₀)e²/r |
+| bohr_15_niveis | bohr_quant.py niveis | Eₙ = −13,6 eV/n²; átomo n = 1..4 + diagrama de níveis |
+| bohr_17_atomo_h | bohr_espectro.py atomo_h | Átomo de H: núcleo + elétron em n = 1, rótulos que somem |
+| bohr_18_formula | bohr_espectro.py formula | Cadeia ΔE = hf → 1/λ = R(1/n_f² − 1/nᵢ²), R = me⁴/8ε₀²h³c |
+| bohr_19_balmer | bohr_espectro.py balmer | Níveis + espectro: 3,4,5,6 → 2, previsto × observado, UV em cinza |
+| bohr_19b_balmer_n1 | bohr_espectro.py balmer_n1 | A 19 com n = 1 no quadro (63 px/eV): Balmer termina no 2º nível |
+| bohr_19c_balmer_orbitas | bohr_espectro.py balmer_orbitas | A 19b com setor de órbitas (r = a₀n²) e setas radiais n → 2 |
+| bohr_20_series | bohr_espectro.py series | Séries Lyman–Humphrey em feixes; níveis em escala log de |E| + espectro UV/visível/IV |
+| bohr_20b_series_rotulos | bohr_espectro.py series_rotulos | A 20 sem a faixa, com Eₙ, n e nomes das séries em Avenir |
+| bs_21_orbitas | 05_sommerfeld/sommerfeld.py orbitas | Círculos de Bohr → elipses de Sommerfeld → rosetas (emaranhado) |
+| bs_21b_helio | sommerfeld.py helio | H (roseta regular) × He clássico de 3 corpos (caos) |
+| bs_22_zeeman | zeeman_stark.py zeeman | Zeeman normal (Cd, 3 linhas ✓) × anômalo (Na D, previsto 3+3, observado 6+4 ✗) |
+| bs_23_zeeman_stark (+ _figura.png) | zeeman_stark.py zeeman_stark / figura | Qualitativo: ímã × placas, linha A abre como previsto ✓, linha B não ✗ |
+| bs_24_saltos | saltos.py | 3 átomos idênticos: mesma absorção, emissões em instantes e destinos aleatórios |

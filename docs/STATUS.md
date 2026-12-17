@@ -1,5 +1,5 @@
 # STATUS — animações Verve Científica
-_Atualizado: 2026-12-16_
+_Atualizado: 2026-12-17 (noite)_
 
 ## Entregue
 - **01 Einstein:** caixa de átomos, caixa de fótons, lado a lado (`cenas/01_einstein/caixas.py`; MP4s fora deste repo).
@@ -10,36 +10,29 @@ _Atualizado: 2026-12-16_
   - 5 órbitas estacionárias; 5a argumento circular (a órbita como laço); 6 momento angular L = nħ;
   - 7 transições (absorção + emissão) e 8 ΔE = hf (emissão 3→2 + absorção 2→4), as duas no estilo com brilho.
   - Versões com brilho de 1–6, 5a e 7 (`cenas/04_bohr/bohr_brilho.py`, arquivos `*_brilho.mp4`), com os mesmos tempos. A 7 com brilho emenda direto na 5 com brilho. A 6 também tem uma versão com rótulos em Avenir Next (`*_brilho_rotulos.mp4`).
+  - Bohr quantitativo (equações no vídeo, `bohr_quant.py`): 9 raios e 10 força aprovadas; 11+12, 13, 14 e 15 renderizadas (ver Em andamento).
+  - Espectro do H (`bohr_espectro.py`): 17, 18, 19, 19b, 19c, 20 e 20b renderizadas (ver Em andamento).
   - Equações para a edição em `renders/04_bohr/equacoes/`.
+- **05 Bohr–Sommerfeld, Zeeman/Stark e saltos** (`cenas/05_sommerfeld/`, MP4s em `renders/05_sommerfeld/`, rótulos em Avenir #6c6c6c no vídeo): 21 órbitas elípticas → rosetas; 21b H × He (caos); 22 Zeeman normal × anômalo (quantitativo); 23 Zeeman × Stark qualitativo (refeita) + figura 3840×2160; 24 saltos espontâneos (3 átomos idênticos). Aguardando o Eudão assistir.
 - Figura estática (fora do repo): matéria discreta × onda contínua × fótons (PNG/SVG, fundo transparente).
 
-## Em andamento — Bohr quantitativo (plano aprovado em 2026-12-17; nada implementado ainda)
-Trecho do roteiro: dedução de rₙ e Eₙ. **Equações DENTRO do vídeo** (exceção aprovada à regra 2, vale para este bloco):
-- **Fonte e tamanho:** Avenir Next, símbolos em itálico e números em pé; a fonte tem ε, π, ħ e ν, mas não "₀" (subscrito desenhado à mão). Corpo de ~64 px na equação principal e ~48 px nas secundárias.
-- **Ferramenta:** mini-tipógrafo novo em cairo no `estilo` (frações, expoentes, subscritos, cor e opacidade por termo, termos que se movem). Partir de `rotulo()` em `cenas/04_bohr/bohr_brilho.py`.
-- **Layout e cor:** átomo à esquerda, equações à direita (x ≈ 1050–1850). Cada termo na cor do elemento: força em dourado, r e n em `COR_NIVEL`. Na substituição, o termo voa de uma equação para a outra.
-- **Estilo:** sempre com brilho.
-
-| # | Informação | Animação |
-|---|---|---|
-| 9 | Intro "raios e energias" | Órbitas n = 1, 2, 3 (r = 50 / 200 / 450 px, centro (960, 540)). Raios crescem do núcleo em leque, com ponta luminosa, na cor de n. Rótulos r₁, r₂, r₃ opcionais. 3 raios, não 4 (com r ∝ n², n = 1 ficaria colado no núcleo). |
-| 10 | Força elétrica = centrípeta | Vetores v (tangente), F (dourado) e r. F = ma → (1/4πε₀)·e²/r² = m·v²/r, termo a termo (módulos, sem os sinais confusos do roteiro). |
-| 11 | L = mvr = nħ | Perspectiva da cena 6 com r, v e L. L trava em nħ; a equação vai de L = mvr a v = nħ/(mr). |
-| 12 | r = a₀n² | v entra na equação da força (o roteiro pula esse passo) → r = (ε₀h²/πme²)·n² = a₀n², com a₀ ≈ 52,9 pm. Órbitas com a₀, 4a₀, 9a₀. |
-| 13 | n ≠ 0, estabilidade postulada | Reaproveitar `bohr_4_estabilidade_brilho` + n = 1 em destaque e r₁ = a₀. |
-| 14 | E = K + U | Barras K (+), U (−, o dobro de K) e E = U/2 = −K. E = ½mv² − (1/4πε₀)·e²/r → (usando mv² da 10) E = −(1/8πε₀)·e²/r. |
-| 15 | Eₙ = −13,6 eV/n² | Átomo n = 1..4 + diagrama de níveis a ~60 px/eV (escala declarada: com 255 px/eV o n = 1 não cabe). Órbita e nível de mesmo n acendem juntos. Eₙ = −(me⁴/8ε₀²h²)·(1/n²) = −13,6 eV/n². |
-| 16 | Trunfo: o espectro | Reaproveitar 7 e 8 com brilho; o Balmer fica para o trecho seguinte. |
-
-Ordem: tipógrafo + piloto (9 e 10) para o Eudão aprovar o visual das equações; depois 11–15. Atualizar a regra 2 no CLAUDE.md e no guia quando o piloto for aprovado.
+## Em andamento — Bohr e o espectro do H (`cenas/04_bohr/bohr_espectro.py`, equações e rótulos no vídeo)
+- Renderizadas hoje, aguardando o Eudão assistir: 17 átomo de H (rótulos núcleo/elétron), 18 fórmula (cadeia ΔE = hf → 1/λ = R(1/n_f² − 1/nᵢ²)), 19 Balmer, 19b (com n = 1 no quadro), 19c (setor de órbitas), 20 séries e 20b (séries com Eₙ, n e nomes; versão pedida).
+- A 19 foi superada pela 19b/19c (o n = 1 fora do quadro fazia o n = 2 parecer o fundamental) e a 20 pela 20b. Perguntar se apaga os MP4 antigos.
+- Bloco quantitativo (`bohr_quant.py`): 11+12, 13, 14 e 15 ainda sem feedback; 11 e 12 separadas superadas pela fusão.
 
 ## Próximos passos
-- Implementar o plano acima (sessão nova). Depois, o trecho das linhas espectrais e da série de Balmer.
+- Feedback sobre 11–15, 17–20b e 21–24; escolher entre 19b e 19c.
+- Próximo trecho do roteiro (fim do bloco de espectroscopia; o que vier depois de Bohr).
 
 ## Decisões em aberto
+- Roteiro (Sommerfeld/Zeeman): sugerido dizer que o modelo acertava o Zeeman normal e o Stark do H (Epstein, 1916) e falhava no Zeeman anômalo (spin, 1925). A 23 usa padrões ilustrativos; na linha B do Stark, a "previsão" é genérica.
+- 24: a absorção não é espontânea (precisa de fóton); serve só para rearmar os átomos. Confirmar se convém.
+- Texto do roteiro (espectro): "quase vinte anos" → quase trinta (1885 → 1913); 486 nm é azul-esverdeada (não verde), 434 nm azul-violeta, e há a 4ª linha visível (410 nm, violeta, 6→2); "concordância exata" → ~0,05%; Lyman observada em 1906 (identificada em 1914), então "prevista" é parcial. Notação n_f/nᵢ no lugar de n_low/n_high.
+- Níveis da 20b em escala log de |E| (a figura de referência usa espaçamento igual, sem base física): confirmar.
 - `caixa_fotons.mp4` não está neste repo: regenerar em `renders/01_einstein/` se for usada no trecho do 3º postulado.
 - Texto do roteiro: Bohr (1913) partiu de Planck, não dos quanta de luz de Einstein (sugerida outra redação); "mudar em múltiplos de h/2π" → "assumir valores múltiplos".
 - Texto do roteiro quantitativo (sugestões enviadas): me⁴/(8ε₀²h²) = 13,6 eV é a *energia* de Rydberg, não a constante R∞ (1,097×10⁷ m⁻¹); "o valor do momento é mrv" → "momento angular"; usar módulos na equação da força.
-- Rótulos dentro do vídeo: foi uma exceção só para o gráfico da 6. Vira padrão para gráficos? Se sim, `rotulo` vai para o `estilo`.
-- Neste terminal o PATH não tinha `/opt/homebrew/bin` (o ffmpeg sumia). Conferir o ambiente do shell do Claude Code.
+- Rótulos dentro do vídeo: agora há o `estilo.tipo` (cinza #6c6c6c). Migrar a 6 com rótulos (que usa `rotulo`, navy) para ele?
+- O PATH do shell do Claude Code não tem `/opt/homebrew/bin` (o ffmpeg some). Contornado com `export PATH=/opt/homebrew/bin:$PATH`; a solução de vez (`~/.bash_profile` ou `env` no `.claude/settings.json`) depende do OK do Eudão.
 - Compton com λ real (Mo Kα); variantes com fundo transparente.

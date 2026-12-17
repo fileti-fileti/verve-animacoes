@@ -1,6 +1,34 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-17 (noite) — Bohr–Sommerfeld, Zeeman/Stark e saltos espontâneos (cenas 21–24)
+- Feito: `cenas/05_sommerfeld/` com `sommerfeld.py` (21 órbitas, 21b hélio), `zeeman_stark.py` (22 Zeeman, 23 Zeeman × Stark + figura 4K) e `saltos.py` (24). A 23 foi refeita a pedido, em versão qualitativa.
+- Decisões (e por quê): escala a ∝ n, não n² (pedido do Eudão: clareza). Núcleo no foco das elipses (a figura da Wikipedia erra isso). Padrões Zeeman calculados (g de Landé + 3j², observação transversal) e Stark da Hα por diagonalização (15 componentes), em numpy, porque o venv não tem sympy nem scipy. Hélio clássico de 3 corpos integrado de verdade (Verlet; condição ligada achada por busca: semente 1, caso 33). Na 24, três átomos idênticos em vez de um, para o imprevisível se ver; as cascatas vêm de exponenciais + ramificação real (semente 34205, escolhida para que os três divirjam em cada rodada).
+- Problemas e soluções: as rosetas saíam do quadro (núcleo fixo no centro, a = 80n). O tipógrafo come espaços (`rotulo` agora une palavras com `Esp`) e "≠" não é operador (Seq com Esp). O "α" da Avenir parece "a" (evitado).
+- Preferências do Eudão: texto no vídeo em Avenir #6c6c6c liberado nessas cenas. Figuras-resumo devem ser **qualitativas e enxutas**, claras por si só (sem números, sem nomes de elementos, sem notas).
+- Próximo: feedback de 21–24 (e das pendentes 11–20b); próxima parte da série.
+
+## 2026-12-17 (tarde) — Bohr e o espectro do hidrogênio (cenas 17–20b)
+- Feito: `cenas/04_bohr/bohr_espectro.py` com 17 `atomo_h`, 18 `formula`, 19 `balmer`, 19b `balmer_n1`, 19c `balmer_orbitas`, 20 `series` e 20b `series_rotulos`. Nó `Par` (parênteses altos) no `estilo.tipo`.
+- Decisões (e por quê): R mostrado como me⁴/(8ε₀²h³c) ("fórmula puramente teórica"). Previsto × observado em duas faixas ligadas por guia, para mostrar a concordância. Séries em níveis horizontais, porque arcos com r ∝ n² não comportam n = 8. Escala log de |E| para as setas do infravermelho ficarem legíveis (declarada). Lyman em cinza-azulado, porque o violeta se confundia com Hδ.
+- Problemas e soluções: a 19 omitia o n = 1 e o Eudão leu o n = 2 como fundamental (19b/19c corrigem). Na 19, o fóton atravessava a faixa observada (layout invertido). As linhas UV pontilhadas viravam borrão (cinza sólido, só até n = 12). O tipógrafo descarta " " (usar `Esp`). `rm` tem alias interativo: usar `/bin/rm -f`.
+- Preferências do Eudão: rótulos que aparecem e somem para apresentar elementos; séries como na figura clássica (Eₙ à esquerda, n à direita, nomes em português e Avenir); dispensa a faixa de espectro (pouco útil); feixes de cada série simultâneos (animação enxuta).
+- Próximo: feedback de 11–15 e 17–20b; próximo trecho do roteiro.
+
+## 2026-12-17 — Bohr quantitativo: tipógrafo e cenas 9–15
+- Feito: `estilo/tipo.py`, um mini-tipógrafo em cairo (frações, índices, cor/opacidade/brilho por termo, `voar` para termos que voam ou se transformam entre equações). Em `cenas/04_bohr/bohr_quant.py`: 9 raios (com e sem rótulos), 10 força, 11 momento, 12 raio, 11+12 fundidas (`momento_raio`), 13 estabilidade, 14 energia e 15 níveis. A 9 e a 10 foram aprovadas e commitadas (74881e0); a regra 2 do CLAUDE.md e o guia foram atualizados.
+- Decisões (e por quê):
+  - Avenir Next Medium, mais legível em vídeo que a Regular. Equação principal em 80 px (com 64 a metade direita ficava vazia).
+  - Na 11+12, a ordem L → v → força → substituição mantém visíveis as duas fontes dos termos que voam.
+  - Na 14, a soma das barras é feita por cancelamento opaco + cortina, sem misturar cores.
+- Problemas e soluções:
+  - O π da Avenir parece um "п": vem da Helvetica Neue Medium. A Avenir não tem "→": vem da STIX Two Math.
+  - O eixo do "=" fica a 0,303 em. Frações vizinhas se encostavam (margem lateral). O "−" depois de "=" é unário.
+  - No morfismo, o termo de origem crescia até virar um borrão: agora ele voa no próprio tamanho e o destino nasce em 60% e cresce.
+  - O PATH sem `/opt/homebrew/bin` continua (contornado com export).
+- Preferências do Eudão: **equações sempre em cinza #6c6c6c, sem colorido por termo** (destoava do vídeo dele); as cores ficam só nos elementos. As contas fluem sem pausa e sem explicação: a equação atual fica no centro vertical da metade direita, as anteriores somem, e o resultado aparece em evidência no fim. Ele prefere uma cadeia contínua a vídeos separados por passo.
+- Próximo: feedback dele sobre 11+12, 13, 14 e 15; depois Balmer.
+
 ## 2026-12-16 — Bohr 1–6 com brilho
 - Feito: `cenas/04_bohr/bohr_brilho.py` (herda de `bohr.py`, intocado) com as cenas 1–6 e 5a no estilo com brilho, a variante da 7 que abre do último quadro da 5 nova e a 6 com rótulos dos eixos e ticks (`momento_angular_rotulos`). 9 MP4s `*_brilho*.mp4` em `renders/04_bohr/`.
 - Decisões (e por quê): mesmos tempos e geometria, para as âncoras do ROTEIROS continuarem valendo. Órbita clássica continua pontilhada (sólido colorido = estacionária). O elétron que irradia acende em teal. Elétron e núcleo sem halo permanente, iguais aos da 7 e da 8. Reaparecimento sem fóton só com brilho suave, para não sugerir emissão. Arquivo novo em vez de editar o `bohr.py` (regra 6).

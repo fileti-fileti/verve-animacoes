@@ -7,6 +7,7 @@
     Idx(base, sub=, sup=)       subscrito e/ou expoente (o subscrito é desenhado à mão: a fonte não tem "₀")
     Seq(a, b, ...)              concatenação; strings soltas viram T
     Esp(k)                      espaço de k em
+    Par(conteudo)               parênteses que crescem na vertical até cobrir o conteúdo (frações)
 Todo nó aceita id= (nome do termo, herdado pelos filhos) e cor= (herdada).
 
     eq = Equacao(Seq(T("F", id="F", cor=GOLD), " = ", T("m", id="m"), T("a", id="a")), tam=64)
@@ -22,7 +23,8 @@ import cairo
 from .base import hexc, lerp
 
 FONTE = "Avenir Next Medium"
-FONTE_GLIFO = {"π": "Helvetica Neue Medium"}    # o π da Avenir parece um "п"; o da Helvetica Neue combina com ela
+FONTE_GLIFO = {"π": "Helvetica Neue Medium",    # o π da Avenir parece um "п"; o da Helvetica Neue combina com ela
+               "→": "STIX Two Math"}            # a Avenir não tem "→"; a da STIX tem o peso e a altura do "="
 CINZA_EQ = hexc("#6c6c6c")                       # cor padrão das equações (a mesma das equações da edição)
 EIXO = 0.303         # altura do eixo matemático acima da linha de base (em tam): meio do "=" na Avenir Next
 _GREGO_PE = set("π")                       # constantes gregas em pé (ISO)
@@ -67,6 +69,11 @@ class Idx(No):
         self.base, self.sub, self.sup = f(base), f(sub), f(sup)
 
 
+class Par(No):
+    def __init__(self, conteudo, id=None, cor=None):
+        super().__init__(id, cor); self.c = T(conteudo) if isinstance(conteudo, str) else conteudo
+
+
 # ---------------------------------------------------------------- layout
 class _Caixa:
     """Resultado do layout: itens relativos à origem (x = 0, y = linha de base), largura e extensão vertical."""
@@ -78,9 +85,10 @@ class _Caixa:
         self.top = min(self.top, outra.top + dy); self.bot = max(self.bot, outra.bot + dy)
 
 
-def _fonte(cr, it, px, fam=None):
+def _fonte(cr, it, px, fam=None, sy=1.0):
     cr.select_font_face(fam or FONTE, cairo.FONT_SLANT_ITALIC if it else cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
-    cr.set_font_size(px)
+    if sy == 1.0: cr.set_font_size(px)
+    else: cr.set_font_matrix(cairo.Matrix(px, 0, 0, px * sy, 0, 0))     # glifo esticado na vertical (parênteses)
 
 
 def _layout(cr, no, px, id, cor):
@@ -98,8 +106,8 @@ def _layout(cr, no, px, id, cor):
                 runs.append(["", False, 0.10]); continue
             if ch in _OPS:
                 anterior_op = runs and runs[-1][2] is not None
-                unario = ch == "−" and (anterior_op or (not runs and no.s.strip() != ch))
-                runs.append([ch, False, 0.0 if unario else _OPS[ch]]); continue
+                unario = ch == "−" and (anterior_op or i == 0)      # "−" no início do termo = sinal
+                runs.append([ch, False, 0.0 if unario else _OPS[ch], FONTE_GLIFO.get(ch)]); continue
             it = _italico(ch) if no.it is None else no.it
             if ch in FONTE_GLIFO: runs.append([ch, False, None, FONTE_GLIFO[ch]]); continue
             if runs and runs[-1][2] is None and runs[-1][1] == it and len(runs[-1]) == 3: runs[-1][0] += ch
@@ -144,6 +152,20 @@ def _layout(cr, no, px, id, cor):
             s = _layout(cr, no.sub, 0.62 * px, id, cor)
             c.add(s, x - (0.04 * px if b.ital else 0.0), 0.22 * px); wmax = max(wmax, s.w)
         c.w = x + wmax + 0.03 * px
+    elif isinstance(no, Par):
+        b = _layout(cr, no.c, px, id, cor)
+        _fonte(cr, False, px); e = cr.text_extents("(")
+        sy = max(1.0, 1.10 * (b.bot - b.top) / e.height)          # cobre o conteúdo com 10% de folga
+        yc = (b.top + b.bot) / 2
+        y = yc - (e.y_bearing + e.height / 2) * sy                  # centro do glifo no centro do conteúdo
+        x = 0.0
+        for k, ch in enumerate("()"):
+            _fonte(cr, False, px); ec = cr.text_extents(ch)
+            c.itens.append(dict(tipo="t", s=ch, it=False, px=px, x=x, y=y, id=id, cor=cor, fam=None, sy=sy))
+            c.top = min(c.top, y + ec.y_bearing * sy); c.bot = max(c.bot, y + (ec.y_bearing + ec.height) * sy)
+            x += ec.x_advance + 0.03 * px
+            if k == 0: c.add(b, x, 0.0); x += b.w + 0.03 * px
+        c.w = x
     return c
 
 
@@ -170,8 +192,8 @@ class Equacao:
         for it in self.c.itens:
             if it["id"] not in ids: continue
             if it["tipo"] == "t":
-                _fonte(cr, it["it"], it["px"], it.get("fam")); e = cr.text_extents(it["s"])
-                xs += [it["x"] + e.x_bearing, it["x"] + e.x_bearing + e.width]
+                _fonte(cr, it["it"], it["px"], it.get("fam"), it.get("sy", 1.0)); e = cr.text_extents(it["s"])
+                xs += [it["x"] + e.x_bearing, it["x"] + e.x_bearing + e.width]      # (já na escala do glifo)
                 ys += [it["y"] + e.y_bearing, it["y"] + e.y_bearing + e.height]
             else:
                 xs += [it["x"], it["x"] + it["w"]]; ys += [it["y"], it["y"] + it["h"]]
@@ -218,7 +240,8 @@ class Equacao:
 def _item(cr, it, ox, oy, cor, a, glow):
     cr.new_path()
     if it["tipo"] == "t":
-        _fonte(cr, it["it"], it["px"], it.get("fam")); cr.move_to(ox + it["x"], oy + it["y"]); cr.text_path(it["s"])
+        _fonte(cr, it["it"], it["px"], it.get("fam"), it.get("sy", 1.0))
+        cr.move_to(ox + it["x"], oy + it["y"]); cr.text_path(it["s"])
     else:
         r = it["h"] / 2
         x0, y0, w = ox + it["x"], oy + it["y"], it["w"]
