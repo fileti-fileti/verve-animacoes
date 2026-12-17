@@ -57,3 +57,24 @@ Para cada animação: arquivo, script/modo, duração, tabela de tempos e coorde
   - Trocas de órbita sem fóton (5, 5a, 6) são estados possíveis, não saltos. Os saltos com fóton (7, 8) são instantâneos: o modelo não descreve o "durante".
   - 7 e 8: energias e λ reais do hidrogênio (656 nm = 1,89 eV; 486 nm = 2,55 eV), diagrama a 255 px/eV. n = 1 omitido na 8 (cairia em y ≈ 3600 no diagrama e dentro do núcleo no átomo). Direção dos fótons escolhida para áreas livres do quadro.
   - Equações para a edição em `renders/04_bohr/equacoes/` (`ferramentas/equacao.py`).
+
+## 04b — Bohr quantitativo (equações DENTRO do vídeo; `cenas/04_bohr/bohr_quant.py`; piloto, aguardando aprovação)
+Equações tipografadas com `estilo.tipo` (Avenir Next Medium, cinza `#6c6c6c` como as equações da edição, π da Helvetica Neue Medium; 80 px na principal, 52 px nos rótulos). O eixo das equações é o meio do "=".
+- `bohr_9_raios.mp4` (`raios`, 10 s), com centro em (960, 540), órbitas n = 1, 2, 3 (r = 50, 200, 450 px) e o elétron em n = 2:
+  - 0,2–1,8 s: as órbitas se desenham. A partir de 1,0 s o elétron gira em n = 2.
+  - r₁ cresce de 2,0 a 2,8 s (ponta em (935, 497)), r₂ de 3,4 a 4,4 s (ponta em (1101, 399)) e r₃ de 5,0 a 6,3 s (ponta em (1383, 694)). Cada órbita pulsa quando o raio a toca.
+  - Rótulos (52 px, cinza), cada um ~0,1 s depois de o raio chegar: r₁ em (878, 474), r₂ em (1022, 425), r₃ em (1278, 615).
+  - Quadro parado de 6,3 a 10 s.
+- `bohr_9_raios_sem_rotulos.mp4` (`raios_sem_rotulos`): a mesma cena, sem os rótulos.
+- `bohr_10_forca.mp4` (`forca`, 15 s), com o átomo em (500, 540), uma órbita genérica pontilhada de r = 280 e o elétron girando (T ≈ 5 s):
+  - Setas no átomo (as equações ficam todas cinza). 1,2 s: F, dourado, aponta para o núcleo. 2,2 s: v, teal, tangente. 3,2 s: r, navy e fixo, para baixo e à esquerda (meio em (385, 620)).
+  - 4,2–4,9 s: entra "F = ma", com eixo em (1420, 370) e caixa de x 1293 a 1544, y 338 a 395; o F pulsa junto com a seta.
+  - 5,6–7,0 s: F voa e vira (1/4πε₀)·e²/r² (centro em (1285, 642)). A seta F pulsa.
+  - 7,3–8,3 s: entram o "=" e o m (o m voa da linha 1).
+  - 8,6–10,0 s: a voa e vira v²/r (centro em (1656, 625)). Pulsam a seta v e o raio r.
+  - 10,3–11,1 s: a linha 1 esmaece para ~38%. 11,4 s: a linha 2 inteira brilha. Quadro parado até 15 s.
+  - A equação final ocupa x de 1142 a 1698 e y de 556 a 729, com eixo em (1420, 640).
+- **Ressalvas de rigor (04b):**
+  - Escala da 9: 50 px por a₀ (r₃ = 9a₀ = 450 px). Mostro 3 órbitas e não 4, porque a n = 4 (800 px) não cabe.
+  - Na 9 o núcleo tem raio de 21 px ≈ 0,4a₀, ~10⁴× maior que o real. Por isso o r₁ visível tem só ~29 px.
+  - 10: os vetores F e v estão em comprimentos ilustrativos, sem escala entre si. São usados os módulos, sem sinais vetoriais. A órbita é pontilhada porque ainda não foi quantizada.

@@ -6,7 +6,7 @@ O autor é o Eudão (Prof. Eudes Fileti, físico). Ele escreve o roteiro em text
 
 ## Regras inegociáveis
 1. **Siga `docs/GUIA_DE_ESTILO.md`** em toda animação: paleta, medidas, vocabulário visual e movimento. Consistência visual entre as animações é o requisito número 1.
-2. **Nenhum texto, número, equação ou rótulo dentro do vídeo.** Ticks e cotas sem legenda são permitidos.
+2. **Nenhum texto, número, equação ou rótulo dentro do vídeo**, salvo quando o Eudão pedir (ex.: o bloco do Bohr quantitativo, com equações no vídeo). Nesse caso, use sempre `estilo.tipo` (ver o guia, seção 4). Ticks e cotas sem legenda são permitidos.
 3. **Fundo branco.** Transparência só quando for pedida.
 4. **Rigor físico.** Cinemática e escalas calculadas de verdade. Se algo for exagerado para ficar visível, diga explicitamente o quê e por quê.
 5. **Use o pacote `estilo`** (`from estilo import *`) para todos os elementos: elétron, íon, pacote de fóton, flash, rastro, placa, recipiente, feixe, setas e `render()`. Não redesenhe esses elementos à mão. Se faltar um elemento recorrente, adicione-o em `estilo/base.py` e documente no guia.
