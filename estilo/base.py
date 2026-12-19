@@ -360,8 +360,9 @@ def compton(th, lam0=2.0):
 
 
 # ---------------------------------------------------------------- render pipeline
-def render(scene, out, stills=None, size=(W, H), fps=FPS):
-    """scene: object with .DUR (s) and .draw(cr, t). stills: list of times -> PNG previews instead of video."""
+def render(scene, out, stills=None, size=(W, H), fps=FPS, fundo=True):
+    """scene: object with .DUR (s) and .draw(cr, t). stills: list of times -> PNG previews instead of video.
+    fundo=False: no white fill (transparent PNG stills; artes estáticas)."""
     w, h = size
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
     cr = cairo.Context(surf); cr.set_antialias(cairo.ANTIALIAS_BEST)
@@ -377,7 +378,8 @@ def render(scene, out, stills=None, size=(W, H), fps=FPS):
         frames = [round(s * fps) for s in stills]
     for f in frames:
         t = f / fps
-        cr.set_source_rgb(1, 1, 1); cr.paint()
+        if fundo: cr.set_source_rgb(1, 1, 1); cr.paint()
+        else: cr.save(); cr.set_operator(cairo.OPERATOR_CLEAR); cr.paint(); cr.restore()
         cr.save(); scene.draw(cr, t); cr.restore()
         surf.flush()
         if proc: proc.stdin.write(bytes(surf.get_data()))

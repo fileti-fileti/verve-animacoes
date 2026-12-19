@@ -289,3 +289,23 @@ def voar(cr, eqA, idA, posA, eqB, idB, posB, k, a=1.0, cor=None, glow=0.0, arco=
 
 def _sm(x):
     x = min(max(x, 0.0), 1.0); return x * x * (3 - 2 * x)
+
+
+# ------------------------------------------------------------------ texto das artes (preferência do Eudão, 2026-12-19)
+# Fora das equações: SEMPRE caixa alta, nunca bold/black nem itálico. Pesos: medium (títulos, ênfase, nomes),
+# light (subtítulos, notas de rodapé). "heavy" (Avenir Heavy clássica) só para destaque pontual: a Avenir Next
+# Heavy lê como black (recusada pelo Eudão). A Avenir Next não tem Light: vem da Avenir Light (mesmo desenho).
+PESOS = {"heavy": "Avenir Heavy", "medium": "Avenir Next Medium", "light": "Avenir Light"}
+
+
+def caixa_alta(cr, s, x, y, tam, peso="medium", cor=CINZA_EQ, a=1.0, ha="c", esp=0.06):
+    """Texto em CAIXA ALTA com espaçamento entre letras de esp·tam. y = linha de base. Devolve a largura."""
+    s = s.upper()
+    cr.select_font_face(PESOS[peso], cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(tam)
+    adv = [cr.text_extents(ch).x_advance for ch in s]
+    w = sum(adv) + esp * tam * (len(s) - 1)
+    x0 = x - {"c": w / 2, "l": 0.0, "r": w}[ha]
+    cr.set_source_rgba(*cor, a)
+    for ch, d in zip(s, adv):
+        cr.move_to(x0, y); cr.show_text(ch); x0 += d + esp * tam
+    cr.new_path(); return w

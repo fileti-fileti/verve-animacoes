@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-17 (fim) — artes: Rutherford × Bohr e mosaico dos thumbnails
+- Feito: `cenas/05_sommerfeld/arte_rutherford_bohr.py` (PNG 1920×1080) e `cenas/00_artes/mosaico_thumbs.py` (MP4 de 8 s + PNG). As imagens estão em `referencias/` (fotos e thumbs convertidos de JPG para PNG, porque o cairo não lê JPG).
+- Decisões (e por quê): retratos em duotom navy (paleta das animações, a pedido: "cores mais suaves, não precisa ser azul"). Motivo físico em cada lado (α de Rutherford em hipérboles reais; órbitas de Bohr). Mosaico em grade 3×3 de tiles 16:9 (o conjunto continua 16:9), com a marca no centro e fundo grafite da barra VERVE.
+- Problemas e soluções: com d grande, as α saíam pelo topo do quadro (d = 80 px, desvios de 15–20°). Versão com alfa do mosaico (`--alfa`, ProRes 4444): o cairo guarda alfa pré-multiplicado e o ffmpeg espera alfa direto, então ele é desfeito por quadro.
+- Preferências do Eudão: vinhetas com fundo transparente e espaço vazio para texto da edição, quando pedir.
+- Próximo: feedback das artes e de 21–24.
+
 ## 2026-12-17 (noite) — Bohr–Sommerfeld, Zeeman/Stark e saltos espontâneos (cenas 21–24)
 - Feito: `cenas/05_sommerfeld/` com `sommerfeld.py` (21 órbitas, 21b hélio), `zeeman_stark.py` (22 Zeeman, 23 Zeeman × Stark + figura 4K) e `saltos.py` (24). A 23 foi refeita a pedido, em versão qualitativa.
 - Decisões (e por quê): escala a ∝ n, não n² (pedido do Eudão: clareza). Núcleo no foco das elipses (a figura da Wikipedia erra isso). Padrões Zeeman calculados (g de Landé + 3j², observação transversal) e Stark da Hα por diagonalização (15 componentes), em numpy, porque o venv não tem sympy nem scipy. Hélio clássico de 3 corpos integrado de verdade (Verlet; condição ligada achada por busca: semente 1, caso 33). Na 24, três átomos idênticos em vez de um, para o imprevisível se ver; as cascatas vêm de exponenciais + ramificação real (semente 34205, escolhida para que os três divirjam em cada rodada).

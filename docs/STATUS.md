@@ -14,6 +14,7 @@ _Atualizado: 2026-12-17 (noite)_
   - Espectro do H (`bohr_espectro.py`): 17, 18, 19, 19b, 19c, 20 e 20b renderizadas (ver Em andamento).
   - Equações para a edição em `renders/04_bohr/equacoes/`.
 - **05 Bohr–Sommerfeld, Zeeman/Stark e saltos** (`cenas/05_sommerfeld/`, MP4s em `renders/05_sommerfeld/`, rótulos em Avenir #6c6c6c no vídeo): 21 órbitas elípticas → rosetas; 21b H × He (caos); 22 Zeeman normal × anômalo (quantitativo); 23 Zeeman × Stark qualitativo (refeita) + figura 3840×2160; 24 saltos espontâneos (3 átomos idênticos). Aguardando o Eudão assistir.
+- **Artes:** `arte_rutherford_bohr.png` (Rutherford "pai da física nuclear" × Bohr "pai da física atômica") e `mosaico_thumbs` (MP4 + PNG dos 8 thumbnails da série + `_alfa.mov` transparente com o centro vazio, em `renders/00_artes/`).
 - Figura estática (fora do repo): matéria discreta × onda contínua × fótons (PNG/SVG, fundo transparente).
 
 ## Em andamento — Bohr e o espectro do H (`cenas/04_bohr/bohr_espectro.py`, equações e rótulos no vídeo)

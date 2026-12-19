@@ -16,6 +16,7 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 - Desenho em **pycairo** com antialias BEST. Os frames vão direto por pipe ao ffmpeg (rawvideo bgra), sem salvar PNG por frame.
 - Escreve em `.part.mp4` e renomeia ao terminar.
 - Duração típica de 14–34 s.
+- **Artes estáticas (figuras, ilustrações): sempre 3840×2160** (16:9) e **com fundo transparente** (PNG com alfa: `render(..., fundo=False)`, sem pintar fundo na cena), salvo pedido diferente. Conferir a prévia composta sobre cinza. Desenhar em 1920×1080 lógicos com `cr.scale(2, 2)`; prévia com `--prev` em 1920×1080. Modelo: `cenas/00_artes/velha_teoria_quantica.py`.
 - Antes do render completo: 2–3 frames-teste (`--frames t1,t2`) nos momentos mais cheios, conferidos visualmente.
 
 ## 3. Paleta
@@ -62,6 +63,11 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
   - Layout: o átomo à esquerda e as equações à direita (eixo x ≈ 1420).
   - Cadeia de equações (preferência do Eudão): as contas fluem sem pausa (quem quiser acompanhar pausa o vídeo). A equação atual fica centrada na vertical da metade direita, e as anteriores sobem e somem.
   - Movimento: o termo entra subindo 10 px com fade, ou voa de uma equação para a outra (`voar`): o mesmo símbolo só translada, e um termo diferente se transforma no caminho (a origem some e o destino nasce em 60% e cresce). Uma equação já usada esmaece para ~38%, e o destaque é um brilho curto (`glow`) em pulso.
+- **Texto das artes e das cenas novas (pedido do Eudão, 2026-12-19):** fora das equações, **tudo em CAIXA ALTA** com `caixa_alta()` (`estilo/tipo.py`).
+  - Nunca bold, black ou itálico. Os pesos são `medium` (Avenir Next Medium: títulos, maiores, ênfase e nomes) e `light` (Avenir Light: subtítulos e notas de rodapé). A Avenir Next Heavy lê como black e foi recusada no título. O `heavy` (Avenir Heavy clássica) fica só para destaque pontual, com cautela.
+  - Espaçamento entre letras de 0,05–0,12 em (mais aberto no light). Cores: navy em título e nomes; cinza `#6c6c6c` no resto.
+  - As equações continuam no `Equacao` (letras em itálico).
+- **Retratos:** foto em duotom navy (`duotom` em `arte_rutherford_bohr.py`), recorte circular **só no rosto**, aro dourado com brilho e sombra suave. As fotos ficam em `referencias/*_foto.png`.
 - **Rótulos antigos (exceção da cena 6):** Avenir Next navy, com símbolos em itálico e números em pé. O eixo usa 46 px e os ticks 34 px. O subscrito é desenhado à mão (62% do tamanho, rebaixado), porque a fonte não tem "₀". A função `rotulo` está em `cenas/04_bohr/bohr_brilho.py`; se o uso se repetir, deve ir para o `estilo`.
 - **Gráficos no `estilo`:** `eixos`, `tick`, `ponto` (`vazio=True` para ponto nulo) e `curva` (`dash=(12, 10)` para extrapolação, `(3, 8)` para guias).
 - **Espectro de linhas (`bohr_espectro.py`, cena 19):** λ linear (3,5 px/nm), faixa com o espectro contínuo a 7% como fundo. Linhas visíveis em `wl_rgb(λ)` (5 px, com brilho) e linhas fora do visível em cinza claro `#a9b3bc` (2,5 px, sem brilho). Previsto × observado em duas faixas empilhadas, ligadas por guia pontilhada.
@@ -144,4 +150,5 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 | bs_21b_helio | sommerfeld.py helio | H (roseta regular) × He clássico de 3 corpos (caos) |
 | bs_22_zeeman | zeeman_stark.py zeeman | Zeeman normal (Cd, 3 linhas ✓) × anômalo (Na D, previsto 3+3, observado 6+4 ✗) |
 | bs_23_zeeman_stark (+ _figura.png) | zeeman_stark.py zeeman_stark / figura | Qualitativo: ímã × placas, linha A abre como previsto ✓, linha B não ✗ |
+| velha_teoria_quantica.png (4K) | 00_artes/velha_teoria_quantica.py | Planck, Einstein, Bohr e Sommerfeld: retratos, esquemas, E = nhf e L = nħ, regras convergindo num "?" |
 | bs_24_saltos | saltos.py | 3 átomos idênticos: mesma absorção, emissões em instantes e destinos aleatórios |

@@ -238,3 +238,31 @@ Três átomos de H idênticos, centros (320 / 960 / 1600, 545), órbitas n = 1�
 | 14,5 | átomo 1: 4 → 1 |
 | 16,9 / 19,3 | átomo 3: 4 → 2 (Hβ), depois 2 → 1 |
 | 19,6–22 | quadro parado (elétrons girando em n = 1) |
+
+## 00 — Artes (estáticas e vinhetas; `cenas/00_artes/`, `cenas/05_sommerfeld/arte_rutherford_bohr.py`)
+### arte_rutherford_bohr.png (1920×1080) — `.venv/bin/python cenas/05_sommerfeld/arte_rutherford_bohr.py renders/05_sommerfeld/arte_rutherford_bohr.png`
+Retratos em círculo (R = 255) em duotom navy → branco: Rutherford (560, 430), Bohr (1360, 430), filete dourado. Rutherford: α em hipérboles de Coulomb reais em torno do retrato (d = 80 px, b = ±250–360 px). Bohr: órbitas estacionárias n = 1–3 (COR_NIVEL) + elétron. Nomes em Avenir navy 58 (y = 900), títulos em cinza 38 (y = 990): "pai da física nuclear" / "pai da física atômica". Fotos: `referencias/rutherford_bohr_fotos.png`.
+
+### mosaico_thumbs (8 s, + PNG) — `.venv/bin/python cenas/00_artes/mosaico_thumbs.py renders/00_artes/mosaico_thumbs.mp4` (ou `.png`)
+Grade 3×3 de tiles 16:9 (544×306, gap 28) sobre grafite #292826 com vinheta; centro = losango VERVE recortado do thumb 1. Ordem por linha = `referencias/thumbs/thumb_01..08.png`.
+| t (s) | evento |
+|---|---|
+| 0,15 | cartão da marca |
+| 0,5–2,8 | 8 tiles entram em sequência (sobem 24 px, fade, 96 → 100%) |
+| 2,8–8 | parado, com aproximação lenta de 2% |
+Versão com alfa: `mosaico_thumbs_alfa.mov` (ProRes 4444, ~500 MB), com `--alfa`: sem fundo e com o centro vazio para texto. Célula central: (X0 + 572, Y0 + 334) a (+544, +306) → retângulo x 688–1232, y 387–693, centro (960, 540) (os mesmos tempos; o zoom de 2% também vale para o centro).
+
+### velha_teoria_quantica.png (3840×2160, fundo transparente) — `.venv/bin/python cenas/00_artes/velha_teoria_quantica.py renders/00_artes/velha_teoria_quantica.png` (`--prev` = 1920×1080)
+Planck (corpo negro real + Rayleigh–Jeans), Einstein (fotoelétrico), Bohr (r ∝ n², 3→2 a 656 nm), Sommerfeld (n = 3, k = 1, 2, 3). E = nhf e L = nħ; guias convergem num "?" dourado (960, 985). Linha do tempo ordinal (não proporcional aos anos).
+
+### sommerfeld_alunos (16 s) — `.venv/bin/python cenas/00_artes/sommerfeld_alunos.py renders/00_artes/sommerfeld_alunos.mp4`
+| t (s) | evento |
+|---|---|
+| 0,0–2,2 | Sommerfeld (960, 345; R 190) surge, aro se fecha, rosetas tênues; rótulos "ARNOLD SOMMERFELD / 1918 · 49 ANOS" |
+| 3,0–4,6 | Pauli entra pela esquerda (vem de Viena), assenta em (440, 640); "1918 · 18 ANOS" |
+| 4,8–5,8 | laço dourado Sommerfeld → Pauli; pulso |
+| 7,0–8,4 | Heisenberg surge em (1480, 640); "1920 · 18 ANOS" |
+| 8,6–9,6 | laço Sommerfeld → Heisenberg; pulso |
+| 10,6–12,4 | pulso de luz corre pelos laços até os alunos; aros brilham |
+| 12,4–16 | quadro parado |
+Idades: nascimentos 5/12/1868, 25/4/1900, 5/12/1901; entrada em Munique no outono de 1918 (Pauli) e de 1920 (Heisenberg).
