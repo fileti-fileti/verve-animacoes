@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-19 — artes: velha teoria quântica e Sommerfeld + alunos
+- Feito: `cenas/00_artes/velha_teoria_quantica.py` (PNG 3840×2160, transparente) e `sommerfeld_alunos.py` (MP4 de 16 s). No `estilo`: `caixa_alta()` (texto em caixa alta, pesos medium/light/heavy) e `render(..., fundo=False)`. Fotos novas em `referencias/*_foto.png`. Commit e1d99cd (as artes do dia 17 entraram junto).
+- Decisões (e por quê): imagem estática para a velha teoria quântica (é um conceito, não um processo). Os quatro "retalhos" com suas regras convergem num "?" vazio: de onde vinham as regras? Linha do tempo ordinal. Na `sommerfeld_alunos`, layout em triângulo (orientador maior, no alto). Pauli entra deslizando (vem de Viena) e Heisenberg surge no lugar (já estava em Munique). Idades calculadas pelos nascimentos (Pauli e Heisenberg com 18 ao entrar).
+- Problemas e soluções: a Avenir Next Heavy lê como black (recusada): o título passou a medium, maior. A Avenir Next não tem Light: usada a Avenir Light. Pauli e Heisenberg saíram enquadrados apertados demais: o recorte foi aberto em ~20% (o do Pauli está no limite da foto).
+- Preferências do Eudão (já no guia): **artes sempre em 3840×2160 e com fundo transparente**; **todo texto fora das equações em CAIXA ALTA**, nunca bold, black ou itálico; retratos recortados só no rosto, mas com folga (cabelo e colarinho no círculo).
+- Próximo: aprovação da `sommerfeld_alunos` reenquadrada; feedbacks antigos (11–15, 17–20b, 21–24).
+
 ## 2026-12-17 (fim) — artes: Rutherford × Bohr e mosaico dos thumbnails
 - Feito: `cenas/05_sommerfeld/arte_rutherford_bohr.py` (PNG 1920×1080) e `cenas/00_artes/mosaico_thumbs.py` (MP4 de 8 s + PNG). As imagens estão em `referencias/` (fotos e thumbs convertidos de JPG para PNG, porque o cairo não lê JPG).
 - Decisões (e por quê): retratos em duotom navy (paleta das animações, a pedido: "cores mais suaves, não precisa ser azul"). Motivo físico em cada lado (α de Rutherford em hipérboles reais; órbitas de Bohr). Mosaico em grade 3×3 de tiles 16:9 (o conjunto continua 16:9), com a marca no centro e fundo grafite da barra VERVE.

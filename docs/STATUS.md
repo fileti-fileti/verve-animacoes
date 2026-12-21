@@ -1,5 +1,5 @@
 # STATUS — animações Verve Científica
-_Atualizado: 2026-12-17 (noite)_
+_Atualizado: 2026-12-19_
 
 ## Entregue
 - **01 Einstein:** caixa de átomos, caixa de fótons, lado a lado (`cenas/01_einstein/caixas.py`; MP4s fora deste repo).
@@ -14,7 +14,7 @@ _Atualizado: 2026-12-17 (noite)_
   - Espectro do H (`bohr_espectro.py`): 17, 18, 19, 19b, 19c, 20 e 20b renderizadas (ver Em andamento).
   - Equações para a edição em `renders/04_bohr/equacoes/`.
 - **05 Bohr–Sommerfeld, Zeeman/Stark e saltos** (`cenas/05_sommerfeld/`, MP4s em `renders/05_sommerfeld/`, rótulos em Avenir #6c6c6c no vídeo): 21 órbitas elípticas → rosetas; 21b H × He (caos); 22 Zeeman normal × anômalo (quantitativo); 23 Zeeman × Stark qualitativo (refeita) + figura 3840×2160; 24 saltos espontâneos (3 átomos idênticos). Aguardando o Eudão assistir.
-- **Artes:** `arte_rutherford_bohr.png` (Rutherford "pai da física nuclear" × Bohr "pai da física atômica") e `mosaico_thumbs` (MP4 + PNG dos 8 thumbnails da série + `_alfa.mov` transparente com o centro vazio, em `renders/00_artes/`).
+- **Artes (`cenas/00_artes/`, `renders/00_artes/`):** `velha_teoria_quantica.png` (4K, transparente: Planck, Einstein, Bohr e Sommerfeld, com regras convergindo num "?") e `sommerfeld_alunos.mp4` (16 s: Sommerfeld recruta Pauli 1918 e Heisenberg 1920; layout aprovado, enquadramento dos alunos corrigido). Antes: `arte_rutherford_bohr.png` (Rutherford "pai da física nuclear" × Bohr "pai da física atômica") e `mosaico_thumbs` (MP4 + PNG dos 8 thumbnails da série + `_alfa.mov` transparente com o centro vazio, em `renders/00_artes/`).
 - Figura estática (fora do repo): matéria discreta × onda contínua × fótons (PNG/SVG, fundo transparente).
 
 ## Em andamento — Bohr e o espectro do H (`cenas/04_bohr/bohr_espectro.py`, equações e rótulos no vídeo)
@@ -23,10 +23,14 @@ _Atualizado: 2026-12-17 (noite)_
 - Bloco quantitativo (`bohr_quant.py`): 11+12, 13, 14 e 15 ainda sem feedback; 11 e 12 separadas superadas pela fusão.
 
 ## Próximos passos
+- Eudão assistir à `sommerfeld_alunos` com o novo enquadramento (zoom out em Pauli e Heisenberg).
 - Feedback sobre 11–15, 17–20b e 21–24; escolher entre 19b e 19c.
 - Próximo trecho do roteiro (fim do bloco de espectroscopia; o que vier depois de Bohr).
 
 ## Decisões em aberto
+- Sommerfeld aparece com 49 anos (em 1918, ano do recrutamento); a alternativa é 42 (≈1911, início do trabalho quântico dele). Versão com alfa da `sommerfeld_alunos`?
+- Roteiro: "quantização da radiação de Planck" → da energia (dos osciladores); falta "?" em "de onde vinham as regras quânticas"; "livres das limitações dos modelos anteriores" exagera (Heisenberg e Pauli começaram dentro da velha teoria); "cientistas pesquisadores" é redundante.
+- Título da arte: "Velha teoria quântica" (termo histórico) × "velha mecânica quântica".
 - Roteiro (Sommerfeld/Zeeman): sugerido dizer que o modelo acertava o Zeeman normal e o Stark do H (Epstein, 1916) e falhava no Zeeman anômalo (spin, 1925). A 23 usa padrões ilustrativos; na linha B do Stark, a "previsão" é genérica.
 - 24: a absorção não é espontânea (precisa de fóton); serve só para rearmar os átomos. Confirmar se convém.
 - Texto do roteiro (espectro): "quase vinte anos" → quase trinta (1885 → 1913); 486 nm é azul-esverdeada (não verde), 434 nm azul-violeta, e há a 4ª linha visível (410 nm, violeta, 6→2); "concordância exata" → ~0,05%; Lyman observada em 1906 (identificada em 1914), então "prevista" é parcial. Notação n_f/nᵢ no lugar de n_low/n_high.

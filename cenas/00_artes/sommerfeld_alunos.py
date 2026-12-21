@@ -30,8 +30,8 @@ REF = os.path.join(AQUI, "..", "..", "referencias")
 # nome, arquivo, recorte (centro, raio) na foto, centro na tela, raio na tela, rótulos
 PESSOAS = {
     "S": ("sommerfeld_velho_foto.png", ((640.0, 600.0), 400.0), (960.0, 345.0), 190.0, "Arnold Sommerfeld", "1918 · 49 anos"),
-    "P": ("pauli_foto.png", ((575.0, 585.0), 405.0), (440.0, 640.0), 150.0, "Wolfgang Pauli", "1918 · 18 anos"),
-    "H": ("heisenberg_foto.png", ((615.0, 530.0), 375.0), (1480.0, 640.0), 150.0, "Werner Heisenberg", "1920 · 18 anos"),
+    "P": ("pauli_foto.png", ((575.0, 625.0), 480.0), (440.0, 640.0), 150.0, "Wolfgang Pauli", "1918 · 18 anos"),
+    "H": ("heisenberg_foto.png", ((605.0, 575.0), 490.0), (1480.0, 640.0), 150.0, "Werner Heisenberg", "1920 · 18 anos"),
 }
 T_IN = {"S": 0.0, "P": 3.0, "H": 7.0}
 T_LACO = {"P": 4.8, "H": 8.6}
