@@ -16,6 +16,7 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 - Desenho em **pycairo** com antialias BEST. Os frames vão direto por pipe ao ffmpeg (rawvideo bgra), sem salvar PNG por frame.
 - Escreve em `.part.mp4` e renomeia ao terminar.
 - Duração típica de 14–34 s.
+- **Timing com folga (pedido do Eudão):** estimar a duração de cada fase pela narração e, na dúvida, errar pelo excesso (fases mais longas, 3–5 s de quadro parado no fim). Cortar na edição é fácil; esticar não.
 - **Artes estáticas (figuras, ilustrações): sempre 3840×2160** (16:9) e **com fundo transparente** (PNG com alfa: `render(..., fundo=False)`, sem pintar fundo na cena), salvo pedido diferente. Conferir a prévia composta sobre cinza. Desenhar em 1920×1080 lógicos com `cr.scale(2, 2)`; prévia com `--prev` em 1920×1080. Modelo: `cenas/00_artes/velha_teoria_quantica.py`.
 - Antes do render completo: 2–3 frames-teste (`--frames t1,t2`) nos momentos mais cheios, conferidos visualmente.
 
@@ -75,6 +76,8 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 - **Órbitas de Sommerfeld (`cenas/05_sommerfeld/sommerfeld.py`):** elipses com o núcleo **no foco**, mesmo a para o mesmo n, b/a = k/n, cor `COR_NIVEL[n]`. A elipse nasce como cópia do círculo que se achata. Precessão em roseta exagerada (60°/volta para k = 1, ∝ 1/k²), com o caminho acumulado em traço fino (1,6 px a 30%). Escala a = 80·n (não n², por clareza).
 - **Desdobramento de linhas (Zeeman/Stark, `zeeman_stark.py`):** subníveis em navy (`nivel`), y = y0 − s·g·m·B. A seta de transição fica alinhada em x com a sua linha na faixa, e o comprimento da seta é a energia. As faixas do espectro são janelas ampliadas (rrect de raio 12, tom da linha a 7% ou `BOX_TINT`), com as linhas na cor do λ e altura ∝ √I. Veredito com marcas desenhadas: ✓ teal, ✗ vermelho `#d8433b` (7 px, com brilho).
 - **Saltos espontâneos (`saltos.py`):** vários átomos idênticos lado a lado, para mostrar que o instante e o destino são aleatórios. As esperas são exponenciais e os destinos seguem as razões de ramificação reais. Fótons UV em `#55657d` e IV em `#a3323f`, com λ do pacote limitado a 14–70 px.
+- **Detalhe ampliado (lupa, `06_pauli/estrutura_fina.py`):** círculo pequeno navy (3 px) sobre o elemento, ligado por duas tangentes finas (navy a 22%) a um círculo grande (aro navy de 4 px, sombra, tom da linha a 7%). O zoom dentro dele é contínuo (M exponencial), nunca um corte. Para emendar na cena seguinte, o círculo desce e se transforma na janela (`janela`) por crossfade de recorte.
+- **Perfil de linha (estrutura fina):** curva na cor da linha (4,5 px, com brilho) sobre preenchimento a 16% e base pontilhada; perfis reais (componentes + Doppler), normalizados pelo pico. Setas de transição alinhadas em x com o pico que produzem.
 - **Absorção/colisão:** anel que se expande de 8 a ~46 px de raio em 0,45 s e some, na cor do fóton.
 - **Elétron ejetado:** se move em linha reta com rastro em degradê (comprimento = v·0,24 s, opacidade de 45%) e some perto da borda. Um elétron novo reaparece no lugar, em fade-in com leve crescimento de escala.
 - **Feixe de luz:** faixa translúcida na cor do fóton, com degradê ao longo do caminho. A opacidade codifica a intensidade (0,07 fraca, 0,12 média, 0,22 forte).
@@ -152,3 +155,6 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 | bs_23_zeeman_stark (+ _figura.png) | zeeman_stark.py zeeman_stark / figura | Qualitativo: ímã × placas, linha A abre como previsto ✓, linha B não ✗ |
 | velha_teoria_quantica.png (4K) | 00_artes/velha_teoria_quantica.py | Planck, Einstein, Bohr e Sommerfeld: retratos, esquemas, E = nhf e L = nħ, regras convergindo num "?" |
 | bs_24_saltos | saltos.py | 3 átomos idênticos: mesma absorção, emissões em instantes e destinos aleatórios |
+| pauli_01_h_x_complexo | 06_pauli/estrutura_fina.py complexo | H: previsão de Bohr casa com o observado ✓; átomo de muitos elétrons (Ne): espectro denso, previsão vazia ✗ |
+| pauli_02_lupa_halfa | estrutura_fina.py lupa | Faixa de Balmer + lupa na Hα: zoom contínuo, a linha vira dupla (perfil real) |
+| pauli_03_dubleto | estrutura_fina.py dubleto | Emenda na 02: Bohr (1 seta, 1 pico) × observado (n = 2 em dois subníveis, 2 setas, 2 picos) |

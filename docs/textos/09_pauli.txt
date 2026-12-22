@@ -1,0 +1,84 @@
+09 - Pauli, o princípio da exclusão e o spin
+
+No início do século 20, desvendar a estrutura do átomo parecia uma missão sem fim. Cada avanço trazia novas perguntas. Os elétrons, suas órbitas, os níveis de energia, tudo isso escapava de uma explicação definitiva. Era como montar um quebra-cabeça cujas peças mudavam de forma. Foi nesse cenário confuso, no qual os físicos lutavam para descrever a estrutura atômica, que surgiu a mecânica quântica.
+
+Mas essa luta só ganhou consistência quando Wolfgang Pauli constatou uma limitação que estava impedindo o avanço: A velha física quântica, que misturava ideias clássicas com postulados ad hoc, era incapaz de descrever um sistema físico precisamente, nem mesmo a mais simples das moléculas. 
+
+Pauli não só percebeu essa insuficiência como também ofereceu a chave para desbloquear os futuros avanços para uma Mecânica Quântica Moderna. 
+
+. 
+VINHETA
+Olá, sou Eudes Fileti, professor e pesquisador em Física, bem vindos ao canal Verve Científica. Este é o nono de um total de 34 vídeos do nosso curso completo e gratuito Teoria Quântica. E ele abre a segunda parte da série, a parte que fala sobre a mecânica quântica moderna. Nesse vídeo você vai entender como Wolfgang Pauli explicou como os elétrons se organizam nos átomos, o que pavimentou o caminho para uma teoria verdadeiramente coerente da matéria. Você vai entender a relevância do princípio da exclusão de Pauli. Conteúdo como esse lhe ajuda a compreender melhor como o mundo físico funciona. Se isso for relevante para seu crescimento intelectual, ative seu sininho para você acompanhar todos os lançamentos dessa série e se inscreva no Verve Científica.
+ELÉTRONS EM ÓRBITAS ELÍPTICAS 
+Como vimos nesse vídeo aqui, o modelo original de Bohr explicava bem apenas a série de linhas de Balmer do hidrogênio. Mas havia outras linhas e outros átomos mais complexos do que Bohr inicialmente supôs. Duas décadas antes, Albert Michelson já havia notado que algumas dessas linhas, quando observadas de perto, eram duplicadas; o espectro mostrava duas linhas muito próximas, que correspondiam a excitações atômicas em frequências ligeiramente diferentes.
+
+Bohr teve a ideia de que essa duplicidade poderia ser explicada se as órbitas dos elétrons pudessem ser tanto circulares como elípticas. A justificativa para isso é que os elétrons se movem tão rápido que efeitos relativísticos passam a ser relevantes. Bohr imaginou que se um átomo pudesse ter uma órbita elíptica associada a cada órbita circular, então haveria duas energias de transição ligeiramente diferentes, o que resultaria na duplicação das linhas espectrais. Mas nesse ponto Bohr ficou preso: por que haveria apenas uma órbita elíptica e o que determinaria sua forma? Ele percebeu que faltava uma nova regra, mas não conseguiu identificá-la.
+
+É nesse momento que ele recorre a Arnold Sommerfeld. Em 1916, Sommerfeld já era um físico renomado e experiente, de uma geração anterior, mas com uma mente aberta à inovação. Com uma formação sólida e grande domínio de técnicas matemáticas aplicadas à mecânica e à teoria eletromagnética, Sommerfeld conseguiu avançar onde Bohr havia estagnado. 
+O ÁTOMO DE BOHR-SOMMERFELD
+Com o objetivo de aprofundar a compreensão da mecânica orbital no interior do átomo, Sommerfeld introduziu uma ideia nova, expandindo o modelo atômico de Bohr. Ele propôs que as órbitas dos elétrons não apenas assumiam formas elípticas, mas que essa elipticidade era restrita a determinados valores discretos. Então, assim como o raio das órbitas, a sua elipticidade também foi quantizada, o que ajudou a explicar as linhas duplicadas e outros problemas espectroscópicos.
+
+Experimentalmente, o que se observava é que, ao colocar átomos em campos elétricos ou magnéticos, suas linhas espectrais se dividiam em duplas, triplas ou até mesmo combinações mais complexas. Esses fenômenos são chamados de efeito Stark e efeito Zeeman, em homenagem aos seus descobridores. Segundo Sommerfeld, esses efeitos ocorrem porque as órbitas dos elétrons formam um certo ângulo em relação aos campos externos e, dependendo do ângulo, a energia da órbita mudaria ligeiramente.
+
+A descrição desse sistema mais complicado requeria agora três números, e as justificativas experimentais para tais números já eram inquestionáveis. O primeiro deles era o número quântico principal (n), que já havia sido introduzido por Bohr no modelo original e sido validado experimentalmente pelos espectros de emissão do hidrogênio. No refinamento de Sommerfeld, foram introduzidos outros dois números que permitiam descrever subníveis de energia: o número quântico azimutal (l), que descreve o formato da órbita e se relaciona ao momento angular orbital; e o terceiro, o número quântico magnético (m_l), que determinava a direção para a qual a órbita estava apontando e se relaciona à componente do momento angular ao longo da direção do campo magnético.
+
+As melhorias de Sommerfeld para o átomo de Bohr foram tão importantes que muitos físicos começaram a se referir ao modelo como o átomo de Bohr-Sommerfeld. Este modelo era capaz de explicar os saltos dos elétrons entre essas várias órbitas e com isso, explicava também uma série de sutilezas espectroscópicas. O número quântico azimutal l veio a ser confirmado experimentalmente ao explicar a já então bastante conhecida estrutura fina dos espectros bem como o efeito Stark. Já o número quântico magnético m_l foi validado ao explicar o efeito Zeeman. 
+
+Mas as comemorações duraram pouco. Logo foi descoberto que a divisão da linha vermelha no espectro do hidrogênio era menor do que o esperado. A situação piorou ainda mais com a confirmação de que algumas linhas espectrais na verdade se dividiram em um quarteto ou mais em vez de apenas duas ou três linhas. Esse era o "efeito Zeeman anômalo", uma anomalia exibida por certos átomos multieletrônicos e para a qual nem mesmo o mais refinado modelo de Bohr-Sommerfeld podia explicar.
+
+O QUARTO NÚMERO QUÂNTICO
+Em 1920, sete anos depois que Bohr apresentou seu modelo atômico, Sommerfeld fez uma outra importante atualização: ele acrescentou um quarto número quântico, m_s. Até aquele momento, os três números quânticos usados para descrever os elétrons tinham significados fáceis de imaginar, já que estavam ligados a aspectos geométricos do átomo, como seu tamanho, sua forma e à orientação das órbitas dos elétrons. Mas, ao incluir esse novo número, Sommerfeld começou a se afastar dessas explicações mais visuais e intuitivas, dando um passo importante para tornar o modelo mais completo.
+
+Esse quarto número quântico foi criado para tentar explicar anomalias espectrais. Diferente dos outros números quânticos, ele não tinha uma explicação teórica bem definida e também não podia ser facilmente entendido com base na geometria ou no movimento das órbitas dos elétrons. Tentando encontrar uma explicação, Sommerfeld sugeriu que esse número estaria ligado a uma espécie de "rotação oculta" do elétron mais externo em relação ao núcleo do átomo.
+
+Para alguns físicos, essa ideia não parecia fazer sentido e soava mais como fantasia do que como uma teoria científica. Transformar características das órbitas dos elétrons em números quânticos era algo aceitável. Mas inventar um novo número quântico do nada, e ainda por cima dar a ele uma explicação duvidosa, já era outra história. A proposta de Sommerfeld levantava algumas dúvidas importantes: será que o átomo quântico tinha mesmo propriedades que a mecânica clássica não conseguia explicar? Ou será que a teoria quântica estava começando a sair do rumo?
+
+PAULI ENTRA EM CENA
+Além de suas contribuições significativas para o desenvolvimento do modelo atômico, Sommerfeld teve um outro papel importante na história da Física Quântica ao treinar e revelar ao mundo dois estudantes brilhantes: Wolfgang Pauli e Werner Heisenberg. 
+Em 1918, Pauli ingressou no grupo de Sommerfeld em Munique e recebeu a missão de aplicar o modelo de Bohr-Sommerfeld à molécula de hidrogênio ionizada, a mais simples de todas, com dois átomos de hidrogênio compartilhando um único elétron. Sua análise, teoricamente impecável, não coincidiu com os dados experimentais. A tese foi vista como a primeira forte evidência dos limites do modelo Bohr-Sommerfeld. Para Pauli e outros físicos, as tentativas de fazer a física quântica caber dentro dos moldes da física clássica, de maneira ah hoc, eram insatisfatórias porque pareciam remendos improvisados, sem uma estrutura teórica consistente. E ele mesmo mostrou isso, ao provar que o modelo de Bohr-Sommerfeld mal explicava a molécula mais simples que existia; como então ele poderia explicar sistemas mais complexos?
+Em 1922, Pauli foi convidado por Bohr a passar um ano em Copenhague como seu assistente. Lá, Pauli se dedicou a investigar o efeito Zeeman "anômalo". Apesar de seus esforços, ele não conseguiu explicar o fenômeno. As imensas dificuldades encontradas por Pauli o levaram a concluir que esse efeito escancarava um "fracasso profundo dos princípios teóricos" então vigentes. Ele começou então a perceber que uma explicação mais fundamental e que parte do problema, estava na própria teoria proposta por Bohr: ela realmente descrevia corretamente o arranjo dos elétrons nos átomos?
+AS CAMADAS ELETRÔNICAS
+Com o aprimoramento feito por Sommerfeld, o modelo atômico passou a permitir não somente que as órbitas fossem elípticas e com diferentes excentricidades, mas também que elas tivessem diferentes orientações espaciais. Com isso as órbitas deixaram de ser restritas a um único plano, podendo agora estar inclinadas arbitrariamente, o que permitiu uma distribuição eletrônica tridimensional em átomos multi-eletrônicos. Foi a partir dessa atualização que o modelo atômico passou a ter um formato de “camadas” energéticas esféricas concêntricas ao núcleo, em vez discos planos, como em um sistema planetário clássico. Note que essas "camadas" tridimensionais não são camadas físicas propriamente ditas, são apenas representações dos níveis de energia dentro dos átomos, onde os elétrons parecem se agrupar.
+Em 1924, Edmund Stoner, aluno de Rutherford, propôs que o número de estados de energia disponíveis para os elétrons em uma camada principal (nível n) contivesse até 2n² elétrons. Assim, as camadas eletrônicas estariam completas com 2, 8 e 18 elétrons para n = 1, 2 e 3, respectivamente. Esses valores coincidiam com as camadas fechadas dos gases nobres. Cada camada principal seria subdividida em subníveis, designados pelas letras s, p, d, f…, e são definidos pelo número quântico secundário, l. Por exemplo, na camada de número quântico principal 3 (n = 3), o número quântico secundário, l, pode assumir os valores 0, 1 e 2, o que corresponde aos subníveis 3s, 3p e 3d. Observe que agora, em vez de órbitas fixas, essas “camadas” representam regiões de energia permitida onde os elétrons tendem a se concentrar, resultando em uma camada eletrônica tridimensional.
+
+< TABELA DO JAMES >
+
+A observação de que cada linha da tabela periódica corresponde à adição de um elétron na camada de valência fundamentou a ideia de Bohr de “fechamento de camadas” em números estáveis, tal como sugerido por Stoner (2, 8, 18…). Bohr percebeu que átomos com camadas de elétrons completas, (com 2, 8, 18…) eram mais estáveis, e isso ajudava a explicar por que os gases nobres são tão estáveis: eles têm seus subníveis externos completos. Como apenas os elétrons da camada mais externa, os chamados de elétrons de valência, participam de reações químicas, átomos com o mesmo número de elétrons de valência apresentam propriedades químicas semelhantes e ocupam a mesma coluna da tabela periódica. 
+Pauli aceitou a proposta de Bohr e Sommerfeld sobre uma estrutura tridimensional das camadas eletrônicas, mas considerava que ela ainda carecia de um fundamento matemático sólido. Ao refletir sobre as anomalias espectrais e as limitações do modelo de camadas, ele concluiu que seria necessário impor uma restrição ao número de elétrons por estado. Sem essa limitação, todos os elétrons poderiam ocupar o mesmo nível de energia, o que contrariava as evidências espectroscópicas disponíveis.
+
+O PRINCÍPIO DA EXCLUSÃO
+No final de 1924, Wolfgang Pauli formulou o princípio da exclusão, uma regra fundamental para a organização dos elétrons nos átomos, que é a base teórica que estava faltando ao modelo de camadas eletrônicas proposto por Bohr e Sommerfeld.
+
+A proposta de Stoner, baseada em contagem de estados, indicava a necessidade de um quarto número quântico, como já havia sido sugerido por Sommerfeld. Pauli então deduziu que esse número quântico adicional só poderia assumir dois valores, explicando, assim, a duplicação dos estados de energia observada no efeito Zeeman anômalo. Isso culminou no princípio da exclusão de Pauli, que afirma que "dois elétrons em um átomo não podem estar no mesmo estado quântico", ou seja, dois elétrons "não podem compartilhar o mesmo conjunto de quatro números quânticos." Esse princípio foi decisivo para explicar a estrutura eletrônica dos átomos e os padrões observados na espectroscopia.
+
+O princípio de exclusão de Pauli vai muito além de explicar as anomalias dos espectros. Trata-se de um princípio fundamental da natureza. Ao restringir o número de elétrons que podem ocupar o mesmo estado quântico, ele impediu que todos se acumulassem no nível de energia mais baixo, permitindo a correta descrição da estrutura eletrônica dos átomos no modelo de Bohr-Sommerfeld. 
+
+Graças a esse princípio, os físicos puderam construir modelos atômicos coerentes para todos os elementos, do hidrogênio ao urânio, explicando o arranjo dos elementos na tabela periódica e dando a base teórica para o sistema organizado empiricamente por Mendeleiev décadas antes.
+
+A importância vital do princípio é ainda mais evidente quando consideramos que, sem ele, todos os elétrons ocupariam o mesmo estado de menor energia, tornando os átomos inertes como gases nobres, sem reatividade química e impossibilitando a formação de moléculas. Logo,  sem o princípio de exclusão, o universo seria completamente diferente, pois sem moléculas, a vida não existiria. 
+AINDA FALTAVA ALGO
+Apesar do sucesso do modelo de camadas atômicas de Bohr-Sommerfeld e do princípio da exclusão, Pauli sabia que ainda não havia uma explicação precisa para essa regra. Além disso, o quarto número quântico introduzido por Sommerfeld ainda era injustificado. A razão pela qual eram necessários quatro números quânticos, em vez de três, para descrever a posição dos elétrons em um átomo ainda era um mistério. 
+
+Desde os trabalhos de Bohr e Sommerfeld, era entendido que um elétron orbitando o núcleo se move em três dimensões, o que justificava três números quânticos. Mas qual seria a base física para o quarto número quântico proposto por Sommerfeld e confirmado por Pauli?
+
+A resposta para essa questão veio em 1925, através do trabalho de dois jovens estudantes holandeses (Samuel Goudsmit e George Uhlenbeck) que propuseram que a propriedade sugerida por Pauli não era apenas mais um número quântico, mas sim uma propriedade intrínseca do elétron. Eles deram a essa propriedade o nome de spin, um ente físico puramente quântica, sem nenhum equivalente clássico. As descobertas de Pauli e o spin do elétron marcaram o fim da "velha teoria quântica". Nascia a mecânica quântica moderna, que é o tema dessa segunda parte da série.
+
+No próximo vídeo eu vou discutir em detalhes a descoberta do spin, sua natureza quântica e seu impacto para o desenvolvimento da teoria. 
+
+Esse vídeo termina por aqui. Se você gostou, dê um like agora e se inscreva no canal. Tenha verve científica! Abraço e até a próxima.
+
+
+
+[1] Victor J. Stenger, The Unconscious Quantum: Metaphysics in Modern Physics and Cosmology, 1995.
+[2] David Lindley, Boltzmann's Atom: The Great Debate That Launched A Revolution In Physics, 2016.
+[4] David Lindley, Where Does The Weirdness Go: Why Quantum Mechanics Is Strange, But Not As Strange As You Think, 1996.
+[5] Robert Crease and Charles Mann, The Second Creation: Makers Of The Revolution In Twentieth-Century Physics, 1996.
+[6] George Gamow, Thirty Years that Shook Physics: The Story of Quantum Theory, 1985.
+[7] Robert Oerter,The Theory of Almost Everything: The Standard Model, the Unsung Triumph of Modern Physics, 2006.
+[8] Chad Orzel, How to Teach Quantum Physics to Your Dog, 2010.
+[9] Philip Ball, Beyond Weird: Why Everything You Thought You Knew about Quantum Physics Is Different, 2018.
+[10] Manjit Kumar, Quantum: Einstein, Bohr, and the great debate about the nature of reality, 2010.
+[11] Roland Omnes, The Interpretation of Quantum Mechanics, 1994.
+[12] Jean Bricmont, Quantum Sense and Nonsense, 2017.
+[13] Arthur Beiser, Concepts of modern physics. 2003.
+[14] Paul Tipler and Ralph Llewellyn, Modern Physics, 2012.

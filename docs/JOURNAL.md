@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-22 — Pauli (vídeo 09): linhas duplas de Michelson (p01–p03)
+- Feito: roteiro do vídeo 09 salvo em `docs/textos/09_pauli.txt`. `cenas/06_pauli/estrutura_fina.py` com `complexo` (p01), `lupa` (p02) e `dubleto` (p03, que substituiu a `desdobra`). Guia: regra de timing com folga, lupa/detalhe e perfil de linha.
+- Decisões (e por quê): as duas figuras de referência do Eudão eram de Zeeman (Na D anômalo; 2p→1s com B). A linha dupla de Michelson é estrutura fina, sem campo, então usei Hα: perfil calculado (componentes de Sommerfeld + Doppler a 300 K). A p01 usa o neônio real como "átomo complexo", sem nome. A p03 é qualitativa (o n = 2 em dois subníveis, simétricos), com setas de emissão, e prepara a cena seguinte (círculo k = 2 × elipse k = 1).
+- Problemas e soluções: a 1ª p03 (subníveis de Sommerfeld no n = 3 e no n = 2, com 3 setas) ficou confusa e foi refeita. Na emenda círculo → janela, o perfil vazava: agora é recortado pelo círculo (que sai) e pela janela (que entra), em crossfade.
+- Preferências do Eudão: **estimar o tempo de cada animação e errar pelo excesso** (já no guia). Animações que emendam uma na outra. Limpeza: menos elementos, mesmo que perca componentes reais.
+- Próximo: cena das elipses (o próximo parágrafo); feedback de p01–p03.
+
 ## 2026-12-19 — artes: velha teoria quântica e Sommerfeld + alunos
 - Feito: `cenas/00_artes/velha_teoria_quantica.py` (PNG 3840×2160, transparente) e `sommerfeld_alunos.py` (MP4 de 16 s). No `estilo`: `caixa_alta()` (texto em caixa alta, pesos medium/light/heavy) e `render(..., fundo=False)`. Fotos novas em `referencias/*_foto.png`. Commit e1d99cd (as artes do dia 17 entraram junto).
 - Decisões (e por quê): imagem estática para a velha teoria quântica (é um conceito, não um processo). Os quatro "retalhos" com suas regras convergem num "?" vazio: de onde vinham as regras? Linha do tempo ordinal. Na `sommerfeld_alunos`, layout em triângulo (orientador maior, no alto). Pauli entra deslizando (vem de Viena) e Heisenberg surge no lugar (já estava em Munique). Idades calculadas pelos nascimentos (Pauli e Heisenberg com 18 ao entrar).
