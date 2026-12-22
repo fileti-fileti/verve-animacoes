@@ -259,128 +259,6 @@ class InclinacaoB:
             if p > 0.01: brilho(cr, self.CX, self.CY - hq, 34, GOLD, p)
 
 
-# ------------------------------------------------------------------ p11. Stark segundo Sommerfeld/Epstein: a orientação da elipse
-class InclinacaoE:
-    """Elipse n = 2, k = 1 (e = √3/2) entre placas (campo E horizontal, para a direita). O elétron passa mais tempo
-    no afélio: a posição média fica a (3/2)·e·a do núcleo, do lado do afélio (ponto dourado). A energia do elétron
-    no campo é U = e·F·x̄: a órbita gira e o nível acompanha ∝ cos α. O círculo (k = 2) tem x̄ = 0: não se desloca.
-    Quantização (Epstein 1916): projeção de e no campo = (n1 − n2)/n ∈ {−½, 0, ½} -> cos α = ±1/√3 ou 0.
-    Os 3 estados aparecem um a um (crossfade) e acendem 3 subníveis (+, 0, −: ΔE = ±3 e a0 F e 0)."""
-    DUR = 28.0
-    CX, CY, A = 640.0, 560.0, 170.0
-    XP = 350.0                                          # placas em CX ± XP
-    XN0, XN1, YN, S = 1240.0, 1700.0, 560.0, 78.0
-    E_ = math.sqrt(3) / 2
-    PER = 3.2
-    T_AT, T_NV, T_P, D_P = 0.3, 0.9, 2.2, 1.8
-    T_MED = 4.6
-    T_ROT = (6.8, 10.2)                                 # 90° -> 20° -> 160°
-    T_CIRC = (13.4, 15.6)                               # vira círculo e volta
-    T_Q, T_LOCK = 17.4, 18.8
-    T_M = (20.6, 22.4)                                  # trocas para α0 e α−
-    T_FIM = 24.4
-
-    def __init__(self):
-        self.al = {1: math.acos(1 / math.sqrt(3)), 0: math.pi / 2, -1: math.acos(-1 / math.sqrt(3))}
-        self.ordem = [1, 0, -1]
-
-    def xbar(self, alpha, e):
-        return 1.5 * e * self.A * math.cos(alpha)
-
-    def estado(self, t):
-        """[(α, e, peso)] e o x̄ contínuo (px) para o nível."""
-        if t < self.T_LOCK:
-            al = math.pi / 2 - math.radians(70) * smooth((t - self.T_ROT[0]) / 3.0) \
-                 + math.radians(140) * smooth((t - self.T_ROT[1]) / 3.0)
-            al += (self.al[-1] - math.radians(160)) * smooth((t - self.T_LOCK + 1.0) / 1.0)
-            c = smooth((t - self.T_CIRC[0]) / 0.6) * (1 - smooth((t - self.T_CIRC[1]) / 0.6))
-            st = [(al, self.E_, 1 - c)] + ([(al, 0.0, c)] if c > 0.001 else [])
-            return st, (1 - c) * self.xbar(al, self.E_)
-        i = sum(1 for tm in self.T_M if t >= tm)
-        orde = [-1, 0, 1]
-        cur = orde[i]
-        c = smooth((t - self.T_M[i - 1]) / 0.6) if i > 0 else 1.0
-        if i > 0 and c < 1:
-            return [(self.al[orde[i - 1]], self.E_, 1 - c), (self.al[cur], self.E_, c)], None
-        return [(self.al[cur], self.E_, 1.0)], None
-
-    def orbita(self, cr, alpha, e, tau, a, col, media=0.0):
-        N = (self.CX, self.CY)
-        b = self.A * math.sqrt(1 - e * e)
-        phi = alpha + math.pi                          # perigeu oposto ao afélio
-        elipse(cr, N, self.A, b, phi, col, a, 4.0, 1.0)
-        ion(cr, *N, 17)
-        M = 2 * math.pi * tau / self.PER
-        Ee = float(kepler_E(M, e))
-        xp, yp = self.A * (math.cos(Ee) - e), b * math.sin(Ee)
-        x = xp * math.cos(phi) - yp * math.sin(phi); y = xp * math.sin(phi) + yp * math.cos(phi)
-        if media > 0.01:                                # posição média do elétron (lado do afélio)
-            d = 1.5 * e * self.A
-            xm, ym = self.CX + d * math.cos(alpha), self.CY - d * math.sin(alpha)
-            if d > 1:
-                traco_brilho(cr, lambda: (cr.move_to(*N), cr.line_to(xm, ym)), GOLD, a * media, 3.5, 1.0)
-            cr.arc(xm, ym, 7, 0, 2 * math.pi); cr.set_source_rgba(*GOLD, a * media); cr.fill()
-        electron(cr, self.CX + x, self.CY - y, a, 1.0)
-
-    def draw(self, cr, t):
-        aA = smooth((t - self.T_AT) / 1.0)
-        kP = smooth((t - self.T_P) / self.D_P)
-        aP = smooth((t - self.T_P + 0.8) / 0.8)
-        col = COR_NIVEL[2]
-        # placas verticais e campo horizontal (da esquerda para a direita)
-        def pl():
-            for x in (self.CX - self.XP - 26, self.CX + self.XP):
-                metal_slab(cr, x, self.CY - 290, 26, 580)
-        fade_group(cr, aP, pl)
-        if kP > 0:
-            x0, x1 = self.CX - self.XP + 12, self.CX + self.XP - 12
-            for dy in (-250, -170, 170, 250):
-                y = self.CY + dy
-                cr.move_to(x0, y); cr.line_to(x0 + (x1 - x0) * kP, y)
-                cr.set_source_rgba(*NAVY, 0.45); cr.set_line_width(2.4); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
-                if kP > 0.55:
-                    ah = smooth((kP - 0.55) / 0.2); xm = (x0 + x1) / 2
-                    cr.move_to(xm + 9, y); cr.line_to(xm - 7, y - 7); cr.line_to(xm - 7, y + 7); cr.close_path()
-                    cr.set_source_rgba(*NAVY, 0.6 * ah); cr.fill()
-        # eixo do campo pelo núcleo e marcas das posições médias permitidas
-        dashed_line(cr, [(self.CX - self.XP + 20, self.CY), (self.CX + self.XP - 20, self.CY)], NAVY, 0.30 * kP, 1.6, (3, 7))
-        kq = smooth((t - self.T_Q) / 0.8)
-        for m in (-1, 0, 1):
-            if kq > 0.01: tick(cr, self.CX + m * self.xbar(self.al[1], self.E_), self.CY, vertical=True, a=kq, size=11)
-        # nível(is)
-        s_px = self.S / self.xbar(self.al[1], self.E_)    # px de energia por px de x̄
-        for m in (-1, 0, 1):
-            if kq > 0.01:
-                y = self.YN - self.S * m
-                dashed_line(cr, [(self.XN0, y), (self.XN1, y)], NAVY, 0.6 * kq, 2.0, (3, 8))
-        dashed_line(cr, [(self.XN0, self.YN), (self.XN1, self.YN)], NAVY, 0.35 * kP * (1 - kq), 1.6, (10, 9))
-        vis = [-1] if t >= self.T_LOCK else []
-        vis += [m for tm, m in zip(self.T_M, (0, 1)) if t >= tm + 0.3]
-        gf = pulso(t, self.T_FIM + 0.8, 0.2, 1.4)
-        for m in vis:
-            nivel(cr, self.XN0, self.XN1, self.YN - self.S * m, col, 0.95, 4.5, 1.0 + 1.5 * gf)
-        est, xb = self.estado(t)
-        if xb is not None:
-            nivel(cr, self.XN0, self.XN1, self.YN - s_px * xb * kP, col, aA * smooth((t - self.T_NV) / 0.8), 5.0, 1.0)
-        else:
-            orde = {round(math.cos(al) * math.sqrt(3)): 0 for al, _, _ in est}
-            for al, e, w in est:
-                m = round(math.cos(al) * math.sqrt(3)); y = self.YN - self.S * m
-                halo_traco(cr, lambda y=y: (cr.move_to(self.XN0, y), cr.line_to(self.XN1, y)), col, 0.9 * w, 6.0)
-        # síntese: as 3 orientações em fantasma
-        kf = smooth((t - self.T_FIM) / 1.2)
-        med = smooth((t - self.T_MED) / 0.8)
-        if kf > 0.01:
-            for m in (-1, 0, 1):
-                fade_group(cr, 0.22 * kf, lambda m=m: self.orbita(cr, self.al[m], self.E_, t, 1.0, col, 1.0))
-        for al, e, w in est:
-            fade_group(cr, aA * w, lambda al=al, e=e: self.orbita(cr, al, e, t, 1.0, col, med))
-        p = pulso(t, self.T_MED + 0.4, 0.15, 1.0)
-        if p > 0.01 and est:
-            al = est[0][0]; d = 1.5 * self.E_ * self.A
-            brilho(cr, self.CX + d * math.cos(al), self.CY - d * math.sin(al), 34, GOLD, p)
-
-
 # ------------------------------------------------------------------ p10 com rótulos (pedido do Eudão): estilo.tipo, cinza
 def vet(cr, eq, x, y, a=1.0, ha="c"):
     """Rótulo de vetor: a letra (itálico) com uma setinha por cima."""
@@ -447,7 +325,7 @@ class InclinacaoBRotulos(InclinacaoB):
             self.ms[m].draw(cr, self.XN1 + 22, self.YN - self.S * m + 10 * (1 - k), "l", k)
 
 
-MODOS = {"campos": Campos, "inclinacao_B": InclinacaoB, "inclinacao_B_rotulos": InclinacaoBRotulos, "inclinacao_E": InclinacaoE}
+MODOS = {"campos": Campos, "inclinacao_B": InclinacaoB, "inclinacao_B_rotulos": InclinacaoBRotulos}
 
 if __name__ == "__main__":
     modo, out = sys.argv[1], sys.argv[2]

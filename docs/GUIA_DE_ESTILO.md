@@ -4,7 +4,7 @@ Implementado no pacote `estilo/` (`from estilo import *`). Scripts de referênci
 Objetivo: animações novas idênticas em linguagem visual às já feitas.
 
 ## 1. Princípios
-- **Fundo branco, sem texto, sem equações e sem rótulos dentro do vídeo.** Textos e legendas entram depois, na edição.
+- **Fundo branco, sem texto, sem equações e sem rótulos dentro do vídeo**, salvo pedido. Textos e legendas entram depois, na edição. Fundo transparente só quando o Eudão pedir (`.mov` com alfa, pesado; ex.: p11, com pontilhados finos que sumiriam no branco sobre o fundo do vídeo). Numa cena com alfa, nada de pintar branco para tapar elementos (fica opaco): use recorte ou `OPERATOR_CLEAR`.
 - **Minimalismo elegante:** poucos elementos, traço limpo, cantos arredondados, sombras suaves, nada de "caixas" decorativas em volta dos elementos. Só desenhe uma caixa quando ela for objeto físico (recipiente, placa de metal, amostra).
 - **Rigor físico real:** cinemática e escalas calculadas (Compton relativístico, K = hν − W, v ∝ √K, inclinação h etc.). Quando algo precisar ser exagerado para ficar visível, a escolha é documentada (ex.: λ = 2λc no Compton).
 - **Comparação lado a lado:** painéis lado a lado no mesmo quadro, com elementos em escala idêntica, para o olho comparar direto. O divisor é no máximo um filete vertical em navy com 15% de opacidade, ou só o espaço vazio.
@@ -12,9 +12,9 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 - **Narrativa temporal:** cada animação tem fases (entrada → evento → consequência → síntese, como a reta/curva ou o triângulo de vetores) e termina com 2–4 s de quadro parado para narração.
 
 ## 2. Formato técnico
-- Quadro de 1920×1080 a 30 fps (quadrado de 1080×1080 nas caixas de gás/fótons), H.264 com CRF 16, `-preset veryfast`, yuv420p e `+faststart`.
+- Quadro de 1920×1080 a 30 fps (quadrado de 1080×1080 nas caixas de gás/fótons). `render()` decide pela extensão: **`.mp4` = H.264 CRF 16, `-preset veryfast`, yuv420p, `+faststart`, fundo branco (padrão)**; `.mov` = ProRes 4444 com alfa, só sob pedido (`yuva444p`, alfa desmultiplicado do cairo, `-qscale:v 11`, alfa de 8 bits: ~6 MB/s, PSNR ~60 dB contra o ProRes padrão; o Premiere importa direto). Prévias PNG saem com fundo branco (`fundo=False` para transparente; a folha mostra o alfa sobre cinza).
 - Desenho em **pycairo** com antialias BEST. Os frames vão direto por pipe ao ffmpeg (rawvideo bgra), sem salvar PNG por frame.
-- Escreve em `.part.mp4` e renomeia ao terminar.
+- Escreve em `.part.mov`/`.part.mp4` e renomeia ao terminar.
 - Duração típica de 14–34 s.
 - **Timing com folga (pedido do Eudão):** estimar a duração de cada fase pela narração e, na dúvida, errar pelo excesso (fases mais longas, 3–5 s de quadro parado no fim). Cortar na edição é fácil; esticar não.
 - **Artes estáticas (figuras, ilustrações): sempre 3840×2160** (16:9) e **com fundo transparente** (PNG com alfa: `render(..., fundo=False)`, sem pintar fundo na cena), salvo pedido diferente. Conferir a prévia composta sobre cinza. Desenhar em 1920×1080 lógicos com `cr.scale(2, 2)`; prévia com `--prev` em 1920×1080. Modelo: `cenas/00_artes/velha_teoria_quantica.py`.
@@ -81,7 +81,9 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 - **Quantização da elipse (`elipses.py quantiza_k`):** semieixo menor em segmento dourado (3,5 px, ponto de raio 6 na ponta) a partir do centro da elipse; alturas permitidas b = a·k/n em guias pontilhadas navy (3/8, 60%). Emendas entre cenas herdam a fase orbital (`T0`) para o elétron não saltar.
 - **Campos externos (`06_pauli/campos.py`):** eletroímã em C (`SLAB` com borda navy, bobina em espiras cobre `#c2803a`) e capacitor (duas `metal_slab`); linhas de campo navy a 45% (2,4 px) com ponta no meio; o campo liga em rampa e o desdobramento cresce junto (∝ B, ou ∝ E² no Stark quadrático). Guia pontilhada na posição da linha sem campo.
 - **Órbita inclinada em 3D (`inclinacao_B`):** câmera elevada 18°, metade de trás da órbita a 40%, vetor L navy em `seta_brilho`, eixo do campo tracejado pelo núcleo com ticks nas projeções permitidas e a projeção de L em segmento dourado. Estados quantizados por crossfade; síntese com todas as orientações em fantasma (22%).
-- **Rótulos nas cenas do vídeo 09 (pedido do Eudão):** só os rótulos essenciais (vetores com setinha sobre a letra: L⃗, B⃗; θ; mħ; eixo E; m = …; ℓ = …; n = …), sem fórmulas quando ele não pedir. **Números quânticos na notação moderna**: ℓ (glifo ℓ, não l), com ℓ = k − 1 = 0…n − 1, mesmo nas cenas de Sommerfeld. Versões com rótulos são modos novos (`*_rotulos`), a cena sem texto fica intacta.
+- **Diagrama de Grotrian (`validacao.py`):** colunas por ℓ, níveis de Bohr tracejados, subníveis descendo deles; saltos permitidos em seta diagonal na cor da linha (crescem em 0,7 s, flash na chegada, ficam a 55%); salto proibido em seta tracejada navy com ✗. Cada salto acende um bastão na janela; o alargamento Doppler transforma os bastões no perfil observado.
+- **Árvore de níveis (`06_pauli/numeros.py`):** colunas n → ℓ → m_ℓ lado a lado, cada nível ligado aos filhos por pontilhado navy (1,4–1,6 px, 30–35%); o desdobramento cresce em rampa a partir do nível pai; o estado atual do átomo ganha `halo_traco` na sua linha. Cabeçalhos das colunas com o símbolo e valores ao lado das linhas.
+- **Rótulos nas cenas do vídeo 09 (pedido do Eudão):** só os rótulos essenciais (vetores com setinha sobre a letra: L⃗, B⃗; θ; mħ; eixo E; m = …; ℓ = …; n = …), sem fórmulas quando ele não pedir. **Números quânticos na notação moderna**: ℓ (glifo ℓ, não l), com ℓ = k − 1 = 0…n − 1, mesmo nas cenas de Sommerfeld. **Correção pedida pelo Eudão sobrescreve o MP4 original (mesmo nome)**: nada de `*_rotulos`, `_v2` etc. ao lado do antigo (pedido de 2026-12-22).
 - **Absorção/colisão:** anel que se expande de 8 a ~46 px de raio em 0,45 s e some, na cor do fóton.
 - **Elétron ejetado:** se move em linha reta com rastro em degradê (comprimento = v·0,24 s, opacidade de 45%) e some perto da borda. Um elétron novo reaparece no lugar, em fade-in com leve crescimento de escala.
 - **Feixe de luz:** faixa translúcida na cor do fóton, com degradê ao longo do caminho. A opacidade codifica a intensidade (0,07 fraca, 0,12 média, 0,22 forte).
@@ -110,10 +112,10 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
   - Recuo: pₑ = p − p′, Kₑ = 1/λ − 1/λ′ e v/c = |pₑ|/(1+Kₑ), em unidades de λc e mₑc.
 
 ## 7. Entregáveis por pedido
-- MP4 final (render único) + o script `.py`.
+- MP4 (render único; MOV com alfa se pedido) + o script `.py`. Correção sobrescreve o arquivo original (mesmo nome).
 - No chat: um roteiro com os tempos (o que acontece e quando) e as coordenadas-âncora em px para encaixar rótulos e equações na edição.
 - Ressalvas de rigor ditas de forma explícita (o que foi exagerado e por quê).
-- Opcionais sob pedido: fundo transparente (ProRes 4444 / WebM com alfa), loop perfeito, versão lado a lado combinada.
+- Opcionais sob pedido: fundo transparente (`.mov` ProRes 4444 com alfa), loop perfeito, versão lado a lado combinada.
 
 ## 8. Animações já feitas (referência)
 | Arquivo | Script | Conteúdo |
@@ -170,4 +172,6 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 | pauli_08_quantiza_k_rotulos | elipses.py quantiza_k_rotulos | A p08 com ℓ = 0…n − 1 e n = 1, 2, 3 (sem fórmula) |
 | pauli_09_campos | campos.py campos | 3 fontes: placas → dupla (Stark Na D2), ímã → tripla (Cd), ímã → 6 (Na D2) |
 | pauli_10_inclinacao_B (+ _rotulos) | campos.py inclinacao_B | Órbita n = k = 2 inclina em B; nível ∝ cos θ; só m = −2…2; 5 subníveis |
-| pauli_11_inclinacao_E | campos.py inclinacao_E | Elipse entre placas; posição média deslocada; nível ∝ cos α; círculo não muda; 3 subníveis |
+| pauli_11_tres_numeros | numeros.py tres_numeros | n (Bohr + Hα) → ℓ (formas, 3 subníveis) → m_ℓ (orientação em B); árvore de níveis 1 → 3 → 9 |
+| pauli_12_estrutura_fina | validacao.py estrutura_fina | Grotrian n = 3/2 × ℓ: 3 saltos Δℓ = ±1 → componentes → dubleto da Hα ✓; Δℓ = 0 ✗ |
+| pauli_13_zeeman | validacao.py zeeman | Cd ℓ = 2 → 1: B abre 5 e 3 subníveis; 9 saltos em 3 grupos Δm → tripla ✓ |

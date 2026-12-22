@@ -360,19 +360,32 @@ def compton(th, lam0=2.0):
 
 
 # ---------------------------------------------------------------- render pipeline
-def render(scene, out, stills=None, size=(W, H), fps=FPS, fundo=True):
+def _bgra_direto(surf, w, h):
+    """O cairo guarda alfa pré-multiplicado; o ffmpeg (bgra) espera alfa direto: desfaz a multiplicação."""
+    a = np.ndarray((h, surf.get_stride() // 4, 4), np.uint8, surf.get_data())[:, :w].astype(np.float32)
+    al = a[..., 3:4]
+    rgb = np.where(al > 0, a[..., :3] * 255.0 / np.maximum(al, 1), 0)
+    return np.concatenate([np.clip(rgb + 0.5, 0, 255), al], -1).astype(np.uint8).tobytes()
+
+
+def render(scene, out, stills=None, size=(W, H), fps=FPS, fundo=None):
     """scene: object with .DUR (s) and .draw(cr, t). stills: list of times -> PNG previews instead of video.
-    fundo=False: no white fill (transparent PNG stills; artes estáticas)."""
+    Fundo branco por padrão (out *.mp4 -> H.264; stills -> PNG branco). Transparente só sob pedido do Eudão:
+      out *.mov -> ProRes 4444 com alfa (qscale 11, alfa de 8 bits; ~6 MB/s). fundo=False força PNG transparente."""
     w, h = size
+    alfa = out.endswith(".mov")
+    if fundo is None: fundo = not alfa
+    if alfa: fundo = False
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
     cr = cairo.Context(surf); cr.set_antialias(cairo.ANTIALIAS_BEST)
     proc = None
     if stills is None:
-        tmp = out[:-4] + ".part.mp4"
+        tmp = out[:-4] + ".part" + out[-4:]
+        cod = (["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-alpha_bits", "8", "-qscale:v", "11",
+                "-vendor", "apl0"] if alfa else
+               ["-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart"])
         proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra",
-                                 "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "16",
-                                 "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp],
-                                stdin=subprocess.PIPE)
+                                 "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"] + cod + [tmp], stdin=subprocess.PIPE)
         frames = range(int(scene.DUR * fps))
     else:
         frames = [round(s * fps) for s in stills]
@@ -382,7 +395,7 @@ def render(scene, out, stills=None, size=(W, H), fps=FPS, fundo=True):
         else: cr.save(); cr.set_operator(cairo.OPERATOR_CLEAR); cr.paint(); cr.restore()
         cr.save(); scene.draw(cr, t); cr.restore()
         surf.flush()
-        if proc: proc.stdin.write(bytes(surf.get_data()))
+        if proc: proc.stdin.write(_bgra_direto(surf, w, h) if alfa else bytes(surf.get_data()))
         else: surf.write_to_png(f"{out}_{f:04d}.png")
     if proc:
         proc.stdin.close()

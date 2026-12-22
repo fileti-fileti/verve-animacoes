@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-22 (4ª sessão) — Pauli (vídeo 09): três números quânticos e validação de ℓ e m_ℓ (p11–p13)
+- Feito: a p11 antiga (`inclinacao_E`) foi removida (script e MP4) e o número 11 reaproveitado. `cenas/06_pauli/numeros.py` (`tres_numeros`, p11 em `.mov` com alfa) e `validacao.py` (`estrutura_fina` p12 e `zeeman` p13). Em `estilo.render()`, a extensão `.mov` gera ProRes 4444 com alfa (des-premultiplicado, qscale 11, alfa de 8 bits).
+- Decisões (e por quê): uma só cena cumulativa n → ℓ → m_ℓ com árvore de níveis (escada 1/n² real). p12: diagrama de Grotrian com saltos Δℓ = ±1 que acendem as componentes de Hα, salto 3p→2p proibido (✗) e alargamento Doppler até o dubleto da p03. p13: Zeeman normal da linha do Cd 643,8 nm (9 saltos, 3 energias). O Stark do trecho fica coberto pela p09.
+- Problemas e soluções: na 1ª p11 o fóton do 2º ciclo de Hα cruzava o diagrama, então os tempos foram escolhidos para mantê-lo à esquerda. Os rótulos de m_ℓ se sobrepunham (escada subida, grupos mais espaçados). O .mov saiu com 641 MB e caiu para 322 MB com qscale 11. Na p13, as linhas de B cobriam o "ℓ = 2" e foram movidas para a borda.
+- Preferências do Eudão (no CLAUDE.md e no guia): **correção sobrescreve o original, com o mesmo nome** (nada de `_rotulos`/`_v2`). **Fundo branco por padrão; transparência só quando ele pedir** (vale quando há traço fino que sumiria no branco sobre o fundo do vídeo no Premiere). Na p11: até 20 s, só n; depois ℓ e m_ℓ.
+- Próximo: feedback de p11–p13; decidir se a p08 e a p10 `_rotulos` substituem os originais; o próximo trecho do roteiro 09.
+
 ## 2026-12-22 (3ª sessão) — Pauli (vídeo 09): Stark e Zeeman (p09–p11) e rótulos na p08 e na p10
 - Feito: `cenas/06_pauli/campos.py` com `campos` (p09), `inclinacao_B` (p10), `inclinacao_B_rotulos` e `inclinacao_E` (p11); `elipses.py quantiza_k_rotulos` (p08 com ℓ e n). MP4 em `renders/06_pauli/`.
 - Decisões (e por quê): na p09, padrões reais em vez de uma "dupla" de Stark inventada (Stark quadrático da Na D2 = dupla; Cd = tripla; D2 no ímã = 6). Na p10, só o nível de cima, com m = 2 cos θ quantizado (θ = 0, 60, 90, 120 e 180°). Na p11, o Stark como orientação da elipse (posição média do elétron) e o círculo sem deslocamento. Rótulos como modos novos (`*_rotulos`).
