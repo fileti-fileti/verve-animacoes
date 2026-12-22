@@ -1,5 +1,5 @@
 # STATUS — animações Verve Científica
-_Atualizado: 2026-12-22_
+_Atualizado: 2026-12-22 (2ª sessão)_
 
 ## Entregue
 - **01 Einstein:** caixa de átomos, caixa de fótons, lado a lado (`cenas/01_einstein/caixas.py`; MP4s fora deste repo).
@@ -15,7 +15,7 @@ _Atualizado: 2026-12-22_
   - Equações para a edição em `renders/04_bohr/equacoes/`.
 - **05 Bohr–Sommerfeld, Zeeman/Stark e saltos** (`cenas/05_sommerfeld/`, MP4s em `renders/05_sommerfeld/`, rótulos em Avenir #6c6c6c no vídeo): 21 órbitas elípticas → rosetas; 21b H × He (caos); 22 Zeeman normal × anômalo (quantitativo); 23 Zeeman × Stark qualitativo (refeita) + figura 3840×2160; 24 saltos espontâneos (3 átomos idênticos). Aguardando o Eudão assistir.
 - **Artes (`cenas/00_artes/`, `renders/00_artes/`):** `velha_teoria_quantica.png` (4K, transparente: Planck, Einstein, Bohr e Sommerfeld, com regras convergindo num "?") e `sommerfeld_alunos.mp4` (16 s: Sommerfeld recruta Pauli 1918 e Heisenberg 1920; layout aprovado, enquadramento dos alunos corrigido). Antes: `arte_rutherford_bohr.png` (Rutherford "pai da física nuclear" × Bohr "pai da física atômica") e `mosaico_thumbs` (MP4 + PNG dos 8 thumbnails da série + `_alfa.mov` transparente com o centro vazio, em `renders/00_artes/`).
-- **06 Pauli (vídeo 09; texto em `docs/textos/09_pauli.txt`; `cenas/06_pauli/estrutura_fina.py`, MP4s em `renders/06_pauli/`):** seção "Elétrons em órbitas elípticas", 1º parágrafo: p01 H × átomo complexo (✓/✗), p02 lupa na Hα (linha vira dupla), p03 dubleto (emenda na p02: Bohr 1 pico × observado 2 picos). Aguardando o Eudão assistir.
+- **06 Pauli (vídeo 09; texto em `docs/textos/09_pauli.txt`; `cenas/06_pauli/estrutura_fina.py`, MP4s em `renders/06_pauli/`):** seção "Elétrons em órbitas elípticas", 1º parágrafo: p01 H × átomo complexo (✓/✗), p02 lupa na Hα (linha vira dupla), p03 dubleto (emenda na p02: Bohr 1 pico × observado 2 picos). 2º parágrafo + Sommerfeld (`elipses.py`): p04 círculo → elipse ligados aos subníveis; p05 relatividade (lado a lado, brilho ∝ v², níveis descem 1 : 5); p06 duas setas/duas órbitas/dois picos; p07 elipses fantasmas → banda prevista ✗ → elipse "respira"; p08 elipticidade quantizada (b = a·k/n trava; n = 1, 2, 3 com escada de semieixos). Emendas p03→p04→p06→p07→p08 (p05 avulsa). Aguardando o Eudão assistir p01–p08.
 - Figura estática (fora do repo): matéria discreta × onda contínua × fótons (PNG/SVG, fundo transparente).
 
 ## Em andamento — Bohr e o espectro do H (`cenas/04_bohr/bohr_espectro.py`, equações e rótulos no vídeo)
@@ -24,13 +24,14 @@ _Atualizado: 2026-12-22_
 - Bloco quantitativo (`bohr_quant.py`): 11+12, 13, 14 e 15 ainda sem feedback; 11 e 12 separadas superadas pela fusão.
 
 ## Próximos passos
-- **Vídeo 09 (Pauli), próximo trecho:** "Bohr teve a ideia ... órbitas circulares e elípticas ... faltava uma nova regra". Plano: os dois subníveis do n = 2 da p03 ganham seus ícones de órbita (de cima = círculo k = 2, de baixo = elipse k = 1, núcleo no foco; espaço livre em x > 1650). O "por que só uma elipse?" pode virar elipses fantasmas de excentricidade contínua que piscam e somem.
-- Feedback de p01–p03 (Pauli).
+- **Vídeo 09 (Pauli):** feedback de p01–p08; depois a p08 segue para a bs_21 (rosetas) e o próximo trecho do roteiro (órbitas inclinadas, "camadas" 3D).
 - Eudão assistir à `sommerfeld_alunos` com o novo enquadramento (zoom out em Pauli e Heisenberg).
 - Feedback sobre 11–15, 17–20b e 21–24; escolher entre 19b e 19c.
 - Próximo trecho do roteiro (fim do bloco de espectroscopia; o que vier depois de Bohr).
 
 ## Decisões em aberto
+- Roteiro 09 (enviado): a relatividade não justifica as elipses (elas são keplerianas); ela quebra a degenerescência círculo × elipse de mesmo n. Sommerfeld quantizou L = kħ (daí b/a = k/n); o k de Sommerfeld = l + 1.
+- p05 é avulsa (corte seco); se o Eudão quiser, pode virar emenda. Commit da p04–p08 aguardando aprovação visual.
 - Roteiro 09 (sugestões enviadas): "Bohr explicava bem apenas Balmer" → as séries do H (e o He⁺); m_s de Sommerfeld em 1920 é anacronismo (era o número quântico interno j; o de dois valores é de Pauli, 1924); a quantização das elipses e a estrutura fina são de Sommerfeld (1916); H₂⁺ = dois prótons e um elétron (não "dois átomos"); "ah hoc"; Stoner contou por subnível, 2(2l+1).
 - p03: setas de emissão (para baixo), não de excitação como na figura de referência (espectro de Michelson era de emissão). Confirmar.
 - Sommerfeld aparece com 49 anos (em 1918, ano do recrutamento); a alternativa é 42 (≈1911, início do trabalho quântico dele). Versão com alfa da `sommerfeld_alunos`?

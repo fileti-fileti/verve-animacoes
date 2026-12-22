@@ -78,6 +78,7 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 - **Saltos espontâneos (`saltos.py`):** vários átomos idênticos lado a lado, para mostrar que o instante e o destino são aleatórios. As esperas são exponenciais e os destinos seguem as razões de ramificação reais. Fótons UV em `#55657d` e IV em `#a3323f`, com λ do pacote limitado a 14–70 px.
 - **Detalhe ampliado (lupa, `06_pauli/estrutura_fina.py`):** círculo pequeno navy (3 px) sobre o elemento, ligado por duas tangentes finas (navy a 22%) a um círculo grande (aro navy de 4 px, sombra, tom da linha a 7%). O zoom dentro dele é contínuo (M exponencial), nunca um corte. Para emendar na cena seguinte, o círculo desce e se transforma na janela (`janela`) por crossfade de recorte.
 - **Perfil de linha (estrutura fina):** curva na cor da linha (4,5 px, com brilho) sobre preenchimento a 16% e base pontilhada; perfis reais (componentes + Doppler), normalizados pelo pico. Setas de transição alinhadas em x com o pico que produzem.
+- **Quantização da elipse (`elipses.py quantiza_k`):** semieixo menor em segmento dourado (3,5 px, ponto de raio 6 na ponta) a partir do centro da elipse; alturas permitidas b = a·k/n em guias pontilhadas navy (3/8, 60%). Emendas entre cenas herdam a fase orbital (`T0`) para o elétron não saltar.
 - **Absorção/colisão:** anel que se expande de 8 a ~46 px de raio em 0,45 s e some, na cor do fóton.
 - **Elétron ejetado:** se move em linha reta com rastro em degradê (comprimento = v·0,24 s, opacidade de 45%) e some perto da borda. Um elétron novo reaparece no lugar, em fade-in com leve crescimento de escala.
 - **Feixe de luz:** faixa translúcida na cor do fóton, com degradê ao longo do caminho. A opacidade codifica a intensidade (0,07 fraca, 0,12 média, 0,22 forte).
@@ -158,3 +159,8 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 | pauli_01_h_x_complexo | 06_pauli/estrutura_fina.py complexo | H: previsão de Bohr casa com o observado ✓; átomo de muitos elétrons (Ne): espectro denso, previsão vazia ✗ |
 | pauli_02_lupa_halfa | estrutura_fina.py lupa | Faixa de Balmer + lupa na Hα: zoom contínuo, a linha vira dupla (perfil real) |
 | pauli_03_dubleto | estrutura_fina.py dubleto | Emenda na 02: Bohr (1 seta, 1 pico) × observado (n = 2 em dois subníveis, 2 setas, 2 picos) |
+| pauli_04_circ_elipse | 06_pauli/elipses.py circ_elipse | Emenda na p03: círculo n = 2 → elipse de mesmo a; elétron alterna e o subnível de cada órbita pulsa |
+| pauli_05_relatividade | elipses.py relatividade | Círculo × elipse lado a lado, mesmo período; brilho ∝ v²; níveis descem 1 : 5 |
+| pauli_06_duas_linhas | elipses.py duas_linhas | Emenda na p04: cada seta com sua órbita e seu pico |
+| pauli_07_qual_elipse | elipses.py qual_elipse | Elipses fantasmas (k contínuo) → banda prevista ✗ → elipse "respira" |
+| pauli_08_quantiza_k | elipses.py quantiza_k | Emenda na p07: semieixo menor trava em b = a·k/n; n = 1..3 com escada de semieixos |

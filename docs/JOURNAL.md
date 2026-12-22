@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-22 (2ª sessão) — Pauli (vídeo 09): elipses de Bohr e quantização de Sommerfeld (p04–p08)
+- Feito: `cenas/06_pauli/elipses.py` com 5 modos: circ_elipse (p04), relatividade (p05), duas_linhas (p06), qual_elipse (p07), quantiza_k (p08). MP4 em `renders/06_pauli/`.
+- Decisões (e por quê): círculo k = 2 ↔ subnível de cima e elipse k = 1 ↔ de baixo (coerente com a p03); a relatividade mostrada como quebra de degenerescência (mesmo a = mesma energia e período sem ela), brilho ∝ v² e queda 1 : 5 real (escala exagerada); p07: k contínuo em [1, 2] gera banda única, não dois picos (✗); p08 nova em vez de mexer na bs_21: o semieixo menor dourado trava nas alturas b = a·k/n e a escada n = 1..3 mostra k como número quântico.
+- Problemas e soluções: o elétron saltava nas emendas (fase orbital zerava a cada cena): `T0` herda a fase. Fantasmas com k < 1 poluíam (setas fora da faixa): omitidos. `rm` é interativo no shell: usar `/bin/rm -f`.
+- Preferências do Eudão: a quantização (novo número quântico) precisa aparecer explícita, não só sugerida.
+- Próximo: feedback de p01–p08; trecho seguinte (órbitas inclinadas/camadas).
+
 ## 2026-12-22 — Pauli (vídeo 09): linhas duplas de Michelson (p01–p03)
 - Feito: roteiro do vídeo 09 salvo em `docs/textos/09_pauli.txt`. `cenas/06_pauli/estrutura_fina.py` com `complexo` (p01), `lupa` (p02) e `dubleto` (p03, que substituiu a `desdobra`). Guia: regra de timing com folga, lupa/detalhe e perfil de linha.
 - Decisões (e por quê): as duas figuras de referência do Eudão eram de Zeeman (Na D anômalo; 2p→1s com B). A linha dupla de Michelson é estrutura fina, sem campo, então usei Hα: perfil calculado (componentes de Sommerfeld + Doppler a 300 K). A p01 usa o neônio real como "átomo complexo", sem nome. A p03 é qualitativa (o n = 2 em dois subníveis, simétricos), com setas de emissão, e prepara a cena seguinte (círculo k = 2 × elipse k = 1).
