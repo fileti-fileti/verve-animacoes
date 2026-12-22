@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-22 (3ª sessão) — Pauli (vídeo 09): Stark e Zeeman (p09–p11) e rótulos na p08 e na p10
+- Feito: `cenas/06_pauli/campos.py` com `campos` (p09), `inclinacao_B` (p10), `inclinacao_B_rotulos` e `inclinacao_E` (p11); `elipses.py quantiza_k_rotulos` (p08 com ℓ e n). MP4 em `renders/06_pauli/`.
+- Decisões (e por quê): na p09, padrões reais em vez de uma "dupla" de Stark inventada (Stark quadrático da Na D2 = dupla; Cd = tripla; D2 no ímã = 6). Na p10, só o nível de cima, com m = 2 cos θ quantizado (θ = 0, 60, 90, 120 e 180°). Na p11, o Stark como orientação da elipse (posição média do elétron) e o círculo sem deslocamento. Rótulos como modos novos (`*_rotulos`).
+- Problemas e soluções: o rótulo L colidia com a ponta do vetor quando L aponta para baixo, então foi deslocado para a direita da ponta. A Avenir não tem ℓ (fonte reserva, ok no quadro).
+- Preferências do Eudão: rótulos só onde fazem falta (vetores, eixos, números quânticos), **sem a fórmula** b/a = (ℓ + 1)/n (achou exagerado); **notação moderna dos números quânticos** (ℓ, não k de Sommerfeld), mesmo com imprecisão histórica, e glifo ℓ. Registrado no guia.
+- Próximo: feedback de p08_rotulos–p11; o próximo trecho do roteiro 09.
+
 ## 2026-12-22 (2ª sessão) — Pauli (vídeo 09): elipses de Bohr e quantização de Sommerfeld (p04–p08)
 - Feito: `cenas/06_pauli/elipses.py` com 5 modos: circ_elipse (p04), relatividade (p05), duas_linhas (p06), qual_elipse (p07), quantiza_k (p08). MP4 em `renders/06_pauli/`.
 - Decisões (e por quê): círculo k = 2 ↔ subnível de cima e elipse k = 1 ↔ de baixo (coerente com a p03); a relatividade mostrada como quebra de degenerescência (mesmo a = mesma energia e período sem ela), brilho ∝ v² e queda 1 : 5 real (escala exagerada); p07: k contínuo em [1, 2] gera banda única, não dois picos (✗); p08 nova em vez de mexer na bs_21: o semieixo menor dourado trava nas alturas b = a·k/n e a escada n = 1..3 mostra k como número quântico.

@@ -361,7 +361,53 @@ class Quantiza(Base):
         for kk in (1, 2, 3): self.semieixo(cr, N3, a3, kk, 3, ke, gk.get(kk, 0) if t > self.T_ESC else 0)
 
 
-MODOS = {"circ_elipse": CircElipse, "relatividade": Relatividade, "duas_linhas": DuasLinhas, "qual_elipse": QualElipse, "quantiza_k": Quantiza}
+# ------------------------------------------------------------------ p08 com rótulos (pedido do Eudão): estilo.tipo, cinza
+def eq_igual(*partes, tam=44):
+    """Seq com " = " entre as partes (o tipógrafo descarta espaços)."""
+    itens = []
+    for i, p in enumerate(partes):
+        if i: itens += [Esp(0.25), T("=", it=False), Esp(0.25)]
+        itens.append(T(p) if isinstance(p, str) else p)
+    return Equacao(Seq(*itens), tam)
+
+
+class QuantizaRotulos(Quantiza):
+    """A p08 com rótulos, mesmos tempos, na notação moderna (ℓ = k − 1; pedido do Eudão: sem a regra b/a nem a e b):
+    ℓ = 0/ℓ = 1 nas guias, n = 1, 2, 3 sob os átomos e ℓ = 0..n − 1 ao lado da escada de semieixos."""
+    def __init__(self):
+        super().__init__()
+        # notação moderna (pedido do Eudão): ℓ = k − 1
+        self.ks = {k: eq_igual("ℓ", str(k - 1), tam=40) for k in (1, 2, 3)}
+        self.ns = {n: eq_igual("n", str(n), tam=48) for n in (1, 2, 3)}
+
+    def draw(self, cr, t):
+        super().draw(cr, t)
+        N2, a2 = self.geo2(t)
+        f1 = 1 - smooth((t - self.T_MV + 0.6) / 0.6)                  # rótulos da 1ª fase saem
+        # ℓ = 0 e ℓ = 1 nas guias
+        kg = smooth((t - self.T_GUIA - 0.3) / 0.8) * f1
+        for k in (1, 2):
+            self.ks[k].draw(cr, N2[0] + a2 + 75, N2[1] - a2 * k / 2, "l", kg)
+        # n sob cada átomo
+        yN = 830.0
+        an = {2: smooth((t - self.T_MV - self.D_MV) / 0.7), 1: smooth((t - self.T_N1 - 0.4) / 0.7),
+              3: smooth((t - self.T_N3 - 0.4) / 0.7)}
+        for n, x in self.XN.items():
+            self.ns[n].draw(cr, x, yN + 10 * (1 - an[n]), "c", an[n])
+        # ℓ ao lado da escada de semieixos (pontilhado do ponto dourado até o rótulo)
+        ke2 = smooth((t - self.T_ESC - 0.4) / 0.8)
+        if ke2 > 0.01:
+            for n in (1, 2, 3):
+                a = self.AP * n; N = (self.XN[n], self.YP)
+                for k in range(1, n + 1):
+                    xd, yd = N[0] - a * e_de(k, n), N[1] - a * k / n
+                    xl = N[0] + a + 26
+                    dashed_line(cr, [(xd + 9, yd), (xl - 8, yd)], NAVY, 0.35 * ke2, 1.6, (3, 7))
+                    self.ks[k].draw(cr, xl, yd, "l", ke2, glow=1.5 * pulso(t, self.T_KS[k - 1], 0.15, 1.1))
+
+
+MODOS = {"circ_elipse": CircElipse, "relatividade": Relatividade, "duas_linhas": DuasLinhas, "qual_elipse": QualElipse, "quantiza_k": Quantiza,
+         "quantiza_k_rotulos": QuantizaRotulos}
 
 if __name__ == "__main__":
     modo, out = sys.argv[1], sys.argv[2]

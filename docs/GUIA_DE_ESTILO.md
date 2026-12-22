@@ -79,6 +79,9 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 - **Detalhe ampliado (lupa, `06_pauli/estrutura_fina.py`):** círculo pequeno navy (3 px) sobre o elemento, ligado por duas tangentes finas (navy a 22%) a um círculo grande (aro navy de 4 px, sombra, tom da linha a 7%). O zoom dentro dele é contínuo (M exponencial), nunca um corte. Para emendar na cena seguinte, o círculo desce e se transforma na janela (`janela`) por crossfade de recorte.
 - **Perfil de linha (estrutura fina):** curva na cor da linha (4,5 px, com brilho) sobre preenchimento a 16% e base pontilhada; perfis reais (componentes + Doppler), normalizados pelo pico. Setas de transição alinhadas em x com o pico que produzem.
 - **Quantização da elipse (`elipses.py quantiza_k`):** semieixo menor em segmento dourado (3,5 px, ponto de raio 6 na ponta) a partir do centro da elipse; alturas permitidas b = a·k/n em guias pontilhadas navy (3/8, 60%). Emendas entre cenas herdam a fase orbital (`T0`) para o elétron não saltar.
+- **Campos externos (`06_pauli/campos.py`):** eletroímã em C (`SLAB` com borda navy, bobina em espiras cobre `#c2803a`) e capacitor (duas `metal_slab`); linhas de campo navy a 45% (2,4 px) com ponta no meio; o campo liga em rampa e o desdobramento cresce junto (∝ B, ou ∝ E² no Stark quadrático). Guia pontilhada na posição da linha sem campo.
+- **Órbita inclinada em 3D (`inclinacao_B`):** câmera elevada 18°, metade de trás da órbita a 40%, vetor L navy em `seta_brilho`, eixo do campo tracejado pelo núcleo com ticks nas projeções permitidas e a projeção de L em segmento dourado. Estados quantizados por crossfade; síntese com todas as orientações em fantasma (22%).
+- **Rótulos nas cenas do vídeo 09 (pedido do Eudão):** só os rótulos essenciais (vetores com setinha sobre a letra: L⃗, B⃗; θ; mħ; eixo E; m = …; ℓ = …; n = …), sem fórmulas quando ele não pedir. **Números quânticos na notação moderna**: ℓ (glifo ℓ, não l), com ℓ = k − 1 = 0…n − 1, mesmo nas cenas de Sommerfeld. Versões com rótulos são modos novos (`*_rotulos`), a cena sem texto fica intacta.
 - **Absorção/colisão:** anel que se expande de 8 a ~46 px de raio em 0,45 s e some, na cor do fóton.
 - **Elétron ejetado:** se move em linha reta com rastro em degradê (comprimento = v·0,24 s, opacidade de 45%) e some perto da borda. Um elétron novo reaparece no lugar, em fade-in com leve crescimento de escala.
 - **Feixe de luz:** faixa translúcida na cor do fóton, com degradê ao longo do caminho. A opacidade codifica a intensidade (0,07 fraca, 0,12 média, 0,22 forte).
@@ -164,3 +167,7 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 | pauli_06_duas_linhas | elipses.py duas_linhas | Emenda na p04: cada seta com sua órbita e seu pico |
 | pauli_07_qual_elipse | elipses.py qual_elipse | Elipses fantasmas (k contínuo) → banda prevista ✗ → elipse "respira" |
 | pauli_08_quantiza_k | elipses.py quantiza_k | Emenda na p07: semieixo menor trava em b = a·k/n; n = 1..3 com escada de semieixos |
+| pauli_08_quantiza_k_rotulos | elipses.py quantiza_k_rotulos | A p08 com ℓ = 0…n − 1 e n = 1, 2, 3 (sem fórmula) |
+| pauli_09_campos | campos.py campos | 3 fontes: placas → dupla (Stark Na D2), ímã → tripla (Cd), ímã → 6 (Na D2) |
+| pauli_10_inclinacao_B (+ _rotulos) | campos.py inclinacao_B | Órbita n = k = 2 inclina em B; nível ∝ cos θ; só m = −2…2; 5 subníveis |
+| pauli_11_inclinacao_E | campos.py inclinacao_E | Elipse entre placas; posição média deslocada; nível ∝ cos α; círculo não muda; 3 subníveis |
