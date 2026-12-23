@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-23 — Pauli (vídeo 09): inserto da rotação oculta (p18)
+- Feito: modo `rotacao_oculta` em `cenas/06_pauli/quatro_numeros.py` -> `pauli_18_rotacao_oculta.mp4` (10 s). Commit cbde34e.
+- Decisões (e por quê): em vez da p18 planejada (caroço com vetores paralelo × antiparalelo, que é o modelo de Landé e explicaria demais), um inserto deliberadamente vago: o painel j da p16 + seta curva dourada tracejada que dá uma volta em torno do núcleo e some + "?". Sem vetor, sem ligação com os níveis, sem elétron girando em si (não adiantar o spin). O próprio texto trata a ideia como duvidosa.
+- Problemas e soluções: o "?" encostava no arco; arco reduzido (raio 52) e "?" subido.
+- Preferências do Eudão: para ideias que o roteiro chama de "inexplicáveis", ele avalia se a cabeça falando basta; aceitou um inserto curto (8–10 s).
+- Próximo: p17 `j_anomalias` (emenda na p15) e p19 `aceitavel_inventado`.
+
 ## 2026-12-22 (5ª sessão) — Pauli (vídeo 09): anomalias (p14, p15) e o quarto número j (p16)
 - Feito: `cenas/06_pauli/anomalias.py` (p14 `halfa_menor`, p15 `zeeman_anomalo`) e `quatro_numeros.py` (p16, refeita 2× só no timing/destaque). Commits 7d04bca, 9b65d47, 49c72c1.
 - Decisões (e por quê): o texto gravado mistura H e Zeeman anômalo; o H ficou só na 1ª frase (p14: desvio de Lamb, exagerado ×2,5, separação real −5%) e o quarteto foi para o Na (p15, fatores de Landé reais, previsão 3 + 3 pelo Zeeman normal). Rótulo do 4º número: j (número interno de Sommerfeld; m_s só com o Pauli). Família p16–p19 planejada e aprovada.

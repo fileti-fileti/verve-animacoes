@@ -180,3 +180,4 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 | pauli_14_halfa_menor | 06_pauli/anomalias.py halfa_menor | Emenda na p12: perfil da Hα medido mais estreito que o previsto (Lamb ×2,5) ✗ |
 | pauli_15_zeeman_anomalo | anomalias.py zeeman_anomalo | H → átomo multieletrônico; Na D: previsto 3 + 3 × observado 4 + 6 ✗ |
 | pauli_16_quatro_numeros | quatro_numeros.py quatro_numeros | Painéis n (tamanho), ℓ (forma), m_ℓ (orientação) × j (órbita igual, nível em dubleto) |
+| pauli_18_rotacao_oculta | quatro_numeros.py rotacao_oculta | Inserto: painel j + seta tracejada girando em volta do núcleo (hipótese vaga) + "?" dourado |
