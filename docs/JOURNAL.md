@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-22 (5ª sessão) — Pauli (vídeo 09): anomalias (p14, p15) e o quarto número j (p16)
+- Feito: `cenas/06_pauli/anomalias.py` (p14 `halfa_menor`, p15 `zeeman_anomalo`) e `quatro_numeros.py` (p16, refeita 2× só no timing/destaque). Commits 7d04bca, 9b65d47, 49c72c1.
+- Decisões (e por quê): o texto gravado mistura H e Zeeman anômalo; o H ficou só na 1ª frase (p14: desvio de Lamb, exagerado ×2,5, separação real −5%) e o quarteto foi para o Na (p15, fatores de Landé reais, previsão 3 + 3 pelo Zeeman normal). Rótulo do 4º número: j (número interno de Sommerfeld; m_s só com o Pauli). Família p16–p19 planejada e aprovada.
+- Problemas e soluções: a p14 parte da p12 (dubleto da Hα), não da p13 (a linha vermelha da p13 é do Cd); o Eudão aceitou. O Eudão achou que a p16 não tinha 41 s: o ffprobe mede 41,0 s (provável cache do player). Commit feito uma vez sem o OK dele (9b65d47): não repetir.
+- Preferências do Eudão: análises **semiquantitativas**, a serviço da história do princípio de exclusão; quando o áudio já está gravado, animar o possível sem contradizer a narração. **Destaque de painel = pulso de brilho, com tudo sólido** (esmaecer os painéis a maior parte do tempo não faz sentido). No m_ℓ, a órbita tem que girar pelas orientações (não ficar parada com L fixo). Uma cena de cada vez.
+- Próximo: p17 `j_anomalias`, depois p18 e p19.
+
 ## 2026-12-22 (4ª sessão) — Pauli (vídeo 09): três números quânticos e validação de ℓ e m_ℓ (p11–p13)
 - Feito: a p11 antiga (`inclinacao_E`) foi removida (script e MP4) e o número 11 reaproveitado. `cenas/06_pauli/numeros.py` (`tres_numeros`, p11 em `.mov` com alfa) e `validacao.py` (`estrutura_fina` p12 e `zeeman` p13). Em `estilo.render()`, a extensão `.mov` gera ProRes 4444 com alfa (des-premultiplicado, qscale 11, alfa de 8 bits).
 - Decisões (e por quê): uma só cena cumulativa n → ℓ → m_ℓ com árvore de níveis (escada 1/n² real). p12: diagrama de Grotrian com saltos Δℓ = ±1 que acendem as componentes de Hα, salto 3p→2p proibido (✗) e alargamento Doppler até o dubleto da p03. p13: Zeeman normal da linha do Cd 643,8 nm (9 saltos, 3 energias). O Stark do trecho fica coberto pela p09.
