@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-23 (3ª sessão) — Pauli (vídeo 09): p19 aceitável × inventado; camadas 3D (p20, p21)
+- Feito: modo `aceitavel_inventado` em `quatro_numeros.py` -> `pauli_19_aceitavel_inventado.mp4` (30 s); `cenas/06_pauli/camadas.py` -> `pauli_20_camadas.mp4` (25 s) e `pauli_21_camadas_niveis.mp4` (25 s). Commits debbe86 (docs da sessão anterior), c3281f7, ff91861.
+- Decisões (e por quê): 3D sem motor (projeção à mão + câmera girando) é viável no estilo. Carbono de Bohr (2 + 4, tetraédrico, 1922) em cena única: mais legível que o neônio. Para "disco × camadas", girar o azimute não muda um disco; a câmera baixa a 3° (o disco vira linha, as cascas seguem redondas). "Camadas não são físicas": órbitas periódicas não formam nuvem em 10 s, então a casca virou o envelope de órbitas fantasmas de mesmo a, com borda tracejada e ligação aos níveis.
+- Problemas e soluções: na 1ª prévia da p20, o U do referencial apontava o periélio (as elipses ficavam opostas ao tetraedro); corrigido o sinal. A refatoração para a p21 foi conferida: quadro da p20 idêntico byte a byte.
+- Preferências do Eudão: cenas com 3D intuitivo, qualitativo/semiquantitativo; ~25 s por trecho.
+- Próximo: feedback de p19/p21; trecho do Stoner (estados por camada).
+
 ## 2026-12-23 (2ª sessão) — Pauli (vídeo 09): H₂⁺ (p00) e o j conta os subníveis (p17)
 - Feito: `cenas/06_pauli/h2_ionizada.py` -> `pauli_00_h2_ionizada.mp4` (10,5 s, refeita 1×); modo `j_anomalias` em `anomalias.py` -> `pauli_17_j_anomalias.mp4` (24 s). Commits 8a3cec7, 7bc112d.
 - Decisões (e por quê): no H₂⁺, o texto diz "dois átomos compartilhando um elétron", então a cena mostra dois H que se aproximam até R = 2a₀ e um elétron que sai (dois prótons + um elétron, sem contradizer o áudio). Órbita clássica real de dois centros (RK4 adaptativo). Na p17, j moderno (3/2, 1/2), posições das linhas pelos fatores de Landé (1921), ✓ empírico.
