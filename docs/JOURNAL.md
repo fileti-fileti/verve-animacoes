@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-23 (4ª sessão) — Pauli (vídeo 09): Stoner 2n² (p22) e subníveis (p23)
+- Feito: `cenas/06_pauli/stoner.py`, modos `stoner` -> `pauli_22_stoner.mp4` (26 s, refeita 1× com rótulos) e `subniveis` -> `pauli_23_subniveis.mp4` (41,1 s, refeita 1×). Commit 02cc0cd (docs da 3ª sessão) + push.
+- Decisões (e por quê): 2n² visto como quadrado n×n de células (n²) com 2 lugares cada; o mesmo quadrado se decompõe em "L"s de 1, 3, 5 células = ℓ = 0, 1, 2 (2ℓ + 1 m_ℓ), o que liga Stoner aos subníveis sem quebra (bate com a tabela de estados do H que o Eudão enviou). Rótulos: N = 2n² em destaque + "n = …"/"N = …" nos níveis (a fórmula repetida nos 3 níveis poluía). Gases nobres: He, Ne e Ar honesto (2-8-8, 3d vazio), escolha do Eudão.
+- Problemas e soluções: p23 começou nos 2/3 e o Eudão pediu o quadro inteiro: transição de 1,4 s a partir do layout da p22 (a emenda continua idêntica byte a byte). Subdivisão movida para 7,2 s pela narração.
+- Preferências do Eudão: p22 com o 1/3 esquerdo livre (foto do Stoner); a p23 usa o quadro inteiro; timing fino definido por ele a partir da narração.
+- Próximo: feedback de p22/p23; trecho seguinte (tabela, valência, exclusão).
+
 ## 2026-12-23 (3ª sessão) — Pauli (vídeo 09): p19 aceitável × inventado; camadas 3D (p20, p21)
 - Feito: modo `aceitavel_inventado` em `quatro_numeros.py` -> `pauli_19_aceitavel_inventado.mp4` (30 s); `cenas/06_pauli/camadas.py` -> `pauli_20_camadas.mp4` (25 s) e `pauli_21_camadas_niveis.mp4` (25 s). Commits debbe86 (docs da sessão anterior), c3281f7, ff91861.
 - Decisões (e por quê): 3D sem motor (projeção à mão + câmera girando) é viável no estilo. Carbono de Bohr (2 + 4, tetraédrico, 1922) em cena única: mais legível que o neônio. Para "disco × camadas", girar o azimute não muda um disco; a câmera baixa a 3° (o disco vira linha, as cascas seguem redondas). "Camadas não são físicas": órbitas periódicas não formam nuvem em 10 s, então a casca virou o envelope de órbitas fantasmas de mesmo a, com borda tracejada e ligação aos níveis.

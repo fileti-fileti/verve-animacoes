@@ -344,3 +344,39 @@ Ressalvas: órbita plana (corte 2D do problema 3D), escala 1 a.u. de tempo = 0,2
 - Emenda no último quadro da p16 (t16 = 41 + t). 0–5 parado (a "fantasia"). Painéis n, ℓ, m_ℓ às 5,0 / 7,0 / 9,0: a marca dourada cresce na órbita (raio da n = 3; semieixo menor da elipse ℓ = 0; projeção de L no eixo), uma seta curva tracejada leva até o cabeçalho (+0,5–1,3 s), o cabeçalho e a órbita pulsam (+1,4) e um ✓ teal surge em (x do painel, 880) (+1,5). 11,5 o j pulsa sozinho (nada sai da órbita); 12,3–17,0 a seta da rotação oculta (p18) volta em fantasma (40%), gira e some; 13,0 "?" dourado em (1680, 318). O "?" pulsa às 19,0 e 24,0 (as duas perguntas); parado até 30.
 - Âncoras: painéis em x 240/720/1200/1680; ✓ em y 880; espaço livre abaixo dos ✓ (y > 940) para legenda.
 - Física: o j veio dos espectros (conta os subníveis, p17); o "do nada" é o dos críticos: sem traço geométrico.
+
+### pauli_22_stoner (26 s) — `.venv/bin/python cenas/06_pauli/stoner.py stoner renders/06_pauli/pauli_22_stoner.mp4` (rótulos em `estilo.tipo`; só os 2/3 à direita, x > 640: o 1/3 esquerdo é da foto do Stoner)
+| t (s) | Evento |
+|---|---|
+| 0–3,2 | Núcleo e cascas n = 1, 2, 3 surgem (câmera elevada 22°, girando 14°/s) |
+| 3,2–5,0 | Pontilhados ligam cada casca a um nível à direita |
+| 4,8–6,2 | n = 1: 1 célula, o lugar se desdobra em 2 |
+| 6,4–8,5 | n = 2: quadrado 2×2 (4 células), desdobra → 8 lugares |
+| 8,8–11,3 | n = 3: quadrado 3×3 (9 células), desdobra → 18 lugares |
+| 12,6–13,6 | 2 elétrons enchem n = 1 (nível e casca juntos); pulso de casca cheia em 13,6 |
+| 14,3–16,4 | 8 elétrons enchem n = 2; pulso em 16,9 |
+| 17,4–20,8 | 18 elétrons enchem n = 3; pulso em 21,3 |
+| 22–26 | Quadro "parado" (câmera segue girando) |
+Rótulos no vídeo: "n = …" à direita de cada nível (x = 1712, de ~4 s), "N = 2, 8, 18" 52 px acima (quando a casca fecha: 13,4 / 16,7 / 21,1 s) e "N = 2n²" em destaque em (1620, 92) a partir de 13 s.
+Âncoras (px): núcleo (980, 545); cascas r = 95, 190, 285; níveis x 1380–1680 em y = 865 (n = 1), 615 (n = 2), 335 (n = 3); quadrados centrados em x = 1530.
+Rigor: 2n² na contagem moderna (n² células × 2; Stoner somou subgrupos, o par por célula é a leitura de Pauli, 1925); posições dos elétrons na casca ilustrativas; raios ∝ n e níveis qualitativos.
+
+### pauli_23_subniveis (41,1 s) — `.venv/bin/python cenas/06_pauli/stoner.py subniveis renders/06_pauli/pauli_23_subniveis.mp4` (emenda no último quadro da p22, idêntico byte a byte; rótulos em `estilo.tipo`; quadro inteiro)
+| t (s) | Evento |
+|---|---|
+| 0–1,4 | Sai do layout de 2/3: átomo para x = 560 (×1,2), diagrama 280 px à esquerda |
+| 1,0–3,0 | Só n = 1 (as outras cascas somem, linhas n = 2, 3 a 25%), pulso; "He" |
+| 3,0–4,8 | Volta o n = 2: "Ne" (n = 1 + 2 cheias), pulso |
+| 4,8–6,3 | "Ar" = 2-8-8: n = 3 com 3s e 3p cheios e os 10 lugares do 3d vazios, pulso |
+| 6,2–7,2 | O 3d se enche; saem N = 2n², n = … e N = … |
+| 7,2 / 7,7 / 8,2 | Subdivisão: halo dourado nos "L" de ℓ = 0 (1 célula), ℓ = 1 (3), ℓ = 2 (5) |
+| 8,0–10,8 | Cada nível se abre em subníveis; células em fileiras de 2ℓ + 1 |
+| 11,0–12,5 | Rótulos 1s, 2s, 2p, 3s, 3p, 3d |
+| 18,5–19,5 | n = 1 e 2 esmaecem (40%); casca n = 3 pulsa |
+| 20,0 / 21,8 / 23,6 | ℓ = 0, 1, 2 ao lado de 3s, 3p, 3d, com halo dourado na fileira |
+| 28,5–32,5 | Diagrama sai; átomo vai ao centro (960, 545) e cresce para ×1,4 |
+| 31,5–35,0 | Órbitas fixas (anéis pontilhados) aparecem e se dissolvem |
+| 33,5–35,5 | Cascas viram regiões espessas; elétrons passam a vagar dentro delas |
+| 35,5–41,1 | Final (movimento contínuo) |
+Âncoras (px): átomo em (560, 545), raio externo 342; subníveis x 1140–1578 em y = 930 (1s), 790 (2s), 680 (2p), 535 (3s), 425 (3p), 315 (3d); rótulos nℓ em x = 1600, ℓ = … em x = 1668; "He"/"Ne"/"Ar" em (560, 133); átomo final em (960, 545), raio externo ~440.
+Rigor: só He e Ne fecham camadas inteiras; Ar = 2-8-8 (18 no total, n = 3 incompleto; o n = 3 cheio é do Kr, 2-8-18-8). Ordem s < p < d qualitativa (4s/3d fora). Elétrons "vagando" = ilustração de região, não trajetória.
