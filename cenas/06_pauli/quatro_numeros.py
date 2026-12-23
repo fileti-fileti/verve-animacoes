@@ -27,6 +27,7 @@ from bohr import pulso, fade_group
 from sommerfeld import elipse
 from elipses import eletron_kep, e_de
 from numeros import proj
+from zeeman_stark import certo
 
 C3 = COR_NIVEL[3]
 PHI = math.radians(18)
@@ -225,7 +226,69 @@ class RotacaoOculta:
         self.q.draw(cr, cx, cy - 108, "c", aq, glow=0.8 + 1.5 * pulso(t, self.T_Q + 0.5, 0.2, 1.2))
 
 
-MODOS = {"quatro_numeros": QuatroNumeros, "rotacao_oculta": RotacaoOculta}
+class AceitavelInventado(QuatroNumeros):
+    """p19 (30 s): emenda no último quadro da p16 (t16 = 41 + t). Nos painéis n, ℓ e m_ℓ, uma marca dourada na
+    órbita (raio da n = 3; semieixo menor da elipse ℓ = 0; projeção de L no eixo do campo) e uma seta curva
+    tracejada levam o traço geométrico ao número: o cabeçalho pulsa e ganha um ✓. No painel j nada sai da
+    órbita: o j pulsa sozinho, a seta da rotação oculta (p18) volta em fantasma, gira e some, e fica um "?"
+    dourado, que pulsa de novo nas duas perguntas finais."""
+    DUR = 30.0
+    T16 = 41.0
+    T_MK = (5.0, 7.0, 9.0)
+    T_J, T_ARC, T_Q = 11.5, 12.3, 13.0
+    T_QP = (19.0, 24.0)
+    Y_OK = 880.0
+
+    def __init__(self):
+        super().__init__()
+        self.q = Equacao(T("?", it=False), 72, GOLD)
+        cx, cy = self.XC[0], self.YC; r = 165.0; u = math.radians(40)
+        b = self.A_L / 3; xc = self.NL[0] - self.A_L * math.sqrt(1 - 1 / 9)
+        ym = self.YC - 110 * math.cos(PHI)
+        # (segmento da marca, ponta da marca, controle da seta, ponto de chegada sob o cabeçalho)
+        self.marcas = [((cx, cy), (cx + r * math.cos(u), cy - r * math.sin(u)), (cx + 170, 260), (cx + 34, 252)),
+                       ((xc, self.YC), (xc, self.YC - b), (xc - 40, 330), (self.XC[1] - 30, 252)),
+                       ((self.XC[2] + 20, self.YC), (self.XC[2] + 20, ym), (self.XC[2] + 80, 320), (self.XC[2] + 56, 272))]
+
+    def gs(self, i):
+        tl = self._t - self.T16
+        if i < 3: return pulso(tl, self.T_MK[i] + 1.4, 0.2, 1.5)
+        return pulso(tl, self.T_J, 0.2, 1.5)
+
+    def marca(self, cr, t, i):
+        t0 = self.T_MK[i]
+        km = smooth((t - t0) / 0.5)
+        if km <= 0.01: return
+        (x0, y0), (x1, y1), (xc, yc), (x2, y2) = self.marcas[i]
+        xe, ye = x0 + (x1 - x0) * km, y0 + (y1 - y0) * km
+        g = 1.0 + 2.0 * pulso(t, t0 + 0.5, 0.15, 0.8)
+        traco_brilho(cr, lambda: (cr.move_to(x0, y0), cr.line_to(xe, ye)), GOLD, 1.0, 3.5, g)
+        cr.arc(xe, ye, 6, 0, 2 * math.pi); cr.set_source_rgba(*GOLD, 1.0); cr.fill()
+        ka = smooth((t - t0 - 0.5) / 0.8)
+        if ka > 0.01:
+            us = np.linspace(0, ka, 40)
+            pts = [((1 - u) ** 2 * x1 + 2 * u * (1 - u) * xc + u * u * x2, (1 - u) ** 2 * y1 + 2 * u * (1 - u) * yc + u * u * y2) for u in us]
+            cr.save(); cr.set_dash([9, 8]); seta_curva(cr, pts, GOLD, 0.85, 3.5, 16); cr.restore()
+        kok = smooth((t - t0 - 1.5) / 0.5)
+        if kok > 0.01: certo(cr, self.XC[i], self.Y_OK, kok, 0.7 + 0.3 * kok, 1.0 + 1.5 * pulso(t, t0 + 2.0, 0.15, 1.0))
+
+    def draw(self, cr, t):
+        QuatroNumeros.draw(self, cr, self.T16 + t)
+        for i in range(3): self.marca(cr, t, i)
+        # painel j: a rotação oculta em fantasma e o "?"
+        cx, cy = self.XC[3], self.YC
+        aa = 0.40 * smooth((t - self.T_ARC) / 0.8) * (1 - smooth((t - 16.0) / 1.0))
+        if aa > 0.01:
+            fi = 2 * math.pi * smooth((t - self.T_ARC - 0.3) / 3.5)
+            us = np.linspace(fi, fi + math.radians(300), 60)
+            pts = [(cx + 52 * math.cos(u), cy - 52 * math.sin(u)) for u in us]
+            cr.save(); cr.set_dash([9, 8]); seta_curva(cr, pts, GOLD, aa, 3.5, 16); cr.restore()
+        aq = smooth((t - self.T_Q) / 0.6)
+        gq = 0.8 + 1.5 * pulso(t, self.T_Q + 0.5, 0.2, 1.2) + sum(1.5 * pulso(t, tp, 0.2, 1.2) for tp in self.T_QP)
+        self.q.draw(cr, cx, 318, "c", aq, glow=gq)
+
+
+MODOS = {"quatro_numeros": QuatroNumeros, "rotacao_oculta": RotacaoOculta, "aceitavel_inventado": AceitavelInventado}
 
 if __name__ == "__main__":
     modo, out = sys.argv[1], sys.argv[2]
