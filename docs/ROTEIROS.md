@@ -380,3 +380,40 @@ Rigor: 2n² na contagem moderna (n² células × 2; Stoner somou subgrupos, o pa
 | 35,5–41,1 | Final (movimento contínuo) |
 Âncoras (px): átomo em (560, 545), raio externo 342; subníveis x 1140–1578 em y = 930 (1s), 790 (2s), 680 (2p), 535 (3s), 425 (3p), 315 (3d); rótulos nℓ em x = 1600, ℓ = … em x = 1668; "He"/"Ne"/"Ar" em (560, 133); átomo final em (960, 545), raio externo ~440.
 Rigor: só He e Ne fecham camadas inteiras; Ar = 2-8-8 (18 no total, n = 3 incompleto; o n = 3 cheio é do Kr, 2-8-18-8). Ordem s < p < d qualitativa (4s/3d fora). Elétrons "vagando" = ilustração de região, não trajetória.
+
+### pauli_24_valencia (41,2 s) — `.venv/bin/python cenas/06_pauli/valencia.py renders/06_pauli/pauli_24_valencia.mp4` (símbolos dos elementos em `estilo.tipo`; quadro inteiro; avulsa, depois da tabela do James)
+| t (s) | Evento |
+|---|---|
+| 0–1,0 | Tabela (linhas 1–3 cheias, 4–7 esmaecidas) e núcleo surgem |
+| 1,6 / 2,4 | H, He: 1 elétron por passo, a célula acende junto; n = 1 fecha (pulso 2,7) |
+| 2,8–3,4 | Nasce o anel n = 2 |
+| 3,6–10,6 | Li → Ne, um elétron por segundo; n = 2 fecha (pulso 10,9) |
+| 11,2–15,9 | Nasce o anel n = 3; Na → Ar a cada 0,55 s; fecha em 2-8-8 (pulso 16,2) |
+| 17,6 / 20,3 / 23,0 | Crossfade para He, Ne, Ar: camada externa com halo e pulso; célula com halo dourado |
+| 24,2–25,2 | O halo dourado desce a coluna 18 (Kr, Xe, Rn, Og) |
+| 27,0–28,0 | Ar → Na (2-8-1); células apagam, Na em destaque |
+| 28,4–29,4 | Caroço (núcleo + n = 1, 2) esmaece para 38% |
+| 29,0–30,0 | Elétron de valência ganha brilho dourado (pulso 30,0) |
+| 33,0–34,4 | Na encolhe e sobe; Li e K surgem acima e abaixo (1 elétron de valência cada) |
+| 35,0–36,4 | Pontilhados dourados até Li, Na, K; coluna 1 acende de H a Fr |
+| 37,4 | Pulso dos três elétrons de valência; quadro final até 41,2 |
+Âncoras (px): átomo (380, 540), anéis r = 94, 181, 269; tabela x 700–1882, y 312–768 (célula 60, passo 66; centro da célula = (730 + 66·(col − 1), 342 + 66·(lin − 1))); fase D: Li (380, 200), Na (380, 453), K (380, 793), raio externo 90 / 133 / 177.
+Rigor: camadas 2-8-8 (preenchimento real até o K, 2-8-8-1); posições dos elétrons ilustrativas (lugares fixos, giro lento); raios ∝ n. O 18 da narração não aparece como camada cheia (Ar = 2-8-8). He com 2 elétrons externos na coluna 18 (camada cheia).
+
+### pauli_25_restricao (29,3 s) — `.venv/bin/python cenas/06_pauli/restricao.py renders/06_pauli/pauli_25_restricao.mp4` (sem texto; só os 2/3 à direita, x > 640: o 1/3 esquerdo é da foto do Pauli; transição para "O princípio da exclusão"; refeita: 22,3 -> 29,3 s, queda em 20 s)
+| t (s) | Evento |
+|---|---|
+| 0–1,2 | Neônio 3D (cascas n = 1, 2; 2 + 8 elétrons) surge, câmera elevada girando 14°/s |
+| 4,5–6,1 | As cascas perdem o preenchimento e a borda fica tracejada |
+| 5,8–10,4 | "?" dourado acima do átomo (pulso 6,3) |
+| 9,5–11,0 | Pontilhados ligam as cascas aos níveis n = 1, 2 |
+| 10,6–11,6 | Estados: 1 célula no n = 1, 2×2 no n = 2, cada uma com 2 lugares vazios |
+| 12,0 / 12,5 | 2 elétrons ocupam os lugares do n = 1; casca n = 1 volta sólida com pulso (13,0–13,3) |
+| 13,2–16,7 | 8 elétrons ocupam os lugares do n = 2 (a cada 0,5 s, a célula pulsa); casca n = 2 sólida (17,2–17,5) |
+| 19,2–19,8 | Os lugares somem (sem restrição) |
+| 20,0–21,8 | Os 8 elétrons do n = 2 caem para o n = 1: fileira apertada sobre o nível 1; no átomo, a casca externa encolhe até a interna |
+| 22,2–24,5 | ✗ vermelho entre os níveis (pulso 22,5) |
+| 24,5–25,9 | Volta o estado real (elétrons sobem, lugares voltam, casca n = 2 reaparece) |
+| 26,4 | Pulso em todas as células, cascas e níveis (gancho para a exclusão); quadro até 29,3 |
+Âncoras (px): núcleo (1010, 570); cascas r = 145, 290; níveis x 1480–1860 em y = 930 (n = 1) e 610 (n = 2); células centradas em x = 1670; "?" em (1010, 205); ✗ em (1670, 420).
+Rigor: sem restrição, o estado de menor energia põe todos os elétrons em n = 1 (o "mesmo nível" do texto). Posições na casca ilustrativas; raios ∝ n; níveis qualitativos. Os 2 lugares por célula repetem a p22 sem dizer de onde vêm (não adiantar o 4º número/spin).

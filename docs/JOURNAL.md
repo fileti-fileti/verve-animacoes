@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-23 (5ª sessão) — Pauli (vídeo 09): valência (p24) e restrição por estado (p25)
+- Feito: `cenas/06_pauli/valencia.py` -> `pauli_24_valencia.mp4` (41,2 s) e `restricao.py` -> `pauli_25_restricao.mp4` (29,3 s, refeita 1×).
+- Decisões (e por quê): p24 com átomo de Bohr plano (desenho clássico da química) + tabela de 18 colunas desenhada (sem imagem externa), símbolos em `estilo.tipo`, quadro inteiro; Ar 2-8-8 e K 2-8-8-1 para não fingir camada de 18. p25 reaproveita o layout da p22 (átomo 3D + níveis com lugares): cascas tracejadas + "?" → lugares ocupados → contrafactual (todos caem para n = 1) ✗ → estado real volta como gancho para a exclusão.
+- Problemas e soluções: a p25 foi pedida com 22,3 s; o Eudão corrigiu para 29,3 s com a queda em 20 s (retime). Ele viu 22 s de novo: era cache do player (ffprobe: 879 quadros); fechar e reabrir resolveu.
+- Preferências do Eudão: imagem do personagem no 1/3 esquerdo quando pedir 2/3; "ocupe o espaço todo" quando não houver foto.
+- Próximo: feedback de p24/p25; seção "O princípio da exclusão".
+
 ## 2026-12-23 (4ª sessão) — Pauli (vídeo 09): Stoner 2n² (p22) e subníveis (p23)
 - Feito: `cenas/06_pauli/stoner.py`, modos `stoner` -> `pauli_22_stoner.mp4` (26 s, refeita 1× com rótulos) e `subniveis` -> `pauli_23_subniveis.mp4` (41,1 s, refeita 1×). Commit 02cc0cd (docs da 3ª sessão) + push.
 - Decisões (e por quê): 2n² visto como quadrado n×n de células (n²) com 2 lugares cada; o mesmo quadrado se decompõe em "L"s de 1, 3, 5 células = ℓ = 0, 1, 2 (2ℓ + 1 m_ℓ), o que liga Stoner aos subníveis sem quebra (bate com a tabela de estados do H que o Eudão enviou). Rótulos: N = 2n² em destaque + "n = …"/"N = …" nos níveis (a fórmula repetida nos 3 níveis poluía). Gases nobres: He, Ne e Ar honesto (2-8-8, 3d vazio), escolha do Eudão.
