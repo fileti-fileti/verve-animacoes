@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-23 (2ª sessão) — Pauli (vídeo 09): H₂⁺ (p00) e o j conta os subníveis (p17)
+- Feito: `cenas/06_pauli/h2_ionizada.py` -> `pauli_00_h2_ionizada.mp4` (10,5 s, refeita 1×); modo `j_anomalias` em `anomalias.py` -> `pauli_17_j_anomalias.mp4` (24 s). Commits 8a3cec7, 7bc112d.
+- Decisões (e por quê): no H₂⁺, o texto diz "dois átomos compartilhando um elétron", então a cena mostra dois H que se aproximam até R = 2a₀ e um elétron que sai (dois prótons + um elétron, sem contradizer o áudio). Órbita clássica real de dois centros (RK4 adaptativo). Na p17, j moderno (3/2, 1/2), posições das linhas pelos fatores de Landé (1921), ✓ empírico.
+- Problemas e soluções: a 1ª órbita (oito a partir do círculo, v = 0,9) descia volta a volta e passava a 0,10 a₀ do núcleo. O Eudão pediu laços alternando acima/abaixo; a busca mostrou que no oito a deriva é sempre monotônica (precessão lenta), então havia duas saídas: oito quase periódico (estável) ou órbita planetária (roseta). Ele escolheu o oito estável (≥ 0,60 a₀). Os rótulos j encostavam nos níveis e foram afastados.
+- Preferências do Eudão: cenas com "glamour", elegantes e limpas; trajetórias clássicas não podem derivar nem passar irrealisticamente perto do núcleo.
+- Próximo: p19 `aceitavel_inventado`.
+
 ## 2026-12-23 — Pauli (vídeo 09): inserto da rotação oculta (p18)
 - Feito: modo `rotacao_oculta` em `cenas/06_pauli/quatro_numeros.py` -> `pauli_18_rotacao_oculta.mp4` (10 s). Commit cbde34e.
 - Decisões (e por quê): em vez da p18 planejada (caroço com vetores paralelo × antiparalelo, que é o modelo de Landé e explicaria demais), um inserto deliberadamente vago: o painel j da p16 + seta curva dourada tracejada que dá uma volta em torno do núcleo e some + "?". Sem vetor, sem ligação com os níveis, sem elétron girando em si (não adiantar o spin). O próprio texto trata a ideia como duvidosa.
