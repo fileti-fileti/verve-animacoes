@@ -2,7 +2,9 @@
 n, ℓ, m_ℓ, j (estilo.tipo, cinza). Fundo branco.
 
 Modos:
-    quatro_numeros  p16. quatro painéis lado a lado. Nos três primeiros, mudar o número muda o desenho da órbita:
+    quatro_numeros  p16 (41 s). Os três primeiros painéis surgem juntos, sólidos, já na síntese; cada um ganha um
+                    pulso de brilho (órbita + cabeçalho) quando é citado (10,0 / 11,3 / 12,6); o painel j vai de 15 a 41 s.
+                    Nos três primeiros, mudar o número muda o desenho da órbita:
                     n -> tamanho (n = 1, 2, 3), ℓ -> forma (círculo -> elipses, mesmo a), m_ℓ -> orientação (órbita
                     em perspectiva, 5 inclinações). Síntese de cada painel: os outros valores em fantasma.
                     Os três esmaecem; no painel j a órbita fica idêntica enquanto o número alterna entre 2 valores:
@@ -70,17 +72,17 @@ def orbita3d(cr, cx, cy, R, th, u_e, a, col=C3, Llen=110.0, g=0.0, eletron=True,
 
 
 class QuatroNumeros:
-    DUR = 36.0
+    DUR = 41.0
     XC = (240.0, 720.0, 1200.0, 1680.0); YC = 520.0; YH = 200.0
-    # painel n
-    T_N = (0.6, 2.4, 4.2); T_NS = 6.0
-    # painel ℓ (n = 3, a fixo): ℓ = 2, 1, 0
-    A_L = 130.0; T_L = (7.0, 8.8, 10.6); T_LS = 12.4
-    # painel m_ℓ (ℓ = 2): m = 2 … −2
-    R_M = 135.0; T_M = (13.4, 14.6, 15.8, 17.0, 18.2); T_MS = 19.6
-    # j
-    T_ESM, T_J, T_SPL, D_SPL = 20.8, 21.4, 23.0, 1.4
-    T_JV = (24.8, 26.8, 28.8, 30.8)                            # trocas de j (alternando os 2 valores)
+    # os três painéis surgem juntos já na síntese (valores no passado), esmaecidos; ficam sólidos um a um
+    T_IN = 0.3                                                 # todos sólidos; o destaque é um pulso de brilho
+    T_SOL = (10.0, 11.3, 12.6)
+    T_N = (-3.0, -2.0, -1.0); T_NS = -1.0                      # painel n
+    A_L = 130.0; T_L = (-3.0, -2.0, -1.0); T_LS = -1.0         # painel ℓ (n = 3, a fixo): ℓ = 2, 1, 0
+    R_M = 135.0; T_M = tuple(0.3 + 1.6 * k for k in range(9)); T_MS = -1.0   # painel m_ℓ (ℓ = 2): vai e volta
+    # j (15–41 s)
+    T_ESM, T_J, T_SPL, D_SPL = 15.0, 15.0, 17.5, 1.6
+    T_JV = (20.0, 23.5, 27.0, 30.5, 34.0)                      # trocas de j (alternando os 2 valores)
     YJ, DJ = 820.0, 26.0                                       # nível do painel j e meia separação do dubleto
 
     def __init__(self):
@@ -91,10 +93,13 @@ class QuatroNumeros:
 
     def cab(self, cr, i, t0):
         k = smooth((self._t - t0) / 0.7)
-        self.h[i].draw(cr, self.XC[i], self.YH + 10 * (1 - k), "c", k * self._esm(i))
+        self.h[i].draw(cr, self.XC[i], self.YH + 10 * (1 - k), "c", k * self._esm(i), glow=1.5 * self.gs(i))
 
-    def _esm(self, i):
-        return 1.0 if i == 3 else 1 - 0.55 * smooth((self._t - self.T_ESM) / 1.0)
+    def _esm(self, i): return 1.0
+
+    def gs(self, i):
+        tc = self.T_SOL[i] if i < 3 else self.T_J + 0.6
+        return pulso(self._t, tc + 0.3, 0.3, 2.0)
 
     def painel_n(self, cr, t):
         cx, cy = self.XC[0], self.YC
@@ -106,7 +111,7 @@ class QuatroNumeros:
         for n, w in est:
             if w <= 0.01: continue
             def f(n=n):
-                orbita_estacionaria(cr, cx, cy, 55 * n, COR_NIVEL[n], 0.95, 4.0, 1.0 + 1.5 * pulso(t, self.T_N[n - 1] + 0.6, 0.15, 1.0))
+                orbita_estacionaria(cr, cx, cy, 55 * n, COR_NIVEL[n], 0.95, 4.0, 1.0 + 3.0 * self.gs(0))
                 th = 0.8 + 2 * math.pi * t / per(n)
                 pts = [(cx + 55 * n * math.cos(u), cy - 55 * n * math.sin(u)) for u in np.linspace(th - 2 * math.pi * 0.24 / per(n), th, 16)]
                 rastro_curvo(cr, pts, 1.0, 1.0); electron(cr, *pts[-1], 1.0, 1.0)
@@ -123,24 +128,24 @@ class QuatroNumeros:
         for l, w in est:
             if w <= 0.01: continue
             def f(l=l):
-                elipse(cr, N, a, a * (l + 1) / 3, 0.0, C3, 0.95, 4.0, 1.0 + 1.5 * pulso(t, self.T_L[2 - l] + 0.6, 0.15, 1.0))
+                elipse(cr, N, a, a * (l + 1) / 3, 0.0, C3, 0.95, 4.0, 1.0 + 3.0 * self.gs(1))
                 eletron_kep(cr, N, a, e_de(l + 1, 3), 0.0, t, per(2.4), self.M0, 1.0)
             fade_group(cr, w, f)
         ion(cr, *N, 13)
 
     def painel_m(self, cr, t):
         cx, cy = self.XC[2], self.YC
-        est = estados(t, self.T_M, (2, 1, 0, -1, -2))
+        est = estados(t, self.T_M, (2, 1, 0, -1, -2, -1, 0, 1, 2))
         ks = smooth((t - self.T_MS) / 1.0)
         u_e = -2 * math.pi * t / per(2.4)
-        dashed_line(cr, [(cx, cy + 200), (cx, cy - 200)], NAVY, 0.30 * smooth((t - self.T_M[0]) / 0.8), 1.6, (3, 7))
+        dashed_line(cr, [(cx, cy + 200), (cx, cy - 200)], NAVY, 0.30, 1.6, (3, 7))
         cur = [v for v, w in est if w > 0.5]
         for m in (2, 1, 0, -1, -2):
             if m not in cur and ks > 0.01:
                 fade_group(cr, 0.22 * ks, lambda m=m: orbita3d(cr, cx, cy, self.R_M, math.acos(m / 2), u_e, 1.0, eletron=False))
         for m, w in est:
             if w <= 0.01: continue
-            g = pulso(t, self.T_M[2 - m] + 0.6, 0.15, 1.0)
+            g = 1.5 * self.gs(2)
             fade_group(cr, w, lambda m=m, g=g: orbita3d(cr, cx, cy, self.R_M, math.acos(m / 2), u_e, 1.0, g=g))
 
     def painel_j(self, cr, t):
@@ -151,7 +156,7 @@ class QuatroNumeros:
         # a órbita: nunca muda; a cada troca de j, só um pulso
         gtr = sum(pulso(t, tv + 0.3, 0.15, 1.0) for tv in self.T_JV)
         def f():
-            orbita_estacionaria(cr, cx, cy, 110, C3, 0.95, 4.0, 1.0 + 1.0 * gtr)
+            orbita_estacionaria(cr, cx, cy, 110, C3, 0.95, 4.0, 1.0 + 1.0 * gtr + 3.0 * self.gs(3))
             th = 0.8 + 2 * math.pi * t / per(2)
             pts = [(cx + 110 * math.cos(u), cy - 110 * math.sin(u)) for u in np.linspace(th - 2 * math.pi * 0.24 / per(2), th, 16)]
             rastro_curvo(cr, pts, 1.0, 1.0); electron(cr, *pts[-1], 1.0, 1.0)
@@ -161,7 +166,7 @@ class QuatroNumeros:
         x0, x1 = cx - 130, cx + 130
         dashed_line(cr, [(cx, cy + 135), (cx, self.YJ - self.DJ - 18)], NAVY, 0.30 * aj, 1.6, (3, 7))
         ys = (self.YJ - self.DJ * ksp, self.YJ + self.DJ * ksp)
-        est = estados(t, self.T_JV, (0, 1, 0, 1), d=0.6)
+        est = estados(t, self.T_JV, (0, 1, 0, 1, 0), d=0.6)
         for i, y in enumerate(ys):
             w = sum(wt for v, wt in est if v == i) if t >= self.T_JV[0] else 0.0
             if w > 0.01: halo_traco(cr, lambda y=y: (cr.move_to(x0, y), cr.line_to(x1, y)), C3, 0.9 * w, 4.5)
@@ -171,10 +176,10 @@ class QuatroNumeros:
         self._t = t
         # filetes entre os painéis
         for i, x in enumerate((480.0, 960.0, 1440.0)):
-            a = smooth((t - (0.3, 6.6, 13.0)[i]) / 0.8)
+            a = smooth((t - (self.T_IN, self.T_IN, self.T_J - 0.4)[i]) / 0.8)
             cr.set_source_rgba(*NAVY, 0.15 * a); cr.rectangle(x - 1, 160, 2, 800); cr.fill()
-        for i, (fn, t0) in enumerate(((self.painel_n, self.T_N[0]), (self.painel_l, self.T_L[0]),
-                                      (self.painel_m, self.T_M[0]), (self.painel_j, self.T_J))):
+        for i, (fn, t0) in enumerate(((self.painel_n, self.T_IN + 0.4), (self.painel_l, self.T_IN + 0.4),
+                                      (self.painel_m, self.T_IN + 0.4), (self.painel_j, self.T_J))):
             ap = smooth((t - t0 + 0.4) / 0.8) * self._esm(i)
             if i < 3: fade_group(cr, ap, lambda fn=fn: fn(cr, t))
             else: fn(cr, t)
