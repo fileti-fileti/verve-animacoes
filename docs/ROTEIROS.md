@@ -316,3 +316,14 @@ Idades: nascimentos 5/12/1868, 25/4/1900, 5/12/1901; entrada em Munique no outon
 - **pauli_16_quatro_numeros (41 s)** — `quatro_numeros.py quatro_numeros`. Quatro painéis de 480 px (centros x 240/720/1200/1680; órbitas em y 520; cabeçalhos em y 200). 0,3 os três primeiros surgem juntos, sólidos, já na síntese: n com as 3 órbitas concêntricas (n = 3 sólida); ℓ com as 3 formas (mesmo a, núcleo no foco em x 781); m_ℓ com as 5 orientações em fantasma e a órbita atual girando por elas, m = 2 → −2 → 2, uma troca a cada 1,6 s de 0,3 a 13,1 (para em m = 2). Destaque quando cada número é citado: pulso de brilho na órbita e no cabeçalho (~2 s), n 10,0, ℓ 11,3, m_ℓ 12,6. 15,0 entra o painel j (com pulso; nada esmaece) (órbita circular + nível em y 820); 17,5–19,1 o nível se divide em dois (y 794 e 846); j alterna em 20,0/23,5/27,0/30,5/34,0 (halo no subnível atual, a órbita só pulsa); parado até 41. Corte limpo em ~14,8.
 - Física p16: qualitativa (a = 55·n; b/a = (ℓ + 1)/3; cos θ = m/ℓ com ℓ = 2). O dubleto do painel j é o dos níveis P das linhas D (p15); separação ilustrativa.
 - **pauli_18_rotacao_oculta (10 s, inserto)** — `quatro_numeros.py rotacao_oculta`. O painel j da p16, ampliado e centrado: cabeçalho j em (960, 170), órbita r = 170 em (960, 450) com o elétron girando, dubleto em y 800 e 860 (x 810–1110). 0–0,6 entra; 1,5–2,3 surge a seta curva dourada tracejada (55%, raio 52, em volta do núcleo); 2,0–6,0 dá uma volta (anti-horário); 6,0–7,0 some; 3,0 "?" dourado em (960, 342), com pulso; parado até 10. Deliberadamente vago: sem vetor, sem ligação com os níveis, e o elétron não gira em si (não adiantar o spin). A "rotação oculta" de Sommerfeld/Landé é a do caroço; o desenho não a precisa.
+
+### pauli_00_h2_ionizada (10,5 s) — `.venv/bin/python cenas/06_pauli/h2_ionizada.py renders/06_pauli/pauli_00_h2_ionizada.mp4` (sem texto)
+Pauli em Munique (1918): o H₂⁺. a₀ = 180 px; centro (960, 540).
+| t (s) | Evento |
+|---|---|
+| 0–1,1 | Dois átomos de H de Bohr (n = 1) se desenham em x = 530 e 1390 |
+| 1,0–3,3 | Aproximação até R = 2a₀ (prótons em 780 e 1140; as órbitas se tocam no centro) |
+| 3,6–4,8 | Ionização: o elétron da direita sai pela tangente (de ~(1267, 413) para baixo e à direita), com brilho teal, e some; a órbita dele se dissolve |
+| 4,5–10,5 | O círculo de Bohr se funde (0,6 s) na órbita clássica de dois centros: oito estável entrelaçando os prótons, que o elétron repassa; o traço acumula |
+| ~8,4 | Pulso teal no traço e nos dois prótons ("compartilhado") |
+Ressalvas: órbita plana (corte 2D do problema 3D), escala 1 a.u. de tempo = 0,25 s (real 2,4×10⁻¹⁷ s); ionização ilustrativa, sem agente; oito quase periódico (lançado do ponto médio a 54°, v = 1,32 a.u., E = −1,13 hartree), sem deriva e a ≥ 0,60 a₀ dos núcleos; refeita a pedido: a 1ª órbita descia volta a volta e passava a 0,10 a₀ do núcleo (não existe oito que alterne acima/abaixo laço a laço; a alternativa era a planetária, `--orbita planetaria`).
