@@ -186,7 +186,46 @@ class QuatroNumeros:
             self.cab(cr, i, t0 - 0.4)
 
 
-MODOS = {"quatro_numeros": QuatroNumeros}
+class RotacaoOculta:
+    """p18 (inserto, 10 s): o painel j da p16, ampliado e centrado. Em volta do núcleo, uma seta curva dourada,
+    tracejada e translúcida, aparece, dá uma volta e some (hipótese vaga, sem vetor e sem ligação com os níveis);
+    um "?" dourado fica. O elétron não gira em torno de si (não adiantar o spin)."""
+    DUR = 10.0
+    CX, CY, R = 960.0, 450.0, 170.0
+    YJ, DJ = 830.0, 30.0
+    T_ARC, T_GIRA, D_GIRA, T_SAI, T_Q = 1.5, 2.0, 4.0, 6.0, 3.0
+    RA = 52.0                                                  # raio da seta oculta
+
+    def __init__(self):
+        self.h = Equacao(T("j"), 64)
+        self.q = Equacao(T("?", it=False), 72, GOLD)
+
+    def draw(self, cr, t):
+        a0 = smooth(t / 0.6)
+        cx, cy = self.CX, self.CY
+        def f():
+            self.h.draw(cr, cx, 170, "c", 1.0)
+            orbita_estacionaria(cr, cx, cy, self.R, C3, 0.95, 4.0, 1.0)
+            th = 0.8 + 2 * math.pi * t / per(2.6)
+            pts = [(cx + self.R * math.cos(u), cy - self.R * math.sin(u)) for u in np.linspace(th - 2 * math.pi * 0.24 / per(2.6), th, 16)]
+            rastro_curvo(cr, pts, 1.0, 1.0); electron(cr, *pts[-1], 1.0, 1.0)
+            ion(cr, cx, cy, 13)
+            x0, x1 = cx - 150, cx + 150
+            dashed_line(cr, [(cx, cy + self.R + 25), (cx, self.YJ - self.DJ - 18)], NAVY, 0.30, 1.6, (3, 7))
+            for y in (self.YJ - self.DJ, self.YJ + self.DJ): nivel(cr, x0, x1, y, C3, 0.95, 4.5, 1.0)
+        fade_group(cr, a0, f)
+        # a rotação oculta: arco tracejado de 300° que gira uma volta (anti-horário) e some
+        aa = 0.55 * smooth((t - self.T_ARC) / 0.8) * (1 - smooth((t - self.T_SAI) / 1.0))
+        if aa > 0.01:
+            fi = 2 * math.pi * smooth((t - self.T_GIRA) / self.D_GIRA)
+            us = np.linspace(fi, fi + math.radians(300), 60)
+            pts = [(cx + self.RA * math.cos(u), cy - self.RA * math.sin(u)) for u in us]
+            cr.save(); cr.set_dash([9, 8]); seta_curva(cr, pts, GOLD, aa, 3.5, 16); cr.restore()
+        aq = smooth((t - self.T_Q) / 0.6)
+        self.q.draw(cr, cx, cy - 108, "c", aq, glow=0.8 + 1.5 * pulso(t, self.T_Q + 0.5, 0.2, 1.2))
+
+
+MODOS = {"quatro_numeros": QuatroNumeros, "rotacao_oculta": RotacaoOculta}
 
 if __name__ == "__main__":
     modo, out = sys.argv[1], sys.argv[2]
