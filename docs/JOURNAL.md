@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-23 (6ª sessão) — Pauli (vídeo 09): o quarto número (p26), a exclusão (p27) e a reconstrução (p28)
+- Feito: `cenas/06_pauli/exclusao.py` -> `pauli_26_dois_valores.mp4` (17 s) e `pauli_27_exclusao.mp4` (20 s, refeita 1×); `reconstrucao.py` -> `pauli_28_reconstrucao.mp4` (14,3 s).
+- Decisões (e por quê): p26/p27 numa linha do tempo única (fatias emendam com quadro idêntico em PNG). 4º número como "dois lugares por célula" (continuidade com a p22) + nível s que se divide em B (a duplicação do Zeeman anômalo), sem setas de spin (anacrônico em 1924). Na refação da p27, a pedido do Eudão: diagrama encolhe, cabeçalho (n, ℓ, m_ℓ) com fios dourados ligando o trio às letras, entra o m_s, cada elétron vira uma linha da tabela; exclusão = duas linhas idênticas (colchete + ✗), a linha se transforma em (3, 0, 0, +½) ✓. p28 com neônio (o n = 3 não cabe nos 2/3) como inverso da p25.
+- Problemas e soluções: frações empilhadas se sobrepunham na tabela (½ numa linha só); o tipógrafo espaça o "+" como operador (Esp(−0,24) no `meio_inline`); vírgulas alinhadas por posição fixa por coluna.
+- Preferências do Eudão: a p27 é "a animação mais importante do roteiro": precisa, elegante e acima de tudo intuitiva; quer explicitar que os parênteses são (n, ℓ, m_ℓ) e o 4º vira (n, ℓ, m_ℓ, m_s). Foto do personagem pode ficar à direita (cena nos 2/3 da esquerda).
+- Próximo: feedback de p27/p28; próximo trecho do roteiro 09.
+
 ## 2026-12-23 (5ª sessão) — Pauli (vídeo 09): valência (p24) e restrição por estado (p25)
 - Feito: `cenas/06_pauli/valencia.py` -> `pauli_24_valencia.mp4` (41,2 s) e `restricao.py` -> `pauli_25_restricao.mp4` (29,3 s, refeita 1×).
 - Decisões (e por quê): p24 com átomo de Bohr plano (desenho clássico da química) + tabela de 18 colunas desenhada (sem imagem externa), símbolos em `estilo.tipo`, quadro inteiro; Ar 2-8-8 e K 2-8-8-1 para não fingir camada de 18. p25 reaproveita o layout da p22 (átomo 3D + níveis com lugares): cascas tracejadas + "?" → lugares ocupados → contrafactual (todos caem para n = 1) ✗ → estado real volta como gancho para a exclusão.

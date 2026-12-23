@@ -417,3 +417,43 @@ Rigor: camadas 2-8-8 (preenchimento real até o K, 2-8-8-1); posições dos elé
 | 26,4 | Pulso em todas as células, cascas e níveis (gancho para a exclusão); quadro até 29,3 |
 Âncoras (px): núcleo (1010, 570); cascas r = 145, 290; níveis x 1480–1860 em y = 930 (n = 1) e 610 (n = 2); células centradas em x = 1670; "?" em (1010, 205); ✗ em (1670, 420).
 Rigor: sem restrição, o estado de menor energia põe todos os elétrons em n = 1 (o "mesmo nível" do texto). Posições na casca ilustrativas; raios ∝ n; níveis qualitativos. Os 2 lugares por célula repetem a p22 sem dizer de onde vêm (não adiantar o 4º número/spin).
+
+### pauli_26_dois_valores (17 s) — `.venv/bin/python cenas/06_pauli/exclusao.py dois_valores renders/06_pauli/pauli_26_dois_valores.mp4` (rótulos em `estilo.tipo`; só os 2/3 à ESQUERDA, x < 1280: o 1/3 direito é da foto do Pauli)
+| t (s) | O que acontece |
+|---|---|
+| 0,3–2,1 | Fileiras 2s (1 célula) e 2p (3 células), cada uma com o trio (n, ℓ, m_ℓ) e um lugar vazio |
+| 2,6–4,7 | As 4 células pulsam na contagem; "n² = 4" (4,1) e ✗ vermelho (5,0) |
+| 6,0–7,2 | Nível s ao lado do 2s (pontilhado), "B⃗" (7,2) |
+| 7,6–9,4 | O nível se divide em dois; a previsão dos 3 números (um nível só) fica tracejada |
+| 9,8–11,4 | Cada célula se divide em dois lugares (halo dourado): 2s, depois 2p |
+| 11,6–12,8 | Valores +½ / −½ sob os lugares e ao lado dos subníveis |
+| 13,0–13,6 | "2n² = 8" ✓ |
+| 13,6–17 | Quadro parado |
+
+### pauli_27_exclusao (20 s, refeita) — `.venv/bin/python cenas/06_pauli/exclusao.py exclusao renders/06_pauli/pauli_27_exclusao.mp4` (emenda no último quadro da p26, idêntico em PNG; diagrama à esquerda + tabela de conjuntos à direita)
+| t (s) | O que acontece |
+|---|---|
+| 0,2–1,0 | Painel do campo e contagem saem; fileira 1s (cheia) aparece |
+| 1,0–2,3 | O diagrama encolhe para a esquerda (×0,62; textos ×0,78) |
+| 2,2 | Cabeçalho "(n, ℓ, m_ℓ)" no alto da metade direita |
+| 2,7–4,7 | Fios dourados: 2 → n, 1 → ℓ, −1 → m_ℓ (trio (2, 1, −1)), números e letras pulsam juntos |
+| 4,5–5,8 | O parêntese se abre e entra o m_s (brilho); fio dourado do +½ para o m_s, todos os ±½ pulsam |
+| 6,4–11,1 | 10 linhas, uma a cada 0,45 s: o trio da célula e o ±½ do lugar voam para (n, ℓ, m_ℓ, m_s); o elétron entra no diagrama e na linha |
+| 11,1 | Camada n = 2 cheia: pulso |
+| 11,5–12,6 | 11º elétron chega à célula (2, 1, 1) |
+| 12,7–14,0 | Linha nova (2, 1, 1, −½) idêntica à última: colchete dourado (13,1), ✗ (13,5), elétron vermelho treme e é repelido (14,0) |
+| 14,3–16,0 | Fileira 3s aparece; os números da linha viram (3, 0, 0, +½); o elétron voa para o 3s; ✓ (16,2) |
+| 16,9–18,0 | Síntese: as 11 linhas e os 11 lugares pulsam em sequência |
+| 18,0–20 | Quadro parado |
+
+### pauli_28_reconstrucao (14,3 s) — `.venv/bin/python cenas/06_pauli/reconstrucao.py renders/06_pauli/pauli_28_reconstrucao.mp4` (sem texto; layout da p25: 2/3 à direita, x > 640, foto do Pauli à esquerda; o inverso do contrafactual da p25)
+| t (s) | O que acontece |
+|---|---|
+| 0–2,1 | Neônio no contrafactual da p25: 10 elétrons amontoados no n = 1, casca n = 2 sumida; ✗ esmaece (1,5–2,1) |
+| 2,2–2,9 | Lugares aparecem (1 célula no n = 1, 2×2 no n = 2); os excedentes abrem espaço dos dois lados da célula do n = 1 |
+| 2,8–3,5 | Célula do n = 1 pulsa em dourado (só 2 lugares); os dois primeiros elétrons sentam nela |
+| 3,6–9,1 | Os 8 excedentes sobem um a um (0,65 s) para os lugares do n = 2, em arco com brilho dourado; no átomo, cada um volta ao raio da casca n = 2, que reaparece |
+| 9,3–10,4 | Casca n = 2 cheia: pulso nas cascas e nos níveis; ✓ teal (9,9) |
+| 10,4–14,3 | Quadro parado |
+
+Ressalvas (p26–p28): o 4º número de Pauli (1924) era uma "dupla-valência", não o spin (1925): sem setas ↑↓; m_s e ±½ são notação moderna (pedido do Eudão). O nível que se divide na p26 é um nível s em campo fraco (g = 2, +½ em cima), separação qualitativa. Ordem dos 2p pela regra de Hund. p28 usa neônio (o n = 3 do sódio não cabe nos 2/3). Âncoras sugeridas: "Zeeman anômalo" (1085, 790) na p26 7,6–17 s; "Princípio da exclusão de Pauli" (640, 80) na p27 a partir de ~13 s.
