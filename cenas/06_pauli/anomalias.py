@@ -7,6 +7,9 @@ Modos:
     zeeman_anomalo  p15. átomo de H vira átomo de muitos elétrons; linhas D (dupla) em duas faixas: previsto (em cima)
                          e observado (embaixo), iguais sem campo. B liga: o modelo (ℓ = 1 -> 3 subníveis, ℓ = 0 -> 1)
                          prevê 3 + 3. Os subníveis reais (crossfade) dão 4 (D1) e 6 (D2) componentes -> ✗ na previsão.
+    j_anomalias     p17. emenda na p15: rótulos j = 3/2, 1/2 (P) e 1/2 (S); os subníveis de cada grupo pulsam um a um
+                         (2j + 1 = 4, 2, 2). A previsão 3 + 3 e o ✗ saem; a faixa prevista se refaz com o j (6 + 4),
+                         guias ligam cada linha à observada -> ✓.
 
 Física (semiquantitativa; o foco é a história do princípio de exclusão):
     p14: perfil da Hα = componentes de Sommerfeld/Dirac (as da p12) + Doppler a 300 K. "Medido": desvio de Lamb
@@ -20,7 +23,10 @@ Física (semiquantitativa; o foco é a história do princípio de exclusão):
 Uso:
     .venv/bin/python cenas/06_pauli/anomalias.py halfa_menor renders/06_pauli/pauli_14_halfa_menor.mp4
     .venv/bin/python cenas/06_pauli/anomalias.py zeeman_anomalo renders/06_pauli/pauli_15_zeeman_anomalo.mp4
+    .venv/bin/python cenas/06_pauli/anomalias.py j_anomalias renders/06_pauli/pauli_17_j_anomalias.mp4
     .venv/bin/python cenas/06_pauli/anomalias.py halfa_menor previews/pv14 --frames 1,6,14
+p17: j na notação moderna (3/2, 1/2); o j de Sommerfeld (1920) tinha outra convenção, e as posições das linhas
+     com j vêm dos fatores de Landé (1921), que reproduzem o observado.
 """
 import sys, os, math
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -278,8 +284,71 @@ class ZeemanAnomalo:
         errado(cr, self.XW + self.WW / 2 - 55, self.YT - self.HWJ / 2 + 50, smooth((t - self.T_X) / 0.4), 1.15, 1.0 + 1.5 * gx)
 
 
+# ------------------------------------------------------------------ p17. o j conta os subníveis (emenda na p15)
+class JAnomalias:
+    DUR = 24.0
+    Z = ZeemanAnomalo
+    T_J = (1.5, 4.4, 6.4)                                   # rótulos: P³⁄₂, P½, S
+    T_SAI, T_NOVA2, T_NOVA1, T_GUIA, T_OK = 9.0, 10.0, 11.8, 13.5, 14.8
+
+    def __init__(self):
+        self.p15 = ZeemanAnomalo()
+        Z = self.Z
+        jl = lambda num: eq_igual("j", Frac(T(num, it=False), T("2", it=False)), tam=44)
+        self.rot = [jl("3"), jl("1"), jl("1")]
+        self.pos_rot = [(470.0, 204.0), (810.0, 380.0), (640.0, 892.0)]
+        # subníveis de cada grupo (y), de cima para baixo
+        self.grupos = [(Z.XP, [Z.YP - Z.D * g for g in (2, 2 / 3, -2 / 3, -2)]),
+                       (Z.XQ, [Z.YQ - Z.D * g for g in (1 / 3, -1 / 3)]),
+                       (Z.XS, [Z.YS - Z.D * g for g in (1, -1)])]
+
+    def draw(self, cr, t):
+        Z, p = self.Z, self.p15
+        # p15 parada no fim (o átomo continua girando), sem a faixa prevista
+        x0b, y0b = Z.XW - Z.WW / 2 - 6, Z.YT - Z.HWJ / 2 - 6
+        cr.push_group(); p.draw(cr, Z.DUR + t); cr.pop_group_to_source()
+        cr.save(); cr.rectangle(0, 0, W, H)
+        cr.new_sub_path(); cr.rectangle(x0b, y0b, Z.WW + 12, Z.HWJ + 12)
+        cr.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); cr.clip(); cr.paint(); cr.restore()
+        col = p.col
+        gok = pulso(t, self.T_OK, 0.2, 1.4)
+        # rótulos j e contagem dos subníveis (pulso dourado um a um)
+        for k, (tj, eq, (xr, yr), ((xa, xb), ys)) in enumerate(zip(self.T_J, self.rot, self.pos_rot, self.grupos)):
+            a = smooth((t - tj) / 0.6)
+            eq.draw(cr, xr, yr, "c", a, glow=pulso(t, tj + 0.3, 0.2, 1.0))
+            for i, y in enumerate(ys):
+                g = pulso(t, tj + 0.7 + 0.4 * i, 0.15, 0.9) + 0.6 * gok
+                if g > 0.01: halo_traco(cr, lambda y=y: (cr.move_to(xa, y), cr.line_to(xb, y)), GOLD, g, 4.0)
+        # faixa prevista
+        janela(cr, Z.XW, Z.YT, Z.WW, Z.HWJ, col, 1.0)
+        ybt, ybo = Z.YT + Z.HL / 2, Z.YO + Z.HL / 2
+        a_old = 1 - smooth((t - self.T_SAI) / 0.8)
+        for lx in (Z.L2, Z.L1):                              # 3 + 3 (Zeeman normal), como no fim da p15
+            for pos, I in CD:
+                x, h = lx - Z.SX * pos, Z.HL * math.sqrt(I / 0.5)
+                traco_brilho(cr, lambda x=x, h=h: (cr.move_to(x, ybt), cr.line_to(x, ybt - h)), col, a_old, 4.5, 1.0)
+        for lx, pad, tn in ((Z.L2, NA_D2, self.T_NOVA2), (Z.L1, NA_D1, self.T_NOVA1)):   # previsão com j
+            Im = max(i for _, i in pad)
+            for j, (pos, I) in enumerate(sorted(pad, reverse=True)):
+                tj = tn + 0.28 * j
+                kc = smooth((t - tj) / 0.45)
+                if kc <= 0.01: continue
+                x, h = lx - Z.SX * pos, Z.HL * math.sqrt(I / Im) * kc
+                g = pulso(t, tj + 0.35, 0.15, 1.0) + gok
+                traco_brilho(cr, lambda x=x, h=h: (cr.move_to(x, ybt), cr.line_to(x, ybt - h)), col, 1.0, 4.5, 1.0 + 2.0 * g)
+                ag = 0.55 * smooth((t - self.T_GUIA - 0.08 * j) / 0.6)
+                if ag > 0.01:
+                    dashed_line(cr, [(x, Z.YT + Z.HWJ / 2 + 6), (x, Z.YO - Z.HWJ / 2 - 6)], col, ag, 2.0, (3, 7))
+                if gok > 0.01:                               # a componente observada acende junto
+                    ho = Z.HL * math.sqrt(I / Im)
+                    halo_traco(cr, lambda x=x, ho=ho: (cr.move_to(x, ybo), cr.line_to(x, ybo - ho)), col, gok, 4.5)
+        xm, ym = Z.XW + Z.WW / 2 - 55, Z.YT - Z.HWJ / 2 + 50
+        errado(cr, xm, ym, 1 - smooth((t - self.T_SAI) / 0.6), 1.15, 1.0)
+        certo(cr, xm, ym, smooth((t - self.T_OK) / 0.4), 1.15, 1.0 + 1.5 * gok)
+
+
 VERMELHO_X = hexc("#d8433b")
-MODOS = {"halfa_menor": HalfaMenor, "zeeman_anomalo": ZeemanAnomalo}
+MODOS = {"halfa_menor": HalfaMenor, "zeeman_anomalo": ZeemanAnomalo, "j_anomalias": JAnomalias}
 
 if __name__ == "__main__":
     modo, out = sys.argv[1], sys.argv[2]
