@@ -288,7 +288,36 @@ class AceitavelInventado(QuatroNumeros):
         self.q.draw(cr, cx, 318, "c", aq, glow=gq)
 
 
-MODOS = {"quatro_numeros": QuatroNumeros, "rotacao_oculta": RotacaoOculta, "aceitavel_inventado": AceitavelInventado}
+class Misterio(AceitavelInventado):
+    """p31 (10 s, avulsa): o mesmo quadro da p19, com o 4º cabeçalho já como m_s (rótulo da p26/p27). Painéis entram
+    sólidos; marcas + ✓ em n, ℓ, m_ℓ comprimidas; o m_s pulsa, a seta fantasma gira em volta do núcleo sem achar
+    traço na órbita e some; "?" dourado. O dubleto do painel = os dois valores do 4º número."""
+    DUR = 10.0
+    T_MK = (1.0, 1.8, 2.6)
+    T_J, T_ARC, T_Q = 3.6, 3.6, 5.0
+    T_QP = (7.5,)
+
+    def __init__(self):
+        super().__init__()
+        self.h[3] = Equacao(Idx(T("m"), sub=T("s")), 64)
+
+    def draw(self, cr, t):
+        fade_group(cr, smooth(t / 0.8), lambda: QuatroNumeros.draw(self, cr, self.T16 + t))
+        for i in range(3): self.marca(cr, t, i)
+        cx, cy = self.XC[3], self.YC
+        aa = 0.40 * smooth((t - self.T_ARC) / 0.6) * (1 - smooth((t - self.T_ARC - 2.4) / 0.8))
+        if aa > 0.01:
+            fi = 2 * math.pi * smooth((t - self.T_ARC - 0.2) / 2.6)
+            us = np.linspace(fi, fi + math.radians(300), 60)
+            pts = [(cx + 52 * math.cos(u), cy - 52 * math.sin(u)) for u in us]
+            cr.save(); cr.set_dash([9, 8]); seta_curva(cr, pts, GOLD, aa, 3.5, 16); cr.restore()
+        aq = smooth((t - self.T_Q) / 0.6)
+        gq = 0.8 + 1.5 * pulso(t, self.T_Q + 0.5, 0.2, 1.2) + sum(1.5 * pulso(t, tp, 0.2, 1.2) for tp in self.T_QP)
+        self.q.draw(cr, cx, 318, "c", aq, glow=gq)
+
+
+MODOS = {"quatro_numeros": QuatroNumeros, "rotacao_oculta": RotacaoOculta, "aceitavel_inventado": AceitavelInventado,
+         "misterio": Misterio}
 
 if __name__ == "__main__":
     modo, out = sys.argv[1], sys.argv[2]

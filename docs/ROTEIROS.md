@@ -457,3 +457,51 @@ Rigor: sem restrição, o estado de menor energia põe todos os elétrons em n =
 | 10,4–14,3 | Quadro parado |
 
 Ressalvas (p26–p28): o 4º número de Pauli (1924) era uma "dupla-valência", não o spin (1925): sem setas ↑↓; m_s e ±½ são notação moderna (pedido do Eudão). O nível que se divide na p26 é um nível s em campo fraco (g = 2, +½ em cima), separação qualitativa. Ordem dos 2p pela regra de Hund. p28 usa neônio (o n = 3 do sódio não cabe nos 2/3). Âncoras sugeridas: "Zeeman anômalo" (1085, 790) na p26 7,6–17 s; "Princípio da exclusão de Pauli" (640, 80) na p27 a partir de ~13 s.
+
+### pauli_29_periodica (13,5 s) — `.venv/bin/python cenas/06_pauli/periodica.py renders/06_pauli/pauli_29_periodica.mp4` (quadro inteiro, símbolos em `estilo.tipo`; só até o U; blocos s, p, d, f = COR_NIVEL[1..4])
+| t (s) | O que acontece |
+|---|---|
+| 0–1,2 | Molde cinza da tabela (18 colunas + faixas f, H…U) entra apagado |
+| 1,2 | H acende com pulso |
+| 1,2–8,5 | Varredura Z = 1 → 92 acelerando (Ne 3,0; Ar 3,9; Kr 5,3; Xe 6,5; Rn 8,2); cada célula na cor do bloco |
+| 8,5 | U acende com halo dourado (fica até 11,8) |
+| 8,6 / 9,2 / 9,8 / 10,4 | Blocos s / p / d / f pulsam; cota com ticks mostra a largura 2 / 6 / 10 / 14 colunas |
+| 11,0–13,4 | Onda dourada desce pelas colunas (famílias de Mendeleiev), período a período |
+| 13,4–13,5 | Quadro final |
+
+Ressalvas: cor = bloco da posição (exceções como Cr, Cu, La, Ce, Th não marcadas); a exclusão dá a capacidade dos subníveis, a ordem de preenchimento é empírica (espectroscopia); Tc, Pm, At, Fr etc. aparecem embora não descobertos em 1925. Âncoras sugeridas: "s" (272, 95), "d" (788, 95), "p" (1476, 95) e "f" (1046, 1025) a partir de 8,6–10,4 s; "H" (229, 195) e "U" (659, 921) já têm símbolo; "Mendeleiev, 1869" (1090, 712) ou foto no canto inferior esquerdo (190–440 × 790–960) em 11–13,5 s.
+
+### pauli_30_sem_exclusao (27 s) — `.venv/bin/python cenas/06_pauli/sem_exclusao.py renders/06_pauli/pauli_30_sem_exclusao.mp4` (quadro inteiro, sem texto; átomos de Bohr planos como na p24, valência = brilho dourado)
+| t (s) | O que acontece |
+|---|---|
+| 0–1,0 | Oxigênio grande (2 + 6) no centro (960, 520) |
+| 1,0–2,8 | Elétrons externos ganham brilho dourado (valência), pulso em 2,0 |
+| 3,0–7,2 | Os 6 externos caem um a um (a cada 0,72 s) para o n = 1, com flash; o anel n = 2 some, o brilho apaga |
+| 7,8–8,8 | O O encolhe (fica em 960, 520) |
+| 8,6–9,6 | C (330), N (640) e Na (1290) entram normais, com valência |
+| 9,8–11,2 | C, N e Na colapsam juntos para o n = 1 |
+| 11,0–11,6 | He de verdade entra em (1640, 520) |
+| 12,0–13,5 | Os cinco pulsam em sequência: todos com o mesmo desenho, sem valência |
+| 13,6–15,1 | C, N, Na e He saem; o O colapsado sobe e cresce para (960, 470) |
+| 15,0–16,0 | Fantasma tracejado da H₂O real (anel n = 2 do O, anéis dos H a 104,5°, pares compartilhados dourados) |
+| 15,8–17,6 | Dois H chegam aos lugares do fantasma |
+| 17,6–18,3 | Tremem sem se ligar |
+| 18,3–19,9 | Os H se afastam; ✗ vermelho em (960, 698) a partir de 19,0 |
+| 19,8–21,0 | A cena da molécula encolhe para a esquerda (centro 520) |
+| 20,3–21,3 | Dupla hélice entra à direita (x 1020–1790, y 540), girando |
+| 22,2–24,4 | As pontes douradas se rompem da esquerda para a direita; as fitas se desfazem em átomos soltos |
+| ~25,5–27 | Quadro parado |
+
+Ressalvas: segue o áudio (contrafactual). Sem exclusão, todos iriam ao 1s e os átomos perderiam camadas e valência, mas a ligação química em si não some (o H₂ já põe dois elétrons num orbital); o que some é a saturação da valência e a variedade química, e o efeito mais drástico seria o colapso da matéria (Dyson–Lenard, 1967). O raio do n = 1 fica fixo (na realidade encolheria). O H é igual com ou sem exclusão; a falha vem do O. Hélice qualitativa. Âncoras sugeridas: "sem exclusão" (960, 270) em 2,5–7,5 s; C, N, O, Na, He em (330 / 640 / 960 / 1290 / 1640, 640) em 9–13,5 s; "H₂O" (960, 280) em 15–19,8 s; "DNA" (1405, 380) em 20,5–27 s.
+
+### pauli_31_misterio (10 s) — `.venv/bin/python cenas/06_pauli/quatro_numeros.py misterio renders/06_pauli/pauli_31_misterio.mp4` (layout da p19, avulsa; cabeçalhos n, ℓ, m_ℓ, m_s em `estilo.tipo`)
+| t (s) | O que acontece |
+|---|---|
+| 0–0,8 | Os quatro painéis entram sólidos (o 4º: órbita fixa + nível dividido em dois) |
+| 1,0 / 1,8 / 2,6 | Marca dourada na órbita → seta tracejada até o cabeçalho → ✓ teal (n, ℓ, m_ℓ; ✓ em +1,5 s) |
+| 3,6 | O m_s pulsa sozinho |
+| 3,6–6,8 | Seta dourada fantasma gira em volta do núcleo do 4º painel e some |
+| 5,0 | "?" dourado em (1680, 318); pulsa de novo em 7,5 |
+| 7,5–10 | Quadro quase parado (elétrons seguem girando) |
+
+Ressalvas: o dubleto do 4º painel = os dois valores do 4º número (como na p26). "Posição dos elétrons" no roteiro → estado. Âncoras: painéis em x 240/720/1200/1680; ✓ em y 880; legenda livre em y > 940.

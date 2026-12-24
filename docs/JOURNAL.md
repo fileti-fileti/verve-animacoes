@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-23 (7ª sessão) — Pauli (vídeo 09): tabela periódica (p29), sem exclusão (p30) e o mistério do 4º número (p31)
+- Feito: `cenas/06_pauli/periodica.py` -> `pauli_29_periodica.mp4` (13,5 s); `sem_exclusao.py` -> `pauli_30_sem_exclusao.mp4` (27 s); modo `misterio` em `quatro_numeros.py` -> `pauli_31_misterio.mp4` (10 s). Nenhuma refação.
+- Decisões (e por quê): p29 com uma só cena para três informações (13,5 s não comportam mais): molde cinza (empírico) → varredura por Z nas cores de bloco (COR_NIVEL[1..4] = s, p, d, f) → cotas de largura 2/6/10/14 (o 2(2ℓ + 1) da p23) → onda dourada pelas colunas (famílias de Mendeleiev); só até o U, com símbolos (escolhas do Eudão). p30 com átomos de Bohr planos (vocabulário da p24): queda de todos para o n = 1, fileira C, N, O, Na + He (todos iguais), H₂O (o H não muda; a falha vem do O), dupla hélice com pontes douradas (= ligações) que se desfaz. p31 reaproveita a p19 num modo novo (a p19 é de 30 s e emendada), 4º cabeçalho direto como m_s (consistência com p26/p27).
+- Problemas e soluções: cotas da p29 encostavam nas junções dos blocos (folga de 6 px, ticks na cor do bloco); s e p pouco distintos (mais opacidade no preenchimento); átomos da fileira da p30 pequenos demais para o quadro inteiro (escala 0,62 → 0,8).
+- Preferências do Eudão: duração exata dada por ele para cada trecho; quadro inteiro quando não houver foto.
+- Próximo: feedback de p29–p31; próximo trecho do roteiro 09.
+
 ## 2026-12-23 (6ª sessão) — Pauli (vídeo 09): o quarto número (p26), a exclusão (p27) e a reconstrução (p28)
 - Feito: `cenas/06_pauli/exclusao.py` -> `pauli_26_dois_valores.mp4` (17 s) e `pauli_27_exclusao.mp4` (20 s, refeita 1×); `reconstrucao.py` -> `pauli_28_reconstrucao.mp4` (14,3 s).
 - Decisões (e por quê): p26/p27 numa linha do tempo única (fatias emendam com quadro idêntico em PNG). 4º número como "dois lugares por célula" (continuidade com a p22) + nível s que se divide em B (a duplicação do Zeeman anômalo), sem setas de spin (anacrônico em 1924). Na refação da p27, a pedido do Eudão: diagrama encolhe, cabeçalho (n, ℓ, m_ℓ) com fios dourados ligando o trio às letras, entra o m_s, cada elétron vira uma linha da tabela; exclusão = duas linhas idênticas (colchete + ✗), a linha se transforma em (3, 0, 0, +½) ✓. p28 com neônio (o n = 3 não cabe nos 2/3) como inverso da p25.
