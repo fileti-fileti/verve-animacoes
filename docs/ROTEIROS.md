@@ -267,6 +267,9 @@ Planck (corpo negro real + Rayleigh–Jeans), Einstein (fotoelétrico), Bohr (r 
 | 12,4–16 | quadro parado |
 Idades: nascimentos 5/12/1868, 25/4/1900, 5/12/1901; entrada em Munique no outono de 1918 (Pauli) e de 1920 (Heisenberg).
 
+### thumb_quarto_numero.png (3200×1120, transparente, recortado justo) — `.venv/bin/python cenas/00_artes/thumb_quarto_numero.py renders/00_artes/thumb_quarto_numero.png` (`--prev` = escala 1)
+Elemento da thumbnail do vídeo 09 ("Pauli e o enigmático quarto número quântico"), para a área amarela: casas n, ℓ, m_ℓ (brancas, borda e símbolos navy, `estilo.tipo` 205) + 4ª casa maior em laranja Verve #dc7545 com "?" branco. Posição testada na thumb: largura ≈ 42% da thumb, canto superior esquerdo em ≈ (28%, 34%); o "?" na linha do olhar do Pauli. Sem ↑↓ (em 1924 o 4º número não era o spin) e sem dourado (some no amarelo).
+
 ## 06 — Pauli, exclusão e spin (vídeo 09; texto em `docs/textos/09_pauli.txt`; `cenas/06_pauli/`)
 ### Seção "Elétrons em órbitas elípticas": além de Balmer e linhas duplas — `estrutura_fina.py` (sem texto; a 02 emenda direto na 03)
 - **pauli_01_h_x_complexo (21 s)** — `.venv/bin/python cenas/06_pauli/estrutura_fina.py complexo renders/06_pauli/pauli_01_h_x_complexo.mp4`: 0–1,2 H (átomo + faixas observada 190–280 / prevista 310–400); 1–2,2 linhas observadas; 3,2/4,2/5,2/6,2 Bohr prevê Hα–Hδ (átomo pulsa, linha + guia); 7,2–8,3 UV; 9,0 ✓ (1835, 295). 10,4 átomo de 10 elétrons (neônio, sem nome) + faixas 680–770 / 800–890; 11,4–13 linhas densas; 13,8 e 14,6 o átomo pulsa e nada nasce; 15,6 ✗ (1835, 785); parado até 21.

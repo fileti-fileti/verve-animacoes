@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-25 — Thumbnail do vídeo 09 (quarto número quântico)
+- Feito: `cenas/00_artes/thumb_quarto_numero.py` -> `renders/00_artes/thumb_quarto_numero.png` (3200×1120, transparente), testado composto sobre a thumb do Eudão (Pauli de perfil, fundo amarelo, título "Pauli e o enigmático quarto número quântico").
+- Decisões (e por quê): fileira n, ℓ, m_ℓ, "?" (traduz o título e liga às p19/p31) em vez de elipses (já usadas no vídeo anterior) ou setas ↑↓ (entregam o enigma e são anacrônicas em 1924); 4ª casa no laranja do logo (#dc7545), porque o dourado some no amarelo.
+- Problemas e soluções: símbolos finos no tamanho de thumb (tam 170 → 205, borda 3 → 5); brilho laranja invisível no amarelo (removido).
+- Ideias de thumb discutidas para depois: foto Bohr + Pauli com o pião (Lund, 1951) para o vídeo do spin; "por que você não atravessa o chão"; "a regra que segura estrelas".
+- Próximo: feedback de p29–p31 e o próximo trecho do roteiro 09 (spin).
+
 ## 2026-12-23 (7ª sessão) — Pauli (vídeo 09): tabela periódica (p29), sem exclusão (p30) e o mistério do 4º número (p31)
 - Feito: `cenas/06_pauli/periodica.py` -> `pauli_29_periodica.mp4` (13,5 s); `sem_exclusao.py` -> `pauli_30_sem_exclusao.mp4` (27 s); modo `misterio` em `quatro_numeros.py` -> `pauli_31_misterio.mp4` (10 s). Nenhuma refação.
 - Decisões (e por quê): p29 com uma só cena para três informações (13,5 s não comportam mais): molde cinza (empírico) → varredura por Z nas cores de bloco (COR_NIVEL[1..4] = s, p, d, f) → cotas de largura 2/6/10/14 (o 2(2ℓ + 1) da p23) → onda dourada pelas colunas (famílias de Mendeleiev); só até o U, com símbolos (escolhas do Eudão). p30 com átomos de Bohr planos (vocabulário da p24): queda de todos para o n = 1, fileira C, N, O, Na + He (todos iguais), H₂O (o H não muda; a falha vem do O), dupla hélice com pontes douradas (= ligações) que se desfaz. p31 reaproveita a p19 num modo novo (a p19 é de 30 s e emendada), 4º cabeçalho direto como m_s (consistência com p26/p27).
