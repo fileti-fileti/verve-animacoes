@@ -198,3 +198,5 @@ Objetivo: animações novas idênticas em linguagem visual às já feitas.
 | pauli_26_dois_valores | 06_pauli/exclusao.py dois_valores | 2/3 à esquerda: 2s + 2p com trios (n, ℓ, m_ℓ), n² = 4 ✗; nível s em B se divide em 2; células viram 2 lugares (±½), 2n² = 8 ✓ |
 | pauli_27_exclusao | exclusao.py exclusao | Emenda na p26: (n, ℓ, m_ℓ) → (n, ℓ, m_ℓ, m_s); cada elétron vira uma linha; 11º elétron repetiria (2, 1, 1, −½) ✗ → (3, 0, 0, +½) ✓ |
 | pauli_28_reconstrucao | 06_pauli/reconstrucao.py | Layout da p25: Ne amontoado no n = 1 → lugares → excedentes sobem para o n = 2 → ✓ |
+| spin_01_tres_numeros | 07_spin/tres_numeros.py | Bohr → elipses de Sommerfeld → painéis n (tamanho + níveis), ℓ (forma), m_ℓ (orientação), ✓ |
+| spin_02_desconforto | 07_spin/desconforto.py | 2/3 à esquerda: tabela (n, ℓ, m_ℓ, m_s), 2º elétron igual ✗ → −½ ✓; "?"; neônio 2-8 + "?"; sem m_s as linhas coincidem |

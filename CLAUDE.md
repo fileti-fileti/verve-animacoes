@@ -57,4 +57,5 @@ renders/NN_tema/   MP4 finais (fora do git)
 ## Comunicação
 - Português brasileiro, tom informal e direto, sem enchimento. Pode chamar de "Eudão".
 - Diga claramente quando uma ideia dele tiver um problema (físico ou visual) e proponha a alternativa.
+- **Roteiro já gravado: não sugira correções no texto.** Só em erro grosseiro ou muito sério, sugira um comentário na tela, no slide correspondente do vídeo (pedido de 2026-12-25). As cenas seguem o áudio sem contradizê-lo.
 - Para mudanças pequenas, faça edições cirúrgicas. Não reescreva arquivos inteiros sem necessidade.

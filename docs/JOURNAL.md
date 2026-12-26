@@ -1,6 +1,13 @@
 # JOURNAL — animações Verve Científica
 Entradas mais recentes no topo.
 
+## 2026-12-25 (2ª sessão) — Spin (vídeo 10): três números, desconforto e Stern–Gerlach
+- Feito: `cenas/07_spin/tres_numeros.py` -> `spin_01_tres_numeros.mp4` (28 s); `desconforto.py` -> `spin_02_desconforto.mp4` (23 s, 2/3 à esquerda); `sg_aparato.py` -> `spin_03_sg_aparato.mp4` (17 s); `sg_experimento.py` -> `spin_04_sg_campo` (21 s), `spin_05_sg_classico` (20,5 s), `spin_06_sg_observado` (21,5 s). Nova regra no CLAUDE.md: roteiro já gravado, sem sugerir correções no texto (só erro grave, como comentário no slide).
+- Decisões (e por quê): 1ª versão do SG (bloco de 87 s de uma vez, prismas com contorno navy) rejeitada como "amadora"; refeita por partes, com o aparato da figura do OpenStax (forno, colimador, ímã em C com lâmina S e sulco N, placa), faces sombreadas sem contorno grosso e linhas de campo na face do ímã. Paleta só em azuis (feixe teal, forno em aço azulado); dourado só nos pulsos. Ideia do Eudão (animação francesa da Wikipédia): clássico = pequenos ímãs, quântico = "objetos quânticos"; feito como nuvem azul sem eixo que se abre em dois lóbulos no ímã (superposição) e é detectada numa só marca, virando ímã N↑ ou N↓ na lupa. Partes 2–4 numa linha do tempo única (tempo global 24–87) com o mesmo aparato.
+- Problemas e soluções: tempos estimados por sílabas (7,4 sílabas/s) ficaram 15 % rápidos: o Eudão tocou spin_04–06 a 85 % no Premiere; a spin_03 foi refeita para 17 s com a lupa em 11 s (tempos dados por ele). Pintor com feixe por trechos dava fita serrilhada (polígono contínuo por trecho e ordem fixa); emendas de peças do ímã (uma peça por polo); campo da culatra com queda linear (bobina) para não concentrar linhas no canto.
+- Preferências do Eudão: não gravar no guia o que ele não aprovou; animar por blocos menores; identidade visual em azuis (não gostou do laranja); figuras de referência de livro para montar aparatos.
+- Próximo: feedback da spin_03 (17 s) e da oferta de câmera lenta nativa da spin_04–06; próximo trecho do roteiro 10.
+
 ## 2026-12-25 — Thumbnail do vídeo 09 (quarto número quântico)
 - Feito: `cenas/00_artes/thumb_quarto_numero.py` -> `renders/00_artes/thumb_quarto_numero.png` (3200×1120, transparente), testado composto sobre a thumb do Eudão (Pauli de perfil, fundo amarelo, título "Pauli e o enigmático quarto número quântico").
 - Decisões (e por quê): fileira n, ℓ, m_ℓ, "?" (traduz o título e liga às p19/p31) em vez de elipses (já usadas no vídeo anterior) ou setas ↑↓ (entregam o enigma e são anacrônicas em 1924); 4ª casa no laranja do logo (#dc7545), porque o dourado some no amarelo.

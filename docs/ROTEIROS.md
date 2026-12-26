@@ -508,3 +508,68 @@ Ressalvas: segue o áudio (contrafactual). Sem exclusão, todos iriam ao 1s e os
 | 7,5–10 | Quadro quase parado (elétrons seguem girando) |
 
 Ressalvas: o dubleto do 4º painel = os dois valores do 4º número (como na p26). "Posição dos elétrons" no roteiro → estado. Âncoras: painéis em x 240/720/1200/1680; ✓ em y 880; legenda livre em y > 940.
+
+## 07 — Stern–Gerlach e o spin (vídeo 10; roteiro já gravado; `cenas/07_spin/`)
+
+### spin_01_tres_numeros (28 s) — `.venv/bin/python cenas/07_spin/tres_numeros.py renders/07_spin/spin_01_tres_numeros.mp4` (estilo da p16; cabeçalhos n, ℓ, m_ℓ em `estilo.tipo`)
+| t (s) | O que acontece |
+|---|---|
+| 0,3–4,6 | Círculo de Bohr (n = 3) ampliado no centro, elétron girando |
+| 4,6–6,2 | "Sommerfeld": duas cópias do círculo se achatam nas elipses ℓ = 1 e ℓ = 0 (mesmo a, núcleo no foco) |
+| 6,4–8,4 | Elipses viram fantasmas; o átomo encolhe para o painel central (ℓ); entram os painéis n e m_ℓ e os cabeçalhos |
+| 9,9–12,5 | n: pulso; elétron troca n = 1 → 2 → 3 → 2 (10,5 / 11,5 / 12,5); o nível atual ganha halo |
+| 13,4–16,0 | ℓ: pulso; troca ℓ = 2 → 1 → 0 → 1 (14,0 / 15,0 / 16,0) |
+| 17,0–20,8 | m_ℓ: pulso; a órbita inclina m = 2 → 1 → 0 → −1 → −2 → 1 (17,6 … 20,8) |
+| 21,6–23,9 | Síntese: os três pulsam juntos; ✓ teal sob cada painel (22,4 / 22,9 / 23,4) |
+| 24–28 | Quadro parado (elétrons seguem girando) |
+
+Âncoras: painéis em x 400/960/1520; cabeçalhos em y 200; níveis do painel n em y 718–860; ✓ em y 975. Ressalvas: a = 55·n (real ∝ n²); níveis ∝ −1/n² em escala própria; no ℓ, n = 3; no m_ℓ, ℓ = 2, cos θ = m/ℓ.
+
+### spin_02_desconforto (23 s) — `.venv/bin/python cenas/07_spin/desconforto.py renders/07_spin/spin_02_desconforto.mp4` (começa em "embora seu princípio…"; só os 2/3 à ESQUERDA, x < 1280: o 1/3 direito é da foto do Pauli; tabela da p27 ×1,3, rótulos em `estilo.tipo`)
+| t (s) | O que acontece |
+|---|---|
+| 0,2–1,5 | Cabeçalho (n, ℓ, m_ℓ, m_s) e 1ª linha (1, 0, 0, +½) com o elétron, tabela centrada em x ≈ 640 |
+| 2,5–4,6 | 2º elétron com o mesmo conjunto: colchete dourado (3,6), ✗ (4,1), elétron vermelho treme |
+| 5,2–5,8 | O m_s da linha 2 vira −½; ✓ (5,8) |
+| 7,6–10,5 | ✓ sai; "?" dourado sobre a tabela (8,0), pulsa em 10,0 |
+| 11,0–12,2 | A tabela desliza para a direita |
+| 11,6–14,4 | Neônio plano (2-8) à esquerda, em (300, 560); camadas pulsam (12,6 / 13,3); "?" dourado sobre o átomo (13,9) |
+| 15,2–17,5 | A coluna m_s pulsa (cabeçalho + valores); o "?" da tabela vai para cima do m_s (15,6–16,6) |
+| 18,6–20,6 | m_s vira fantasma e a linha 2 sobe até coincidir com a 1 (sobreposição) |
+| 20,6–21,6 | m_s volta e separa as linhas; m_s e "?" pulsam (21,6) |
+| 21,6–23 | Quadro parado |
+
+Âncoras: tabela (fase C+) entre x ≈ 625 e 1240, cabeçalho em y ≈ 380; "?" do átomo em (300, 290), "?" do m_s em ≈ (1100, 255). Ressalva: m_s e ±½ são notação moderna (como na p27).
+
+### spin_03_sg_aparato (17 s) — `.venv/bin/python cenas/07_spin/sg_aparato.py renders/07_spin/spin_03_sg_aparato.mp4` (aparato 3D da figura do OpenStax: forno, colimador, ímã em C com lâmina S e sulco N, placa; paleta azul)
+| t (s) | O que acontece |
+|---|---|
+| 0,2–2,8 | O aparato se monta (forno, colimador, polo N, polo S, placa); câmera em órbita lenta o tempo todo |
+| 2,9–7,0 | A fenda do forno acende; a fita (teal) avança e se divide em duas dentro do ímã |
+| 7,0–8,8 | As duas marcas ("lábios") aparecem na placa |
+| 9,2 | As marcas pulsam em dourado ("caráter quântico") |
+| 11,0–12,8 | Lupa no feixe (entre o colimador e o ímã): zoom até os átomos de prata ("imagine os átomos…") |
+| 12,6–15,0 | O átomo central vira ímã de barra com linhas de campo; os vizinhos viram pequenos ímãs ao acaso (13,2) |
+| 14,7 / 15,4 | Pulso no polo N / no polo S |
+| 16,4–17 | Quadro parado (= 1º quadro da spin_04) |
+
+Âncoras (t ≈ 9 s): forno (369, 300), colimador (492, 330), S (1005, 470), N (1005, 870), placa (1496, 697); lupa grande em (1475, 262), r = 196; polos da barra N (1550, 225), S (1400, 225). Ressalvas: deflexão ~10³× (real ≈ 0,2 mm); voo livre até a placa (no original a placa ficava na saída do ímã).
+
+### spin_04–06 (sg_campo 21 s, sg_classico 20,5 s, sg_observado 21,5 s) — `.venv/bin/python cenas/07_spin/sg_experimento.py <sg_campo|sg_classico|sg_observado> renders/07_spin/spin_0N_sg_<…>.mp4` (linha do tempo única, tempo global 24–87; `--frames` em tempo global)
+No Premiere o Eudão usa as três a 85 % da velocidade (os tempos abaixo são do MP4; na edição, ÷ 0,85).
+| t global (s) | O que acontece |
+|---|---|
+| 24,0–25,2 | (spin_04) A lupa da parte 1 fecha; fita e marcas somem |
+| 25,9–30,6 | A fita sai de novo do forno e entra no ímã; linhas de campo (Laplace 2D) se desenham na face do ímã |
+| 31,2–32,8 | A câmera vira de frente para o corte; forno, colimador e placa somem |
+| 32,4 / 34,1 | Linhas acendem / tom de \|B\| no vão + seta dourada do gradiente (para cima) |
+| 36,8–40,4 | Zoom no vão; átomo-ímã N↑ (37,6); força no N (38,8), no S (39,4), resultante dourada (40,4) |
+| 42,3–44,7 | O ímã gira 180°: a resultante encolhe, zera na horizontal e se inverte |
+| 45,0–49,6 | (spin_05) Volta à vista oblíqua; ímãs com orientações ao acaso saem do forno (46,0); lupa na placa (49,4) |
+| 49,6–59,0 | Faixa contínua na placa; destaques: N↑ (53,4), N↓ (55,3), intermediários μ_z = ½, 0, −½ (56,4/57,0/57,6) |
+| 59,6 / 63,4 | Contorno da faixa / faixa vira fantasma tracejado + ✗ (63,8) |
+| 65,5–69,6 | (spin_06) ✗ e pontos somem; objetos quânticos (nuvens) saem do forno (66,0) e se abrem em dois lóbulos no ímã |
+| 69,6–80,6 | Chegadas: um lóbulo vira ímã alinhado (N↑ em cima, N↓ embaixo), o outro some; seta de B na lupa (75,4); destaques N↑ (76,2), N↓ (78,5); fantasma clássico pulsa (80,2) |
+| 81,0–86,6 | A lupa fecha; a fita volta (81,4); halo no trecho único (81,7) e nos dois ramos (83,6) |
+
+Âncoras: corte de frente (32,8–36,8) S (960, 175), N (960, 895), seta do gradiente (520, 540) e, no zoom (38–45), (280, 510); F_N (1000, 300), F_S (1000, 715), resultante (1150, 490); lupa da placa em (1480, 290), r = 225: "previsão clássica"/"observado" em (1480, 545), "B" em (1290, 220). Ressalvas: átomo-ímã do corte com 40 px num vão de ~120 px (real ~10⁻⁷ do vão); só F_z (a componente horizontal se anula na média pela precessão de μ em torno de B); ±15 % de espalhamento pelas velocidades; nuvem = metáfora da função de onda, lóbulos = superposição dos dois caminhos, detecção numa só marca (leitura padrão).
